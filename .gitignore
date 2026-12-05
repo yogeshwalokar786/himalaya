@@ -1,0 +1,4 @@
+# Ignore raw 525MB source video (exceeds GitHub 100MB file limit; optimized version is tracked)
+assets/Himalaya Signature.mp4
+.DS_Store
+Thumbs.db

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Himalaya Infra Projects | Shaping Nagpur Since 1987</title>
+  <meta name="description" content="Learn about Himalaya Infra Projects—founded in 1987 in Nagpur by Sunil Duddalwar. Over 37 years of civil engineering excellence, IGBC green living, and 30+ delivered landmarks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Architectural Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Himalaya Infraprojects Home">
+        <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="about.html" class="nav-active">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#architecture">Media</a>
+        <a href="index.html#leadership">Career</a>
+        <a href="index.html#footerNewsletter">Blogs</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost header-whatsapp-btn"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="drawer-header">
+        <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="drawer-logo" />
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="about.html" class="drawer-link">
+          <span class="drawer-num">01</span>
+          <span class="drawer-label">About</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="index.html#projects" class="drawer-link">
+          <span class="drawer-num">02</span>
+          <span class="drawer-label">Projects</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="index.html#architecture" class="drawer-link">
+          <span class="drawer-num">03</span>
+          <span class="drawer-label">Media</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="index.html#leadership" class="drawer-link">
+          <span class="drawer-num">04</span>
+          <span class="drawer-label">Career</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="index.html#footerNewsletter" class="drawer-link">
+          <span class="drawer-num">05</span>
+          <span class="drawer-label">Blogs</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="#contact" class="drawer-link">
+          <span class="drawer-num">06</span>
+          <span class="drawer-label">Contact Us</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-gold btn-full" data-open-inquiry="General Consultation">Book Site Visit</button>
+        <div class="drawer-quick-links">
+          <a href="tel:+919823000000" class="drawer-quick-pill">Call Us</a>
+          <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects." target="_blank" rel="noopener noreferrer" class="drawer-quick-pill">WhatsApp</a>
+        </div>
+        <p class="drawer-meta">Est. 1987 &middot; Nagpur, Maharashtra</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ABOUT HERO BANNER -->
+    <section class="about-hero">
+      <div class="about-hero-media" aria-hidden="true">
+        <img src="assets/hero-architecture.jpg" alt="Himalaya Infra Projects architectural landmark" class="about-hero-img" />
+        <div class="about-hero-scrim"></div>
+      </div>
+      <div class="container about-hero-inner">
+        <span class="section-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          ABOUT HIMALAYA INFRA PROJECTS
+        </span>
+        <h1 class="about-hero-title">
+          Shaping Nagpur's Skyline with <span class="text-gold">Engineering Trust</span> Since 1987.
+        </h1>
+        <p class="about-hero-sub">
+          Combining over three decades of civil engineering leadership in Vidarbha with contemporary architecture, transparent governance, and sustainable urban communities.
+        </p>
+      </div>
+    </section>
+
+    <!-- COMPANY OVERVIEW & LEGACY (Prestige + Himalaya Heritage) -->
+    <section class="section about-overview">
+      <div class="container overview-grid">
+        <div class="overview-visual reveal">
+          <div class="overview-frame">
+            <img src="assets/project-empire.jpg" alt="Himalaya Infra Projects architectural landmark in Nagpur" />
+          </div>
+          <div class="overview-badge">
+            <span class="badge-year">1987</span>
+            <span class="badge-caption">Year Founded<br />Nagpur, Maharashtra</span>
+          </div>
+        </div>
+
+        <div class="overview-copy reveal">
+          <span class="section-tag tag-gold">WHO WE ARE</span>
+          <h2 class="section-title">A Legacy Built on Precision, Integrity &amp; Human-Centric Design</h2>
+          <p>
+            Founded in 1987 by civil engineer <strong>Sunil Duddalwar</strong>, Himalaya Infra Projects (India) Pvt. Ltd. has grown into one of Nagpur's most respected real estate and infrastructure developers.
+          </p>
+          <p>
+            From foundational residential landmarks such as <em>Himalaya Apartments</em>, <em>Him Sai</em>, <em>Manoshanti</em>, and <em>Him Gauri</em> to contemporary developments like <em>Himalaya Empire</em>, <em>Himalaya Sunshine</em>, <em>Himalaya Capital</em>, and <em>Himalaya Signature</em>, every project reflects disciplined structural engineering and lasting value.
+          </p>
+          <div class="overview-metrics">
+            <div>
+              <strong>37+</strong>
+              <span>Years of Experience</span>
+            </div>
+            <div>
+              <strong>30+</strong>
+              <span>Delivered Landmarks</span>
+            </div>
+            <div>
+              <strong>3,500+</strong>
+              <span>Happy Families</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION, MISSION & PHILOSOPHY (Dark Section) -->
+    <section class="section about-vision-section">
+      <img src="assets/bg-colony-elevation.png" alt="" class="dark-bg-building" aria-hidden="true" loading="lazy" />
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              PURPOSE &amp; VALUES
+            </span>
+            <h2 class="section-title text-light">Our <span class="text-gold">Vision, Mission</span> &amp; Core Values</h2>
+          </div>
+          <p class="section-lead text-muted-light">
+            Guided by Prestige-grade corporate governance and Himalaya Infra's lifelong commitment to quality, integrity, and sustainability.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card reveal">
+            <span class="pillar-num">01</span>
+            <h3>Our Vision</h3>
+            <p>To set the benchmark for sustainable residential and commercial real estate across Central India through timeless design and engineering excellence.</p>
+          </div>
+          <div class="pillar-card reveal">
+            <span class="pillar-num">02</span>
+            <h3>Our Mission</h3>
+            <p>To craft thoughtfully ventilated homes and Grade-A workspaces delivered on schedule with complete RERA transparency and customer-first care.</p>
+          </div>
+          <div class="pillar-card reveal">
+            <span class="pillar-num">03</span>
+            <h3>Core Values</h3>
+            <p><strong>Quality</strong> in every structural detail, <strong>Integrity</strong> in every commitment, and <strong>Sustainability</strong> aligned with CII-IGBC green standards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MILESTONES TIMELINE (1987 - 2026) -->
+    <section class="section about-milestones">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-tag tag-gold">JOURNEY OF EXCELLENCE</span>
+            <h2 class="section-title">Milestones by Decade</h2>
+          </div>
+          <div class="decade-tabs" role="tablist" aria-label="Filter Milestones by Decade">
+            <button type="button" class="pill active" data-decade="1980s">1980s</button>
+            <button type="button" class="pill" data-decade="1990s">1990s</button>
+            <button type="button" class="pill" data-decade="2000s">2000s</button>
+            <button type="button" class="pill" data-decade="2010s">2010s</button>
+            <button type="button" class="pill" data-decade="2020s">2020s</button>
+            <button type="button" class="pill" data-decade="all">All</button>
+          </div>
+        </div>
+
+        <div class="decades-timeline" id="decadesTimeline">
+          <!-- 1980s -->
+          <div class="decade-group active" data-decade-group="1980s">
+            <div class="decade-label-col">
+              <span class="decade-num">1980s</span>
+              <span class="decade-title">The Foundation</span>
+            </div>
+            <div class="decade-years-col">
+              <div class="year-entry">
+                <span class="year-badge">1987</span>
+                <div>
+                  <h3>Himalaya Infra Founded in Nagpur</h3>
+                  <p>Civil engineer Sunil Duddalwar establishes the group with a focus on structural integrity and customer trust.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1990s -->
+          <div class="decade-group" data-decade-group="1990s">
+            <div class="decade-label-col">
+              <span class="decade-num">1990s</span>
+              <span class="decade-title">Early Landmarks</span>
+            </div>
+            <div class="decade-years-col">
+              <div class="year-entry">
+                <span class="year-badge">1992</span>
+                <div>
+                  <h3>Himalaya Apartments</h3>
+                  <p>Delivered one of Nagpur's foundational multi-unit residential communities on schedule.</p>
+                </div>
+              </div>
+              <div class="year-entry">
+                <span class="year-badge">1998</span>
+                <div>
+                  <h3>Him Sai &amp; Manoshanti</h3>
+                  <p>Completed twin heritage residential landmarks known for enduring construction quality.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2000s -->
+          <div class="decade-group" data-decade-group="2000s">
+            <div class="decade-label-col">
+              <span class="decade-num">2000s</span>
+              <span class="decade-title">Expanding Trust</span>
+            </div>
+            <div class="decade-years-col">
+              <div class="year-entry">
+                <span class="year-badge">2004</span>
+                <div>
+                  <h3>Him Gauri</h3>
+                  <p>Completed classic urban residences in West Nagpur, strengthening multi-generational homeowner trust.</p>
+                </div>
+              </div>
+              <div class="year-entry">
+                <span class="year-badge">2008</span>
+                <div>
+                  <h3>CREDAI &amp; Quality Systems</h3>
+                  <p>Expanded engineering governance and regional industry leadership across Vidarbha.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2010s -->
+          <div class="decade-group" data-decade-group="2010s">
+            <div class="decade-label-col">
+              <span class="decade-num">2010s</span>
+              <span class="decade-title">Urban Communities</span>
+            </div>
+            <div class="decade-years-col">
+              <div class="year-entry">
+                <span class="year-badge">2010</span>
+                <div>
+                  <h3>Himalaya Himsagar</h3>
+                  <p>Delivered modern urban apartments in Central Nagpur with spacious ventilated layouts.</p>
+                </div>
+              </div>
+              <div class="year-entry">
+                <span class="year-badge">2015</span>
+                <div>
+                  <h3>Himalaya Paradise</h3>
+                  <p>Completed a landmark residential enclave in South-West Nagpur with community amenities.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2020s -->
+          <div class="decade-group" data-decade-group="2020s">
+            <div class="decade-label-col">
+              <span class="decade-num">2020s</span>
+              <span class="decade-title">Flagship &amp; Commercial Era</span>
+            </div>
+            <div class="decade-years-col">
+              <div class="year-entry">
+                <span class="year-badge">2021</span>
+                <div>
+                  <h3>Himalaya Empire</h3>
+                  <p>Delivered luxury 2 &amp; 3 BHK residences in Narendra Nagar, Nagpur.</p>
+                </div>
+              </div>
+              <div class="year-entry">
+                <span class="year-badge">2023</span>
+                <div>
+                  <h3>Himalaya Capital</h3>
+                  <p>Launched a Grade-A commercial office and retail destination in Central Nagpur.</p>
+                </div>
+              </div>
+              <div class="year-entry">
+                <span class="year-badge">2024</span>
+                <div>
+                  <h3>Himalaya Sunshine</h3>
+                  <p>Introduced an expansive integrated enclave of twin bungalows, row houses, and 2/3 BHK homes in Dabha.</p>
+                </div>
+              </div>
+              <div class="year-entry">
+                <span class="year-badge">2025</span>
+                <div>
+                  <h3>Himalaya Signature</h3>
+                  <p>Unveiled flagship luxury residences featuring spacious Flat No. 101–601 layouts and CII-IGBC green design.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD OF DIRECTORS -->
+    <section class="section directors-section directors-dark" id="leadership">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-tag tag-gold">BOARD OF DIRECTORS</span>
+            <h2 class="section-title text-light">Leadership &amp; Stewardship</h2>
+          </div>
+          <p class="section-lead text-muted-light">
+            Civil engineering leadership combining decades of local trust with global structural expertise.
+          </p>
+        </div>
+
+        <div class="directors-grid">
+          <article class="director-card reveal">
+            <div class="director-portrait">
+              <img
+                src="https://himalayainfra.com/img/Sunil%20Duddalwar%2020170811_163752.jpg"
+                onerror="this.onerror=null;this.src='assets/director-sunil.jpg';"
+                alt="Sunil Duddalwar — Group Chairman & CEO, Himalaya Infra Projects"
+                loading="lazy"
+              />
+              <span class="director-badge">Founder &middot; Est. 1987</span>
+            </div>
+            <div class="director-info">
+              <span class="director-role">Group Chairman &amp; CEO</span>
+              <h3 class="director-name">Sunil Duddalwar</h3>
+              <p class="director-credentials">B.E. Civil (Mysore) &bull; Former President, CREDAI Nagpur</p>
+              <p class="director-bio">
+                Founder since 1987, leading Nagpur's residential and IGBC green-building standards with engineering integrity.
+              </p>
+            </div>
+          </article>
+
+          <article class="director-card reveal">
+            <div class="director-portrait">
+              <img
+                src="https://himalayainfra.com/img/kunalduddalwar.png"
+                onerror="this.onerror=null;this.src='assets/director-kunal.jpg';"
+                alt="Kunal Duddalwar — Group Director, Himalaya Infra Projects"
+                loading="lazy"
+              />
+              <span class="director-badge">Design &amp; Construction</span>
+            </div>
+            <div class="director-info">
+              <span class="director-role">Group Director</span>
+              <h3 class="director-name">Kunal Duddalwar</h3>
+              <p class="director-credentials">B.Tech (VNIT Nagpur) &bull; M.S. Civil (Columbia University, NY)</p>
+              <p class="director-bio">
+                Heads design and execution, bringing international structural rigor and contemporary architecture to every project.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCREDITATIONS & GREEN COMMITMENT -->
+    <section class="section about-accreditations">
+      <div class="container">
+        <div class="accreditations-grid">
+          <div class="accred-item reveal">
+            <span class="accred-tag">INDUSTRY BODY</span>
+            <h3>CREDAI Nagpur</h3>
+            <p>Active leadership and adherence to ethical real-estate development practices across Vidarbha.</p>
+          </div>
+          <div class="accred-item reveal">
+            <span class="accred-tag">SUSTAINABILITY</span>
+            <h3>CII-IGBC Vidarbha</h3>
+            <p>Championing green building architecture, solar readiness, and water conservation.</p>
+          </div>
+          <div class="accred-item reveal">
+            <span class="accred-tag">REGULATORY</span>
+            <h3>MahaRERA Compliant</h3>
+            <p>Full statutory transparency, clear titles, and milestone-driven project accountability.</p>
+          </div>
+          <div class="accred-item reveal">
+            <span class="accred-tag">ENGINEERING</span>
+            <h3>Structural Rigor</h3>
+            <p>Seismic-resilient RCC design and multi-stage quality audits on every site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRESTIGE-STYLE CORPORATE FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="footer-logo" />
+          <p>Shaping Nagpur's skyline since 1987 with sustainable residential communities, twin bungalows, and Grade-A commercial landmarks.</p>
+        </div>
+
+        <form class="footer-newsletter" id="footerNewsletter">
+          <label for="newsletterEmail">Subscribe to Project Launches &amp; Updates</label>
+          <div class="newsletter-input-row">
+            <input type="email" id="newsletterEmail" required placeholder="Enter your email address" />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-directory">
+        <div class="footer-col">
+          <h4>Residential</h4>
+          <a href="index.html#projects">Himalaya Sunshine</a>
+          <a href="index.html#projects">Himalaya Empire</a>
+          <a href="index.html#projects">Himalaya Paradise</a>
+          <a href="index.html#projects">Himalaya Himsagar</a>
+          <a href="index.html#projects">Him Sai &amp; Manoshanti</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Commercial</h4>
+          <a href="index.html#projects">Himalaya Capital</a>
+          <a href="index.html#projects">Corporate Offices</a>
+          <a href="index.html#projects">Retail Showrooms</a>
+          <a href="#contact">Leasing &amp; Enquiries</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <a href="about.html">Legacy Since 1987</a>
+          <a href="#leadership">Board &amp; Leadership</a>
+          <a href="index.html#architecture">Architectural Ethos</a>
+          <a href="index.html#architecture">CII-IGBC Green Living</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="#contact">Schedule Site Visit</a>
+          <a href="index.html#projects">All Projects</a>
+          <a href="#contact">NRI Investment Desk</a>
+          <a href="#contact">RERA &amp; Approvals</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Corporate Office</h4>
+          <p class="footer-address">
+            Himalaya Infra Projects (India) Pvt. Ltd.<br />
+            Nagpur, Maharashtra, India
+          </p>
+          <p class="footer-hours">Mon – Sun: 10:00 AM – 7:00 PM</p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="#contact" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Disclaimer:</strong> Architectural renders, specifications, and project visuals are indicative for conceptual representation. All ongoing developments by Himalaya Infra Projects adhere to applicable MahaRERA guidelines.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Himalaya Infra Projects (India) Pvt. Ltd. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="#contact">Privacy Policy</a>
+          <span>&bull;</span>
+          <a href="#contact">Terms &amp; Conditions</a>
+          <span>&bull;</span>
+          <a href="#contact">RERA Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY WHATSAPP & CALL WIDGET -->
+  <div class="sticky-contact-widget" aria-label="Quick Contact Actions">
+    <a href="tel:+919823000000" class="sticky-widget-btn sticky-call" aria-label="Call Himalaya Infra Projects" title="Call Now">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span class="widget-tooltip">Call Us</span>
+    </a>
+    <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects." target="_blank" rel="noopener noreferrer" class="sticky-widget-btn sticky-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span class="widget-tooltip">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- INQUIRY MODAL -->
+  <div class="modal-backdrop" id="inquiryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <span class="section-tag">PROJECT ENQUIRY</span>
+      <h3 id="modalTitle">Request Brochure &amp; Site Visit</h3>
+      <p class="modal-sub" id="modalProjectSubtitle">Himalaya Infra Projects — Nagpur</p>
+      <form id="modalForm">
+        <input type="hidden" id="modalProjectInput" value="" />
+        <div class="form-group">
+          <label for="modalName">Full Name</label>
+          <input type="text" id="modalName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="modalPhone">Phone / WhatsApp</label>
+          <input type="tel" id="modalPhone" required placeholder="+91 98XXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label for="modalEmail">Email Address</label>
+          <input type="email" id="modalEmail" placeholder="you@example.com" />
+        </div>
+        <button type="submit" class="btn btn-gold btn-full">Confirm Request</button>
+        <p class="form-feedback" id="modalFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
