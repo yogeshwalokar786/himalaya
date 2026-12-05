@@ -339,25 +339,27 @@ document.addEventListener('DOMContentLoaded', () => {
     inquiryModal.setAttribute('aria-hidden', 'true');
   };
 
-  document.querySelectorAll('[data-open-inquiry]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(btn.dataset.openInquiry));
-  });
+  if (inquiryModal && modalClose && modalForm) {
+    document.querySelectorAll('[data-open-inquiry]').forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn.dataset.openInquiry));
+    });
 
-  modalClose.addEventListener('click', closeModal);
-  inquiryModal.addEventListener('click', (e) => {
-    if (e.target === inquiryModal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && inquiryModal.classList.contains('open')) closeModal();
-  });
+    modalClose.addEventListener('click', closeModal);
+    inquiryModal.addEventListener('click', (e) => {
+      if (e.target === inquiryModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && inquiryModal.classList.contains('open')) closeModal();
+    });
 
-  modalForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('modalName').value.trim();
-    const project = modalProjectInput.value || 'Himalaya Infra Projects';
-    modalFeedback.textContent = `Thank you, ${name}. Our advisory team will contact you shortly regarding ${project}.`;
-    modalForm.reset();
-  });
+    modalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const project = modalProjectInput.value || 'Himalaya Infra Projects';
+      modalFeedback.textContent = `Thank you, ${name}. Our advisory team will contact you shortly regarding ${project}.`;
+      modalForm.reset();
+    });
+  }
 
   // Inline CTA Form (if present)
   const inlineForm = document.getElementById('inlineInquiryForm');
