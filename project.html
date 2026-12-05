@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details — Himalaya Infra Projects | Nagpur</title>
+  <meta name="description" content="Detailed architectural overview, floor plan, specifications, and Nagpur location for Himalaya Infra Projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Architectural Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Himalaya Infraprojects Home">
+        <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="about.html">About</a>
+        <a href="projects.html" class="nav-active">Projects</a>
+        <a href="javascript:void(0)" title="Coming Soon">Media</a>
+        <a href="javascript:void(0)" title="Coming Soon">Career</a>
+        <a href="javascript:void(0)" title="Coming Soon">Blogs</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost header-whatsapp-btn"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="drawer-header">
+        <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="drawer-logo" />
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="about.html" class="drawer-link">
+          <span class="drawer-num">01</span>
+          <span class="drawer-label">About</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="projects.html" class="drawer-link">
+          <span class="drawer-num">02</span>
+          <span class="drawer-label">Projects</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="javascript:void(0)" class="drawer-link" title="Coming Soon">
+          <span class="drawer-num">03</span>
+          <span class="drawer-label">Media</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="javascript:void(0)" class="drawer-link" title="Coming Soon">
+          <span class="drawer-num">04</span>
+          <span class="drawer-label">Career</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="javascript:void(0)" class="drawer-link" title="Coming Soon">
+          <span class="drawer-num">05</span>
+          <span class="drawer-label">Blogs</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="#contact" class="drawer-link">
+          <span class="drawer-num">06</span>
+          <span class="drawer-label">Contact Us</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-gold btn-full" data-open-inquiry="General Consultation">Book Site Visit</button>
+        <div class="drawer-quick-links">
+          <a href="tel:+919823000000" class="drawer-quick-pill">Call Us</a>
+          <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects." target="_blank" rel="noopener noreferrer" class="drawer-quick-pill">WhatsApp</a>
+        </div>
+        <p class="drawer-meta">Est. 1987 &middot; Nagpur, Maharashtra</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SINGLE PROJECT HERO BANNER -->
+    <section class="about-hero single-project-hero">
+      <div class="about-hero-media" aria-hidden="true">
+        <img src="assets/hero-architecture.jpg" alt="" class="about-hero-img" id="spHeroImg" />
+        <div class="about-hero-scrim"></div>
+      </div>
+      <div class="container about-hero-inner">
+        <div class="sp-breadcrumb">
+          <a href="projects.html">Projects</a>
+          <span>/</span>
+          <span id="spStageLabel">Current</span>
+        </div>
+        <span class="section-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="spStatusPill">ONGOING · NAGPUR</span>
+        </span>
+        <h1 class="about-hero-title" id="spTitle">Himalaya Signature</h1>
+        <p class="about-hero-sub" id="spSubtitle">
+          Flagship luxury residences in West Nagpur crafted with spacious 3D layouts, cross-ventilation, and CII-IGBC green building standards.
+        </p>
+        <div class="sp-hero-actions">
+          <button type="button" class="btn btn-gold" id="spEnquireBtn" data-open-inquiry="Himalaya Signature">Book Site Visit</button>
+          <a href="#sp-floorplan" class="btn btn-outline-light">View Floor Plan &amp; Specs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY SPECIFICATIONS & BUILDING NUMBERS STRIP (White) -->
+    <section class="section sp-specs-section">
+      <div class="container">
+        <div class="sp-specs-grid sp-specs-6">
+          <div class="sp-spec-item">
+            <span class="sp-spec-label">Location</span>
+            <strong id="spSpecLocation">West Nagpur</strong>
+          </div>
+          <div class="sp-spec-item">
+            <span class="sp-spec-label">Configuration</span>
+            <strong id="spSpecConfig">Flat No. 101 – 601</strong>
+          </div>
+          <div class="sp-spec-item">
+            <span class="sp-spec-label">Total Floors</span>
+            <strong id="spSpecFloors">G + 6 Floors</strong>
+          </div>
+          <div class="sp-spec-item">
+            <span class="sp-spec-label">Flats / Floor</span>
+            <strong id="spSpecFlatsPerFloor">1 Exclusive Flat</strong>
+          </div>
+          <div class="sp-spec-item">
+            <span class="sp-spec-label">Parking / Flat</span>
+            <strong id="spSpecParking">2 Covered Car Parks</strong>
+          </div>
+          <div class="sp-spec-item">
+            <span class="sp-spec-label">Status / Year</span>
+            <strong id="spSpecStatus">Ongoing · 2025</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW & AMENITIES (Black) -->
+    <section class="section about-vision-section">
+      <img src="assets/bg-colony-elevation.png" alt="" class="dark-bg-building" aria-hidden="true" loading="lazy" />
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              ARCHITECTURAL OVERVIEW
+            </span>
+            <h2 class="section-title text-light">Designed for <span class="text-gold">Modern</span> Living</h2>
+          </div>
+          <p class="section-lead text-muted-light" id="spOverviewText">
+            Engineered for natural daylight, privacy, and zero-waste spatial circulation—bringing together structural precision and timeless aesthetics.
+          </p>
+        </div>
+
+        <div class="pillars-grid" id="spAmenitiesGrid">
+          <div class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Cross-Ventilated Design</h3>
+            <p>Wide sit-out balconies and corner-open planning for abundant natural light and airflow.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>RCC Structural Precision</h3>
+            <p>Seismic-resilient engineering supervised by VNIT and Columbia-trained civil engineers.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Sustainable Utilities</h3>
+            <p>Rainwater harvesting, solar-ready common systems, and landscaped green zones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED AMENITIES SECTION (White) -->
+    <section class="section sp-amenities-section" id="sp-amenities">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-tag tag-gold">LIFESTYLE &amp; INFRASTRUCTURE</span>
+            <h2 class="section-title">Curated Amenities</h2>
+          </div>
+          <p class="section-lead">
+            Thoughtfully planned community, safety, and sustainability amenities built into every floor and common zone.
+          </p>
+        </div>
+
+        <div class="sp-amenities-grid">
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <h3>24/7 Security &amp; CCTV</h3>
+            <p>Gated entry, video door phones, and round-the-clock CCTV surveillance.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <path d="m9 10 3-3 3 3M9 14l3 3 3-3"/>
+              </svg>
+            </span>
+            <h3>High-Speed Elevators</h3>
+            <p>Branded automatic passenger &amp; stretcher lifts with power backup.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </span>
+            <h3>EV Charging &amp; Solar</h3>
+            <p>EV charging points in parking bays and solar lighting for common areas.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </span>
+            <h3>Rainwater Harvesting</h3>
+            <p>IGBC-aligned groundwater recharge pits and water-efficient fixtures.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </span>
+            <h3>Landscaped Sit-Outs</h3>
+            <p>Green terrace/podium zones with senior-citizen seating and walkways.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6.5 4v16M17.5 4v16M10 12h4"/>
+              </svg>
+            </span>
+            <h3>Fitness &amp; Yoga Deck</h3>
+            <p>Dedicated indoor wellness &amp; gym space for residents.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="18" height="10" rx="2"/>
+                <path d="M22 11v2M7 12h6"/>
+              </svg>
+            </span>
+            <h3>100% DG Power Backup</h3>
+            <p>Seamless backup for lifts, water pumps, and common-area lighting.</p>
+          </div>
+          <div class="amenity-card reveal">
+            <span class="amenity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
+                <circle cx="6.5" cy="16.5" r="2.5"/>
+                <circle cx="16.5" cy="16.5" r="2.5"/>
+              </svg>
+            </span>
+            <h3>Covered Car Parking</h3>
+            <p>Allotted stilt/basement parking with wide turning radii.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOOR PLAN & GALLERY SHOWCASE (White) -->
+    <section class="section sp-floorplan-section" id="sp-floorplan">
+      <div class="container sp-floorplan-grid">
+        <div class="sp-floorplan-copy reveal">
+          <span class="section-tag tag-gold">SPATIAL LAYOUT</span>
+          <h2 class="section-title" id="spPlanHeading">3D Isometric Floor Plan</h2>
+          <p class="sp-plan-desc" id="spPlanDesc">
+            Thoughtfully zoned living and dining spaces, private bedroom suites, and utility balconies tailored for comfortable family living.
+          </p>
+          <ul class="sp-plan-bullets" id="spPlanBullets">
+            <li>Spacious living &amp; dining hall with natural daylight</li>
+            <li>En-suite bedrooms with cross-ventilated windows</li>
+            <li>Dedicated sit-out balconies &amp; modern kitchen layout</li>
+          </ul>
+          <button type="button" class="btn btn-dark" id="spBrochureBtn" data-open-inquiry="Himalaya Signature">
+            Request Floor Plan PDF
+          </button>
+        </div>
+        <div class="sp-floorplan-visual reveal">
+          <img src="assets/k-flat-101.png" alt="Project Floor Plan Layout" id="spPlanImg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT GALLERIES SECTION (White) -->
+    <section class="section sp-gallery-section" id="sp-gallery">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-tag tag-gold">VISUAL TOUR</span>
+            <h2 class="section-title">Project Gallery</h2>
+          </div>
+          <p class="section-lead">
+            Click any architectural render or site view to inspect full-screen details.
+          </p>
+        </div>
+
+        <div class="sp-gallery-grid" id="spGalleryGrid">
+          <button type="button" class="gallery-item reveal" data-gallery-src="assets/gallery-pool.jpg" data-gallery-caption="Infinity Swimming Pool &amp; Deck">
+            <img src="assets/gallery-pool.jpg" alt="Infinity Swimming Pool and Deck" loading="lazy" />
+            <span class="gallery-caption">Infinity Swimming Pool &amp; Deck</span>
+          </button>
+          <button type="button" class="gallery-item reveal" data-gallery-src="assets/gallery-clubhouse.jpg" data-gallery-caption="Luxury Clubhouse Lounge">
+            <img src="assets/gallery-clubhouse.jpg" alt="Luxury Clubhouse Lounge" loading="lazy" />
+            <span class="gallery-caption">Luxury Clubhouse Lounge</span>
+          </button>
+          <button type="button" class="gallery-item reveal" data-gallery-src="assets/gallery-lobby.jpg" data-gallery-caption="Double-Height Entrance Lobby">
+            <img src="assets/gallery-lobby.jpg" alt="Double-Height Entrance Lobby" loading="lazy" />
+            <span class="gallery-caption">Double-Height Entrance Lobby</span>
+          </button>
+          <button type="button" class="gallery-item reveal" data-gallery-src="assets/hero-architecture.jpg" data-gallery-caption="Twilight Exterior Elevation">
+            <img src="assets/hero-architecture.jpg" alt="Twilight Exterior Elevation" loading="lazy" />
+            <span class="gallery-caption">Twilight Exterior Elevation</span>
+          </button>
+          <button type="button" class="gallery-item reveal" data-gallery-src="assets/project-empire.jpg" data-gallery-caption="Courtyard &amp; Balcony Facade">
+            <img src="assets/project-empire.jpg" alt="Courtyard and Balcony Facade" loading="lazy" />
+            <span class="gallery-caption">Courtyard &amp; Balcony Facade</span>
+          </button>
+          <button type="button" class="gallery-item reveal" data-gallery-src="assets/project-sunshine.jpg" data-gallery-caption="Landscaped Avenues &amp; Greens">
+            <img src="assets/project-sunshine.jpg" alt="Landscaped Avenues and Greens" loading="lazy" />
+            <span class="gallery-caption">Landscaped Avenues &amp; Greens</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT LOCATION IN NAGPUR (Black) -->
+    <section class="section map-section" id="sp-location">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              LOCATION &amp; CONNECTIVITY
+            </span>
+            <h2 class="section-title text-light">Situated in <span class="text-gold" id="spMapLocHeading">West Nagpur</span></h2>
+          </div>
+          <a href="projects.html" class="btn btn-outline-light">&larr; Back to All Projects</a>
+        </div>
+
+        <div class="sp-single-map-wrap">
+          <div id="spNagpurMap" class="nagpur-google-map"></div>
+        </div>
+
+        <!-- MAHARERA REGISTRATION & QR COMPLIANCE CARD -->
+        <div class="sp-rera-card reveal">
+          <div class="rera-qr-box" aria-label="MahaRERA Verification QR Code">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="100" height="100" rx="4" fill="#ffffff"/>
+              <rect x="8" y="8" width="26" height="26" stroke="#000000" stroke-width="5"/>
+              <rect x="16" y="16" width="10" height="10" fill="#000000"/>
+              <rect x="66" y="8" width="26" height="26" stroke="#000000" stroke-width="5"/>
+              <rect x="74" y="16" width="10" height="10" fill="#000000"/>
+              <rect x="8" y="66" width="26" height="26" stroke="#000000" stroke-width="5"/>
+              <rect x="16" y="74" width="10" height="10" fill="#000000"/>
+              <path d="M42 10h6v6h-6zm12 0h6v12h-6zm-12 14h6v12h-6zm12 6h6v6h-6zM10 42h12v6H10zm18 0h12v6H28zm18 0h12v12H46zm18 0h12v6H64zm18 0h10v6H82zM42 58h12v6H42zm18 0h6v12h-6zm12 6h12v6H72zm-30 10h12v6H42zm18 6h12v12H60zm18 0h14v6H78zM42 84h12v8H42z" fill="#000000"/>
+            </svg>
+          </div>
+          <div class="rera-info">
+            <span class="rera-tag">MAHARERA REGISTERED</span>
+            <h3>MahaRERA Registration: <span id="spReraNumber">P50500054321</span></h3>
+            <p>
+              This development is registered under the Maharashtra Real Estate Regulatory Authority (MahaRERA). Verify official project approvals, floor plans, and completion timelines at <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" class="rera-link">maharera.maharashtra.gov.in</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRESTIGE-STYLE CORPORATE FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="footer-logo" />
+          <p>Shaping Nagpur's skyline since 1987 with sustainable residential communities, twin bungalows, and Grade-A commercial landmarks.</p>
+        </div>
+
+        <form class="footer-newsletter" id="footerNewsletter">
+          <label for="newsletterEmail">Subscribe to Project Launches &amp; Updates</label>
+          <div class="newsletter-input-row">
+            <input type="email" id="newsletterEmail" required placeholder="Enter your email address" />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-directory">
+        <div class="footer-col">
+          <h4>Residential</h4>
+          <a href="project.html?id=signature">Himalaya Signature</a>
+          <a href="project.html?id=sunshine">Himalaya Sunshine</a>
+          <a href="project.html?id=empire">Himalaya Empire</a>
+          <a href="project.html?id=paradise">Himalaya Paradise</a>
+          <a href="project.html?id=himsai">Him Sai &amp; Manoshanti</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Commercial</h4>
+          <a href="project.html?id=capital">Himalaya Capital</a>
+          <a href="project.html?id=business-park">Himalaya Business Park</a>
+          <a href="projects.html">All Developments</a>
+          <a href="javascript:void(0)">Leasing &amp; Enquiries</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <a href="about.html">Legacy Since 1987</a>
+          <a href="about.html#leadership">Board &amp; Leadership</a>
+          <a href="javascript:void(0)">Architectural Ethos</a>
+          <a href="javascript:void(0)">CII-IGBC Green Living</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="javascript:void(0)">Schedule Site Visit</a>
+          <a href="projects.html">All Projects</a>
+          <a href="javascript:void(0)">NRI Investment Desk</a>
+          <a href="javascript:void(0)">RERA &amp; Approvals</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Corporate Office</h4>
+          <p class="footer-address">
+            Himalaya Infra Projects (India) Pvt. Ltd.<br />
+            Nagpur, Maharashtra, India
+          </p>
+          <p class="footer-hours">Mon – Sun: 10:00 AM – 7:00 PM</p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="javascript:void(0)" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Disclaimer:</strong> Architectural renders, specifications, and project visuals are indicative for conceptual representation. All ongoing developments by Himalaya Infra Projects adhere to applicable MahaRERA guidelines.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Himalaya Infra Projects (India) Pvt. Ltd. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)">Privacy Policy</a>
+          <span>&bull;</span>
+          <a href="javascript:void(0)">Terms &amp; Conditions</a>
+          <span>&bull;</span>
+          <a href="javascript:void(0)">RERA Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY WHATSAPP & CALL WIDGET -->
+  <div class="sticky-contact-widget" aria-label="Quick Contact Actions">
+    <a href="tel:+919823000000" class="sticky-widget-btn sticky-call" aria-label="Call Himalaya Infra Projects" title="Call Now">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span class="widget-tooltip">Call Us</span>
+    </a>
+    <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects." target="_blank" rel="noopener noreferrer" class="sticky-widget-btn sticky-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span class="widget-tooltip">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal-backdrop lightbox-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery Image Preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- INQUIRY MODAL -->
+  <div class="modal-backdrop" id="inquiryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <span class="section-tag">PROJECT ENQUIRY</span>
+      <h3 id="modalTitle">Request Brochure &amp; Site Visit</h3>
+      <p class="modal-sub" id="modalProjectSubtitle">Himalaya Infra Projects — Nagpur</p>
+      <form id="modalForm">
+        <input type="hidden" id="modalProjectInput" value="" />
+        <div class="form-group">
+          <label for="modalName">Full Name</label>
+          <input type="text" id="modalName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="modalPhone">Phone / WhatsApp</label>
+          <input type="tel" id="modalPhone" required placeholder="+91 98XXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label for="modalEmail">Email Address</label>
+          <input type="email" id="modalEmail" placeholder="you@example.com" />
+        </div>
+        <button type="submit" class="btn btn-gold btn-full">Confirm Request</button>
+        <p class="form-feedback" id="modalFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

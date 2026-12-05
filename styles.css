@@ -2674,6 +2674,438 @@ button {
   }
 }
 
+/* ==========================================================================
+   PROJECTS PAGE (Current, Upcoming & Past)
+   ========================================================================== */
+
+.projects-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.projects-stage-white {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.projects-stage-dark {
+  position: relative;
+  background-color: #000000;
+  color: var(--text-light);
+  overflow: hidden;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.projects-stage-dark .container {
+  position: relative;
+  z-index: 2;
+}
+
+.projects-stage-dark .dark-bg-building {
+  opacity: 0.2;
+}
+
+.project-card-dark {
+  background-color: #090909;
+  border-color: var(--border-dark);
+}
+
+.project-card-dark .project-meta {
+  color: var(--text-muted-light);
+}
+
+.project-card-dark .project-title {
+  color: #ffffff;
+}
+
+.project-card-dark .project-desc {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.project-card-dark .text-link {
+  color: #ffffff;
+}
+
+.project-card-dark .text-link:hover {
+  color: var(--gold);
+}
+
+.status-upcoming {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #000000;
+}
+
+/* ==========================================================================
+   SINGLE PROJECT PAGE (project.html)
+   ========================================================================== */
+
+.sp-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-light);
+  margin-bottom: 1rem;
+}
+
+.sp-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.sp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.sp-specs-section {
+  background-color: #ffffff;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.sp-specs-6 {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.sp-amenities-section {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.amenity-card {
+  padding: 1.45rem 1.3rem;
+  background-color: #fafafa;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.amenity-card:hover {
+  border-color: #000000;
+  transform: translateY(-3px);
+}
+
+.amenity-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background-color: #000000;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.amenity-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.amenity-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 0.35rem;
+}
+
+.amenity-card p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.sp-rera-card {
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background-color: #090909;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.rera-qr-box {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.rera-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rera-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.rera-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.rera-info p {
+  font-size: 0.84rem;
+  color: var(--text-muted-light);
+  line-height: 1.55;
+}
+
+.rera-link {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.sp-spec-item {
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.sp-spec-item:last-child {
+  border-right: none;
+}
+
+.sp-spec-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.sp-spec-item strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #000000;
+}
+
+.sp-floorplan-section {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-floorplan-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.sp-plan-desc {
+  margin-top: 1rem;
+  margin-bottom: 1.4rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.sp-plan-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.sp-plan-bullets li::before {
+  content: '— ';
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.sp-floorplan-visual {
+  background-color: #fafafa;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-floorplan-visual img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.sp-single-map-wrap {
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 380px;
+}
+
+.sp-single-map-wrap .nagpur-google-map {
+  min-height: 380px;
+}
+
+@media (max-width: 1024px) {
+  .sp-specs-grid,
+  .sp-specs-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sp-amenities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sp-spec-item:nth-child(2) {
+    border-right: none;
+  }
+  .sp-floorplan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-specs-grid,
+  .sp-specs-6,
+  .sp-amenities-grid {
+    grid-template-columns: 1fr;
+  }
+  .sp-rera-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sp-spec-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-right: 0;
+    padding-bottom: 1rem;
+  }
+  .sp-spec-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+/* Project Galleries & Lightbox */
+.sp-gallery-section {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border-subtle);
+  background-color: #f2f2f2;
+  padding: 0;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: min(980px, 94vw);
+  text-align: center;
+}
+
+.lightbox-inner img {
+  max-height: 80vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-elevated);
+}
+
+.lightbox-inner p {
+  margin-top: 0.85rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  font-size: 2rem;
+  color: #ffffff;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .sp-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;

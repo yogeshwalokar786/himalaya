@@ -398,6 +398,337 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Single Project Page Dynamic Loader (project.html?id=...)
+  const spTitle = document.getElementById('spTitle');
+  if (spTitle) {
+    const projectCatalog = {
+      signature: {
+        name: 'Himalaya Signature',
+        stage: 'Current',
+        statusPill: 'CURRENT · ONGOING · NAGPUR',
+        subtitle: 'Flagship luxury residences in West Nagpur crafted with spacious 3D layouts, cross-ventilation, and CII-IGBC green building standards.',
+        location: 'West Nagpur',
+        config: 'Flat No. 101 – 601',
+        floors: 'G + 6 Floors',
+        flatsPerFloor: '1 Exclusive Flat',
+        parking: '2 Covered Car Parks',
+        rera: 'P50500054321',
+        statusYear: 'Ongoing · 2025',
+        heroImg: 'assets/hero-architecture.jpg',
+        planImg: 'assets/k-flat-101.png',
+        planHeading: '3D Isometric Floor Plan (101 – 601)',
+        planDesc: 'Engineered for effortless natural daylight, privacy, and zero-waste circulation—featuring expansive living and dining zones, en-suite bedrooms, and private sit-out balconies.',
+        coords: [21.1498, 79.0485],
+      },
+      sunshine: {
+        name: 'Himalaya Sunshine',
+        stage: 'Current',
+        statusPill: 'CURRENT · ONGOING · DABHA',
+        subtitle: 'An integrated residential enclave in Dabha blending private twin bungalows, contemporary row houses, and sunlit 2 & 3 BHK apartments.',
+        location: 'Dabha, Nagpur',
+        config: 'Bungalows & 2/3 BHK',
+        floors: 'G + 4 Floors / Villas',
+        flatsPerFloor: '4 Flats / Floor',
+        parking: '1–2 Covered Car Parks',
+        rera: 'P50500048912',
+        statusYear: 'Ongoing · 2024',
+        heroImg: 'assets/project-sunshine.jpg',
+        planImg: 'assets/project-sunshine.jpg',
+        planHeading: 'Enclave & Villa Masterview',
+        planDesc: 'Thoughtfully planned low-density living surrounded by landscaped avenues, children’s play areas, and serene green parks in Dabha.',
+        coords: [21.1705, 78.9990],
+      },
+      capital: {
+        name: 'Himalaya Capital',
+        stage: 'Current',
+        statusPill: 'CURRENT · COMMERCIAL · NAGPUR',
+        subtitle: 'Grade-A commercial destination in Central Nagpur engineered for corporate headquarters, boutique retail showrooms, and enterprise offices.',
+        location: 'Central Nagpur',
+        config: 'Offices & Retail',
+        floors: 'B + G + 8 Floors',
+        flatsPerFloor: '6 Units / Floor',
+        parking: 'Multi-Level Basement',
+        rera: 'P50500051204',
+        statusYear: 'Ongoing · 2023',
+        heroImg: 'assets/project-capital.jpg',
+        planImg: 'assets/project-capital.jpg',
+        planHeading: 'Commercial Plaza & Floor Plates',
+        planDesc: 'Flexible, column-free commercial floor plates with double-height retail frontage, ample parking, and high-visibility arterial access.',
+        coords: [21.1458, 79.0882],
+      },
+      empire: {
+        name: 'Himalaya Empire',
+        stage: 'Current',
+        statusPill: 'CURRENT · READY TO MOVE · NAGPUR',
+        subtitle: 'Elevated urban living in Narendra Nagar offering spacious 2 & 3 BHK residences ready for immediate possession.',
+        location: 'Narendra Nagar, Nagpur',
+        config: '2 & 3 BHK Residences',
+        floors: 'G + 7 Floors',
+        flatsPerFloor: '4 Flats / Floor',
+        parking: '1 Covered Car Park',
+        rera: 'P50500031088',
+        statusYear: 'Ready to Move · 2021',
+        heroImg: 'assets/project-empire.jpg',
+        planImg: 'assets/project-empire.jpg',
+        planHeading: 'Ready-to-Move Residences',
+        planDesc: 'Move into a thriving residential community with superior structural finishes, spacious balconies, and seamless Wardha Road connectivity.',
+        coords: [21.1072, 79.0706],
+      },
+      'signature-2': {
+        name: 'Himalaya Signature Phase II',
+        stage: 'Upcoming',
+        statusPill: 'UPCOMING · 2026 · WEST NAGPUR',
+        subtitle: 'Next-generation IGBC-certified sky residences featuring private decks, smart home readiness, and curated lifestyle amenities.',
+        location: 'West Nagpur',
+        config: '3 & 4 BHK Sky Residences',
+        floors: 'G + 12 Floors',
+        flatsPerFloor: '2 Flats / Floor',
+        parking: '2 Covered EV Parks',
+        rera: 'Applied (MahaRERA)',
+        statusYear: 'Upcoming · 2026',
+        heroImg: 'assets/hero-architecture.jpg',
+        planImg: 'assets/k-flat-101.png',
+        planHeading: 'Signature Phase II Spatial Concept',
+        planDesc: 'Expanding on the flagship Signature design with larger sky decks, enhanced acoustic insulation, and EV-ready parking.',
+        coords: [21.1515, 79.0460],
+      },
+      'business-park': {
+        name: 'Himalaya Business Park',
+        stage: 'Upcoming',
+        statusPill: 'UPCOMING · COMMERCIAL · WARDHA RD',
+        subtitle: 'A contemporary commercial hub strategically positioned along Nagpur’s Wardha Road corridor with double-height retail plazas.',
+        location: 'Wardha Road Corridor',
+        config: 'Corporate Suites & Retail',
+        floors: '2B + G + 10 Floors',
+        flatsPerFloor: '8 Suites / Floor',
+        parking: '2-Tier Basement Parking',
+        rera: 'Applied (MahaRERA)',
+        statusYear: 'Upcoming · 2026',
+        heroImg: 'assets/project-capital.jpg',
+        planImg: 'assets/project-capital.jpg',
+        planHeading: 'Business Hub Masterplan',
+        planDesc: 'Engineered for IT firms, medical hubs, and flagship retail showrooms near Nagpur Airport and Metro connectivity.',
+        coords: [21.0950, 79.0650],
+      },
+      greens: {
+        name: 'Himalaya Greens',
+        stage: 'Upcoming',
+        statusPill: 'UPCOMING · VILLA ENCLAVE · NAGPUR',
+        subtitle: 'Low-density gated villa community designed around tree-lined avenues, rainwater harvesting, and tranquil open parks.',
+        location: 'Outer Ring Road, Nagpur',
+        config: 'Bespoke Villas & Plots',
+        floors: 'G + 1 Duplex Villas',
+        flatsPerFloor: 'Independent Plots',
+        parking: '2 Private Car Bays',
+        rera: 'Applied (MahaRERA)',
+        statusYear: 'Upcoming · 2026',
+        heroImg: 'assets/project-sunshine.jpg',
+        planImg: 'assets/project-sunshine.jpg',
+        planHeading: 'Gated Villa Masterplan',
+        planDesc: 'Spacious plots and bespoke twin bungalows crafted for multi-generational families seeking greenery and privacy.',
+        coords: [21.1780, 79.0120],
+      },
+      paradise: {
+        name: 'Himalaya Paradise',
+        stage: 'Past',
+        statusPill: 'PAST LANDMARK · COMPLETED 2015',
+        subtitle: 'A celebrated residential address in South-West Nagpur known for enduring structural quality and a thriving community.',
+        location: 'South-West Nagpur',
+        config: 'Residential Enclave',
+        floors: 'G + 5 Floors',
+        flatsPerFloor: '4 Flats / Floor',
+        parking: '1 Covered Car Park',
+        rera: 'OC Received (2015)',
+        statusYear: 'Completed · 2015',
+        heroImg: 'assets/project-empire.jpg',
+        planImg: 'assets/project-empire.jpg',
+        planHeading: 'Delivered Community Showcase',
+        planDesc: 'Delivered on schedule with timeless architectural proportions and sustainable rainwater management.',
+        coords: [21.1185, 79.0460],
+      },
+      himsagar: {
+        name: 'Himalaya Himsagar',
+        stage: 'Past',
+        statusPill: 'PAST LANDMARK · COMPLETED 2010',
+        subtitle: 'Thoughtfully planned urban apartments in Central Nagpur setting a benchmark for residential reliability.',
+        location: 'Central Nagpur',
+        config: 'Urban Apartments',
+        floors: 'G + 4 Floors',
+        flatsPerFloor: '4 Flats / Floor',
+        parking: '1 Stilt Car Park',
+        rera: 'OC Received (2010)',
+        statusYear: 'Completed · 2010',
+        heroImg: 'assets/hero-architecture.jpg',
+        planImg: 'assets/hero-architecture.jpg',
+        planHeading: 'Central Nagpur Landmark',
+        planDesc: 'Built with rigorous civil engineering standards and spacious cross-ventilated layouts.',
+        coords: [21.1535, 79.1120],
+      },
+      himgauri: {
+        name: 'Him Gauri',
+        stage: 'Past',
+        statusPill: 'PAST LANDMARK · COMPLETED 2004',
+        subtitle: 'Classic residential apartments in West Nagpur recognized for timeless proportions and lasting homeowner satisfaction.',
+        location: 'West Nagpur',
+        config: 'Classic Residences',
+        floors: 'G + 4 Floors',
+        flatsPerFloor: '3 Flats / Floor',
+        parking: '1 Stilt Car Park',
+        rera: 'OC Received (2004)',
+        statusYear: 'Completed · 2004',
+        heroImg: 'assets/project-sunshine.jpg',
+        planImg: 'assets/project-sunshine.jpg',
+        planHeading: 'Classic West Nagpur Living',
+        planDesc: 'A quiet, well-maintained residential community trusted by families for over two decades.',
+        coords: [21.1420, 79.0585],
+      },
+      himsai: {
+        name: 'Him Sai & Manoshanti',
+        stage: 'Past',
+        statusPill: 'PAST LANDMARK · COMPLETED 1998',
+        subtitle: 'Twin foundational residential landmarks built on civil engineering integrity and enduring craftsmanship.',
+        location: 'Nagpur',
+        config: 'Heritage Residences',
+        floors: 'G + 3 Floors',
+        flatsPerFloor: '4 Flats / Floor',
+        parking: 'Allotted Parking',
+        rera: 'OC Received (1998)',
+        statusYear: 'Completed · 1998',
+        heroImg: 'assets/project-empire.jpg',
+        planImg: 'assets/project-empire.jpg',
+        planHeading: 'Foundational Craftsmanship',
+        planDesc: 'Among our earliest landmarks that established Himalaya Infra’s reputation for structural permanence.',
+        coords: [21.1245, 79.0925],
+      },
+      apartments: {
+        name: 'Himalaya Apartments',
+        stage: 'Past',
+        statusPill: 'PAST LANDMARK · COMPLETED 1992',
+        subtitle: 'One of our earliest residential communities in Nagpur, establishing the trust that defines Himalaya Infra today.',
+        location: 'Nagpur',
+        config: 'Foundational Landmark',
+        floors: 'G + 3 Floors',
+        flatsPerFloor: '4 Flats / Floor',
+        parking: 'Allotted Parking',
+        rera: 'OC Received (1992)',
+        statusYear: 'Completed · 1992',
+        heroImg: 'assets/project-capital.jpg',
+        planImg: 'assets/project-capital.jpg',
+        planHeading: 'Where the Legacy Began',
+        planDesc: 'Delivered in 1992 with enduring construction quality that continues to serve residents decades later.',
+        coords: [21.1365, 79.0760],
+      },
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || 'signature';
+    const data = projectCatalog[id] || projectCatalog.signature;
+
+    document.title = `${data.name} — Himalaya Infra Projects | Nagpur`;
+    document.getElementById('spStageLabel').textContent = data.stage;
+    document.getElementById('spStatusPill').textContent = data.statusPill;
+    spTitle.textContent = data.name;
+    document.getElementById('spSubtitle').textContent = data.subtitle;
+    document.getElementById('spSpecLocation').textContent = data.location;
+    document.getElementById('spSpecConfig').textContent = data.config;
+    document.getElementById('spSpecFloors').textContent = data.floors;
+    document.getElementById('spSpecFlatsPerFloor').textContent = data.flatsPerFloor;
+    document.getElementById('spSpecParking').textContent = data.parking;
+    document.getElementById('spSpecStatus').textContent = data.statusYear;
+    document.getElementById('spReraNumber').textContent = data.rera;
+    document.getElementById('spHeroImg').src = data.heroImg;
+    document.getElementById('spHeroImg').alt = data.name;
+    document.getElementById('spPlanHeading').textContent = data.planHeading;
+    document.getElementById('spPlanDesc').textContent = data.planDesc;
+    document.getElementById('spPlanImg').src = data.planImg;
+    document.getElementById('spPlanImg').alt = `${data.name} Layout`;
+    document.getElementById('spMapLocHeading').textContent = data.location;
+    document.getElementById('spEnquireBtn').dataset.openInquiry = data.name;
+    document.getElementById('spBrochureBtn').dataset.openInquiry = `${data.name} Floor Plan`;
+
+    const spMapEl = document.getElementById('spNagpurMap');
+    if (spMapEl && typeof L !== 'undefined') {
+      const spMap = L.map('spNagpurMap', {
+        center: data.coords,
+        zoom: 14,
+        dragging: false,
+        touchZoom: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        zoomControl: false,
+      });
+      L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '&copy; Google Maps',
+      }).addTo(spMap);
+      const pinIcon = L.divIcon({
+        className: 'himalaya-map-pin-wrap',
+        html: '<div class="himalaya-map-pin active"><span class="pin-pulse"></span><span class="pin-dot"></span></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      });
+      L.marker(data.coords, { icon: pinIcon })
+        .addTo(spMap)
+        .bindTooltip(`<span class="tt-year">${data.statusYear}</span><strong>${data.name}</strong><span class="tt-loc">${data.location}</span>`, {
+          direction: 'top',
+          offset: [0, -10],
+          className: 'himalaya-map-tooltip',
+          permanent: true,
+        });
+    }
+  }
+
+  // Project Gallery Lightbox (project.html)
+  const galleryLightbox = document.getElementById('galleryLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const galleryButtons = document.querySelectorAll('[data-gallery-src]');
+
+  if (galleryLightbox && lightboxImg && galleryButtons.length) {
+    const closeLightbox = () => {
+      galleryLightbox.classList.remove('open');
+      galleryLightbox.setAttribute('aria-hidden', 'true');
+    };
+
+    galleryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lightboxImg.src = btn.dataset.gallerySrc;
+        lightboxImg.alt = btn.dataset.galleryCaption || 'Project Gallery';
+        if (lightboxCaption) lightboxCaption.textContent = btn.dataset.galleryCaption || '';
+        galleryLightbox.classList.add('open');
+        galleryLightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    galleryLightbox.addEventListener('click', (e) => {
+      if (e.target === galleryLightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && galleryLightbox.classList.contains('open')) closeLightbox();
+    });
+  }
+
+  // Projects Page Stage Filter Tabs (All / Current / Upcoming / Past)
+  const projTabs = document.querySelectorAll('[data-proj-tab]');
+  const projSections = document.querySelectorAll('[data-proj-section]');
+
+  if (projTabs.length && projSections.length) {
+    projTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.projTab;
+        projTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        projSections.forEach((sec) => {
+          const show = selected === 'all' || sec.dataset.projSection === selected;
+          sec.hidden = !show;
+        });
+      });
+    });
+  }
+
   // About Page Decade-by-Decade Timeline Tabs
   const decadeTabs = document.querySelectorAll('[data-decade]');
   const decadeGroups = document.querySelectorAll('[data-decade-group]');
