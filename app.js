@@ -11,12 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerClose = document.getElementById('drawerClose');
   const drawerLinks = document.querySelectorAll('.drawer-link');
 
-  // Hero Video Controls & Ready State
+  // Hero Video Ready State
   const heroVideo = document.getElementById('heroVideo');
-  const videoPlayToggle = document.getElementById('videoPlayToggle');
-  const videoPlayIcon = document.getElementById('videoPlayIcon');
-  const videoMuteToggle = document.getElementById('videoMuteToggle');
-  const videoMuteIcon = document.getElementById('videoMuteIcon');
 
   if (heroVideo) {
     const markVideoReady = () => heroVideo.classList.add('is-ready');
@@ -27,27 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
     heroVideo.addEventListener('canplay', markVideoReady);
     heroVideo.addEventListener('playing', markVideoReady);
     heroVideo.play().catch(() => {});
-
-    videoPlayToggle.addEventListener('click', () => {
-      if (heroVideo.paused) {
-        heroVideo.play().catch(() => {});
-        videoPlayIcon.textContent = '❚❚';
-        videoPlayToggle.setAttribute('aria-label', 'Pause background video');
-      } else {
-        heroVideo.pause();
-        videoPlayIcon.textContent = '▶';
-        videoPlayToggle.setAttribute('aria-label', 'Play background video');
-      }
-    });
-
-    videoMuteToggle.addEventListener('click', () => {
-      heroVideo.muted = !heroVideo.muted;
-      videoMuteIcon.textContent = heroVideo.muted ? '🔇' : '🔊';
-      videoMuteToggle.setAttribute(
-        'aria-label',
-        heroVideo.muted ? 'Unmute background video' : 'Mute background video'
-      );
-    });
   }
 
   // Sticky Header Scroll State
