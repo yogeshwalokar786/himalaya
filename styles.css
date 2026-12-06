@@ -4143,3 +4143,106 @@ a.clipping-source-link:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.career-cta-section {
+  background: #0a0b0e;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.career-cta-card {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: #111318;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 2.75rem;
+}
+
+.career-cta-copy h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0.5rem 0 1rem;
+}
+
+.career-cta-copy p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 1.25rem;
+  max-width: 560px;
+}
+
+.career-cta-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.career-cta-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.career-cta-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #c59b4f;
+  font-weight: 700;
+}
+
+.career-cta-panel {
+  background: #0a0b0e;
+  border: 1px solid rgba(197, 155, 79, 0.35);
+  border-radius: 14px;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.career-cta-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c59b4f;
+}
+
+.career-cta-panel h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  word-break: break-word;
+}
+
+.career-cta-panel p {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 0.85rem;
+}
+
+.career-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .career-cta-card {
+    grid-template-columns: 1fr;
+    padding: 1.85rem;
+    gap: 1.75rem;
+  }
+}
