@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media &amp; Press — Himalaya Infra Projects | Nagpur</title>
+  <meta name="description" content="Press coverage, newspaper clippings, and online news features of Himalaya Infra Projects across The Times of India, The Hitavada, Dainik Bhaskar, Navbharat, and Lokmat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Architectural Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Himalaya Infraprojects Home">
+        <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="media.html" class="nav-active">Media</a>
+        <a href="career.html">Career</a>
+        <a href="javascript:void(0)" title="Coming Soon">Blogs</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ghost header-whatsapp-btn"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="drawer-header">
+        <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="drawer-logo" />
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="about.html" class="drawer-link">
+          <span class="drawer-num">01</span>
+          <span class="drawer-label">About</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="projects.html" class="drawer-link">
+          <span class="drawer-num">02</span>
+          <span class="drawer-label">Projects</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="media.html" class="drawer-link">
+          <span class="drawer-num">03</span>
+          <span class="drawer-label">Media</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="career.html" class="drawer-link">
+          <span class="drawer-num">04</span>
+          <span class="drawer-label">Career</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="javascript:void(0)" class="drawer-link" title="Coming Soon">
+          <span class="drawer-num">05</span>
+          <span class="drawer-label">Blogs</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="contact.html" class="drawer-link">
+          <span class="drawer-num">06</span>
+          <span class="drawer-label">Contact Us</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <a href="tel:+919823000000" class="btn btn-gold btn-full">Call Advisory Desk</a>
+        <div class="drawer-quick-links">
+          <a href="tel:+919823000000" class="drawer-quick-pill">Call Us</a>
+          <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects." target="_blank" rel="noopener noreferrer" class="drawer-quick-pill">WhatsApp</a>
+        </div>
+        <p class="drawer-meta">Est. 1987 &middot; Nagpur, Maharashtra</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- MEDIA HERO BANNER -->
+    <section class="about-hero">
+      <div class="about-hero-media" aria-hidden="true">
+        <img src="assets/project-empire.jpg" alt="Himalaya Infra Projects in the Media" class="about-hero-img" />
+        <div class="about-hero-scrim"></div>
+      </div>
+      <div class="container about-hero-inner">
+        <span class="section-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          PRESS &amp; MEDIA ARCHIVE · NAGPUR
+        </span>
+        <h1 class="about-hero-title">
+          Himalaya Infra in the <span class="text-gold">News</span>.
+        </h1>
+        <p class="about-hero-sub">
+          Explore our official print press archive across The Times of India, The Hitavada, Dainik Bhaskar, Navbharat, and Lokmat.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRINT & NEWSPAPER CLIPPINGS ARCHIVE -->
+    <section class="section media-archive-section">
+      <div class="container">
+        <div class="media-stats-strip reveal">
+          <div class="media-stat-item">
+            <span class="media-stat-num">20</span>
+            <span class="media-stat-label">Archival Print Cutouts</span>
+          </div>
+          <div class="media-stat-item">
+            <span class="media-stat-num">5</span>
+            <span class="media-stat-label">Leading Newspapers</span>
+          </div>
+          <div class="media-stat-item">
+            <span class="media-stat-num">2007–2017</span>
+            <span class="media-stat-label">Decade of Coverage</span>
+          </div>
+          <div class="media-stat-item">
+            <span class="media-stat-num">Nagpur</span>
+            <span class="media-stat-label">CREDAI &amp; Urban Policy</span>
+          </div>
+        </div>
+
+        <div class="section-header-split">
+          <div>
+            <span class="section-tag tag-gold">PRINT ARCHIVE</span>
+            <h2 class="section-title">Newspaper Clippings</h2>
+          </div>
+          <p class="section-lead">
+            Original print newspaper cutouts from Himalaya Infra&rsquo;s official press archive. Click any cutout to read in full resolution.
+          </p>
+        </div>
+
+        <div class="media-toolbar">
+          <div class="media-filter-bar" role="tablist" aria-label="Filter newspaper clippings by publication">
+            <button type="button" class="media-filter-btn active" data-pub="all">All (20)</button>
+            <button type="button" class="media-filter-btn" data-pub="The Hitavada">The Hitavada (9)</button>
+            <button type="button" class="media-filter-btn" data-pub="Navbharat">Navbharat (5)</button>
+            <button type="button" class="media-filter-btn" data-pub="The Times Of India">Times of India (3)</button>
+            <button type="button" class="media-filter-btn" data-pub="Dainik Bhaskar">Dainik Bhaskar (2)</button>
+            <button type="button" class="media-filter-btn" data-pub="Lokmat">Lokmat (1)</button>
+          </div>
+          <span class="media-count-label" id="mediaCountLabel">Showing 20 of 20 clippings</span>
+        </div>
+
+        <div class="media-clippings-grid" id="mediaClippingsGrid">
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/n18.jpeg" data-title="The Hitavada — 28 October 2017" aria-label="View The Hitavada 28 October 2017 clipping">
+              <img src="assets/media/n18.jpeg" alt="The Hitavada newspaper clipping dated 28 October 2017" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">28 October 2017</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/n17.jpeg" data-title="The Hitavada — 25 October 2017" aria-label="View The Hitavada 25 October 2017 clipping">
+              <img src="assets/media/n17.jpeg" alt="The Hitavada newspaper clipping dated 25 October 2017" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">25 October 2017</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Dainik Bhaskar">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/dbnews.jpeg" data-title="Dainik Bhaskar — 06 October 2017" aria-label="View Dainik Bhaskar 06 October 2017 clipping">
+              <img src="assets/media/dbnews.jpeg" alt="Dainik Bhaskar newspaper clipping dated 06 October 2017" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">06 October 2017</span>
+              <h3>Dainik Bhaskar</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-9.jpg" data-title="The Hitavada — 15 January 2017" aria-label="View The Hitavada 15 January 2017 clipping">
+              <img src="assets/media/news-9.jpg" alt="The Hitavada newspaper clipping dated 15 January 2017" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">15 January 2017</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-10.jpg" data-title="The Hitavada — 09 January 2017" aria-label="View The Hitavada 09 January 2017 clipping">
+              <img src="assets/media/news-10.jpg" alt="The Hitavada newspaper clipping dated 09 January 2017" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">09 January 2017</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-11.jpg" data-title="The Hitavada — 02 January 2017" aria-label="View The Hitavada 02 January 2017 clipping">
+              <img src="assets/media/news-11.jpg" alt="The Hitavada newspaper clipping dated 02 January 2017" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">02 January 2017</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Navbharat">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-16.jpg" data-title="Navbharat — 16 October 2016" aria-label="View Navbharat 16 October 2016 clipping">
+              <img src="assets/media/news-16.jpg" alt="Navbharat newspaper clipping dated 16 October 2016" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">16 October 2016</span>
+              <h3>Navbharat</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Navbharat">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-12.jpg" data-title="Navbharat — 27 June 2016" aria-label="View Navbharat 27 June 2016 clipping">
+              <img src="assets/media/news-12.jpg" alt="Navbharat newspaper clipping dated 27 June 2016" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">27 June 2016</span>
+              <h3>Navbharat</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-2.jpg" data-title="The Hitavada — 12 May 2016" aria-label="View The Hitavada 12 May 2016 clipping">
+              <img src="assets/media/news-2.jpg" alt="The Hitavada newspaper clipping dated 12 May 2016" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">12 May 2016</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Navbharat">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-13.jpg" data-title="Navbharat — 22 April 2016" aria-label="View Navbharat 22 April 2016 clipping">
+              <img src="assets/media/news-13.jpg" alt="Navbharat newspaper clipping dated 22 April 2016" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">22 April 2016</span>
+              <h3>Navbharat</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Navbharat">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-14.jpg" data-title="Navbharat — 11 March 2016" aria-label="View Navbharat 11 March 2016 clipping">
+              <img src="assets/media/news-14.jpg" alt="Navbharat newspaper clipping dated 11 March 2016" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">11 March 2016</span>
+              <h3>Navbharat</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-15.jpg" data-title="The Hitavada — 18 January 2016" aria-label="View The Hitavada 18 January 2016 clipping">
+              <img src="assets/media/news-15.jpg" alt="The Hitavada newspaper clipping dated 18 January 2016" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">18 January 2016</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Times Of India">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-17.jpg" data-title="The Times Of India — 25 March 2012" aria-label="View The Times Of India 25 March 2012 clipping">
+              <img src="assets/media/news-17.jpg" alt="The Times Of India newspaper clipping dated 25 March 2012" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">25 March 2012</span>
+              <h3>The Times Of India</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-1.jpg" data-title="The Hitavada — 09 September 2010" aria-label="View The Hitavada 09 September 2010 clipping">
+              <img src="assets/media/news-1.jpg" alt="The Hitavada newspaper clipping dated 09 September 2010" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">09 September 2010</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Hitavada">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-3.jpg" data-title="The Hitavada — 21 April 2008" aria-label="View The Hitavada 21 April 2008 clipping">
+              <img src="assets/media/news-3.jpg" alt="The Hitavada newspaper clipping dated 21 April 2008" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">21 April 2008</span>
+              <h3>The Hitavada</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Lokmat">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-4.jpg" data-title="Lokmat — 21 April 2008" aria-label="View Lokmat 21 April 2008 clipping">
+              <img src="assets/media/news-4.jpg" alt="Lokmat newspaper clipping dated 21 April 2008" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">21 April 2008</span>
+              <h3>Lokmat</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Dainik Bhaskar">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-5.jpg" data-title="Dainik Bhaskar — 13 December 2007" aria-label="View Dainik Bhaskar 13 December 2007 clipping">
+              <img src="assets/media/news-5.jpg" alt="Dainik Bhaskar newspaper clipping dated 13 December 2007" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">13 December 2007</span>
+              <h3>Dainik Bhaskar</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Times Of India">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-6.jpg" data-title="The Times Of India — 30 November 2007" aria-label="View The Times Of India 30 November 2007 clipping">
+              <img src="assets/media/news-6.jpg" alt="The Times Of India newspaper clipping dated 30 November 2007" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">30 November 2007</span>
+              <h3>The Times Of India</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="The Times Of India">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-7.jpg" data-title="The Times Of India — 23 November 2007 (Builders eye TDRs of Mihan farmers)" data-url="https://timesofindia.indiatimes.com/city/nagpur/builders-eye-tdrs-of-mihan-farmers/articleshow/2563459.cms" aria-label="View The Times Of India 23 November 2007 clipping">
+              <img src="assets/media/news-7.jpg" alt="The Times Of India newspaper clipping dated 23 November 2007" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">23 November 2007</span>
+              <h3>The Times Of India</h3>
+              <a href="https://timesofindia.indiatimes.com/city/nagpur/builders-eye-tdrs-of-mihan-farmers/articleshow/2563459.cms" target="_blank" rel="noopener noreferrer" class="clipping-source-link">Read exact article on Times of India &nearr;</a>
+            </div>
+          </article>
+
+          <article class="media-clipping-card reveal" data-pub="Navbharat">
+            <button type="button" class="clipping-thumb-btn" data-src="assets/media/news-8.jpg" data-title="Navbharat — 25 September 2007" aria-label="View Navbharat 25 September 2007 clipping">
+              <img src="assets/media/news-8.jpg" alt="Navbharat newspaper clipping dated 25 September 2007" loading="lazy" />
+              <span class="clipping-zoom-pill">View Clipping</span>
+            </button>
+            <div class="clipping-meta">
+              <span class="clipping-date">25 September 2007</span>
+              <h3>Navbharat</h3>
+              <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NEWSPAPER CLIPPING LIGHTBOX -->
+  <div class="media-lightbox" id="mediaLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mediaLightboxTitle">
+    <div class="media-lightbox-backdrop" id="mediaLightboxBackdrop"></div>
+    <div class="media-lightbox-dialog">
+      <div class="media-lightbox-header">
+        <span id="mediaLightboxTitle" class="media-lightbox-title">Newspaper Clipping</span>
+        <div class="media-lightbox-actions">
+          <a id="mediaLightboxExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Open Full Image &nearr;</a>
+          <button type="button" class="media-lightbox-close" id="mediaLightboxClose" aria-label="Close clipping">&times;</button>
+        </div>
+      </div>
+      <div class="media-lightbox-body">
+        <button type="button" class="media-lightbox-nav prev" id="mediaLightboxPrev" aria-label="Previous clipping">&#8592;</button>
+        <img id="mediaLightboxImg" src="" alt="" />
+        <button type="button" class="media-lightbox-nav next" id="mediaLightboxNext" aria-label="Next clipping">&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUXURY FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo (1).png" alt="Himalaya Infraprojects" class="footer-logo" />
+          <p>Shaping Nagpur's skyline since 1987 with sustainable residential communities, twin bungalows, and Grade-A commercial landmarks.</p>
+        </div>
+
+        <form class="footer-newsletter" id="footerNewsletter">
+          <label for="newsletterEmail">Subscribe to Project Launches &amp; Updates</label>
+          <div class="newsletter-input-row">
+            <input type="email" id="newsletterEmail" required placeholder="Enter your email address" />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-directory">
+        <div class="footer-col">
+          <h4>Residential</h4>
+          <a href="project.html?id=signature">Himalaya Signature</a>
+          <a href="project.html?id=sunshine">Himalaya Sunshine</a>
+          <a href="project.html?id=empire">Himalaya Empire</a>
+          <a href="project.html?id=paradise">Himalaya Paradise</a>
+          <a href="project.html?id=himsai">Him Sai &amp; Manoshanti</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Commercial</h4>
+          <a href="project.html?id=capital">Himalaya Capital</a>
+          <a href="project.html?id=business-park">Himalaya Business Park</a>
+          <a href="javascript:void(0)">Retail Showrooms</a>
+          <a href="javascript:void(0)">Leasing &amp; Enquiries</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>About Us</h4>
+          <a href="about.html">Legacy Since 1987</a>
+          <a href="about.html#leadership">Board &amp; Leadership</a>
+          <a href="javascript:void(0)">Architectural Ethos</a>
+          <a href="javascript:void(0)">CII-IGBC Green Living</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="javascript:void(0)">Schedule Site Visit</a>
+          <a href="projects.html">All Projects</a>
+          <a href="javascript:void(0)">NRI Investment Desk</a>
+          <a href="javascript:void(0)">RERA &amp; Approvals</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Corporate Office</h4>
+          <p class="footer-address">
+            Himalaya Infra Projects (India) Pvt. Ltd.<br />
+            Nagpur, Maharashtra, India
+          </p>
+          <p class="footer-hours">Mon – Sun: 10:00 AM – 7:00 PM</p>
+          <div class="footer-socials" aria-label="Social Media">
+            <a href="javascript:void(0)" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Disclaimer:</strong> Architectural renders, specifications, and project visuals are indicative for conceptual representation. All ongoing developments by Himalaya Infra Projects adhere to applicable MahaRERA guidelines.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Himalaya Infra Projects (India) Pvt. Ltd. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)">Privacy Policy</a>
+          <span>&bull;</span>
+          <a href="javascript:void(0)">Terms &amp; Conditions</a>
+          <span>&bull;</span>
+          <a href="javascript:void(0)">RERA Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY WHATSAPP & CALL WIDGET -->
+  <div class="sticky-contact-widget" aria-label="Quick Contact Actions">
+    <a href="tel:+919823000000" class="sticky-widget-btn sticky-call" aria-label="Call Himalaya Infra Projects" title="Call Now">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span class="widget-tooltip">Call Us</span>
+    </a>
+    <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20your%20projects." target="_blank" rel="noopener noreferrer" class="sticky-widget-btn sticky-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.04c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span class="widget-tooltip">WhatsApp</span>
+    </a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

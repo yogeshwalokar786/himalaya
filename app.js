@@ -754,4 +754,163 @@ document.addEventListener('DOMContentLoaded', () => {
       newsletterForm.reset();
     });
   }
+
+  // Media Page Filter & Clipping Lightbox
+  const mediaFilterBtns = document.querySelectorAll('.media-filter-btn');
+  const mediaClippingCards = document.querySelectorAll('.media-clipping-card');
+  const mediaCountLabel = document.getElementById('mediaCountLabel');
+
+  if (mediaFilterBtns.length && mediaClippingCards.length) {
+    mediaFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pub = btn.dataset.pub;
+        let visibleCount = 0;
+        mediaFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        mediaClippingCards.forEach((card) => {
+          const match = pub === 'all' || card.dataset.pub === pub;
+          card.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+        if (mediaCountLabel) {
+          mediaCountLabel.textContent = `Showing ${visibleCount} of ${mediaClippingCards.length} clippings`;
+        }
+      });
+    });
+  }
+
+  const mediaLightbox = document.getElementById('mediaLightbox');
+  const mediaLightboxBackdrop = document.getElementById('mediaLightboxBackdrop');
+  const mediaLightboxClose = document.getElementById('mediaLightboxClose');
+  const mediaLightboxImg = document.getElementById('mediaLightboxImg');
+  const mediaLightboxTitle = document.getElementById('mediaLightboxTitle');
+  const mediaLightboxExternalLink = document.getElementById('mediaLightboxExternalLink');
+  const mediaLightboxPrev = document.getElementById('mediaLightboxPrev');
+  const mediaLightboxNext = document.getElementById('mediaLightboxNext');
+  const clippingBtns = Array.from(document.querySelectorAll('.clipping-thumb-btn'));
+
+  if (mediaLightbox && clippingBtns.length) {
+    let currentIdx = 0;
+
+    const getVisibleBtns = () =>
+      clippingBtns.filter((btn) => !btn.closest('.media-clipping-card')?.hidden);
+
+    const openLightboxAt = (visibleIndex) => {
+      const visible = getVisibleBtns();
+      if (!visible.length) return;
+      currentIdx = (visibleIndex + visible.length) % visible.length;
+      const btn = visible[currentIdx];
+      mediaLightboxImg.src = btn.dataset.src;
+      mediaLightboxImg.alt = btn.dataset.title || 'Newspaper Clipping';
+      mediaLightboxTitle.textContent = btn.dataset.title || 'Newspaper Clipping';
+      if (mediaLightboxExternalLink) {
+        if (btn.dataset.url) {
+          mediaLightboxExternalLink.href = btn.dataset.url;
+          mediaLightboxExternalLink.textContent = 'Read Exact Article \u2197';
+        } else {
+          mediaLightboxExternalLink.href = btn.dataset.src || '#';
+          mediaLightboxExternalLink.textContent = 'Open Full Image \u2197';
+        }
+      }
+      mediaLightbox.classList.add('open');
+      mediaLightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeMediaLightbox = () => {
+      mediaLightbox.classList.remove('open');
+      mediaLightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    clippingBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const visible = getVisibleBtns();
+        const idx = visible.indexOf(btn);
+        openLightboxAt(idx >= 0 ? idx : 0);
+      });
+    });
+
+    if (mediaLightboxPrev) {
+      mediaLightboxPrev.addEventListener('click', () => openLightboxAt(currentIdx - 1));
+    }
+    if (mediaLightboxNext) {
+      mediaLightboxNext.addEventListener('click', () => openLightboxAt(currentIdx + 1));
+    }
+    if (mediaLightboxClose) mediaLightboxClose.addEventListener('click', closeMediaLightbox);
+    if (mediaLightboxBackdrop) mediaLightboxBackdrop.addEventListener('click', closeMediaLightbox);
+
+    document.addEventListener('keydown', (e) => {
+      if (!mediaLightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeMediaLightbox();
+      if (e.key === 'ArrowLeft') openLightboxAt(currentIdx - 1);
+      if (e.key === 'ArrowRight') openLightboxAt(currentIdx + 1);
+    });
+  }
+
+  // Career Page Jobs / Internships Tabs
+  const careerTabs = document.querySelectorAll('[data-career-tab]');
+  const careerJobsPanel = document.getElementById('careerJobsPanel');
+  const careerInternshipsPanel = document.getElementById('careerInternshipsPanel');
+
+  if (careerTabs.length && careerJobsPanel && careerInternshipsPanel) {
+    careerTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.careerTab;
+        careerTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        careerJobsPanel.hidden = selected !== 'jobs';
+        careerInternshipsPanel.hidden = selected !== 'internships';
+      });
+    });
+  }
+
+  // Career Application Modal
+  const careerModal = document.getElementById('careerModal');
+  const careerModalClose = document.getElementById('careerModalClose');
+  const careerModalForm = document.getElementById('careerModalForm');
+  const careerModalRole = document.getElementById('careerModalRole');
+  const careerModalFeedback = document.getElementById('careerModalFeedback');
+  const careerApplyBtns = document.querySelectorAll('.career-apply-btn');
+
+  if (careerModal && careerModalClose && careerModalForm) {
+    const openCareerModal = (roleName) => {
+      if (careerModalRole && roleName) {
+        const match = Array.from(careerModalRole.options).find((o) => o.value === roleName);
+        if (match) careerModalRole.value = roleName;
+      }
+      if (careerModalFeedback) careerModalFeedback.textContent = '';
+      careerModal.classList.add('open');
+      careerModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeCareerModal = () => {
+      careerModal.classList.remove('open');
+      careerModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    careerApplyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openCareerModal(btn.dataset.role || 'General Application');
+      });
+    });
+
+    careerModalClose.addEventListener('click', closeCareerModal);
+    careerModal.addEventListener('click', (e) => {
+      if (e.target === careerModal) closeCareerModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && careerModal.classList.contains('open')) {
+        closeCareerModal();
+      }
+    });
+
+    careerModalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = careerModalRole ? careerModalRole.value : 'this position';
+      careerModalFeedback.textContent = `Thank you! Your application for ${role} has been received by our Nagpur HR team.`;
+      careerModalForm.reset();
+    });
+  }
 });
