@@ -913,4 +913,232 @@ document.addEventListener('DOMContentLoaded', () => {
       careerModalForm.reset();
     });
   }
+
+  // Blogs Page Category Filter & Reader Modal
+  const blogFilterBtns = document.querySelectorAll('[data-blog-cat].media-filter-btn');
+  const blogCards = document.querySelectorAll('.blog-card[data-blog-cat]');
+  const blogCountLabel = document.getElementById('blogCountLabel');
+
+  if (blogFilterBtns.length && blogCards.length) {
+    blogFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.blogCat;
+        let visibleCount = 0;
+        blogFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        blogCards.forEach((card) => {
+          const match = cat === 'all' || card.dataset.blogCat === cat;
+          card.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+        if (blogCountLabel) {
+          blogCountLabel.textContent = `Showing ${visibleCount} of ${blogCards.length} articles`;
+        }
+      });
+    });
+  }
+
+  const blogArticles = {
+    'nagpur-corridors': {
+      category: 'Nagpur Real Estate',
+      time: '5 min read',
+      title: 'Why Shivaji Nagar & Wardha Road Remain Nagpur\u2019s Premier Growth Corridors',
+      img: 'assets/hero-architecture.jpg',
+      excerpt: 'From metro connectivity to established social infrastructure, explore what sustains long-term residential and commercial value in West and South Nagpur.',
+      paragraphs: [
+        'Over the past three decades, Nagpur has evolved from a quiet administrative hub into central India\u2019s fastest-maturing residential and commercial market. Amid this expansion, Shivaji Nagar and the Wardha Road\u2013Narendra Nagar belt continue to anchor end-user demand and long-term capital appreciation.',
+        'Shivaji Nagar offers unmatched central convenience: tree-lined avenues, immediate proximity to leading schools, healthcare, and Ambazari Lake, making low-density luxury developments like Himalaya Signature deeply sought after by multi-generational families.',
+        'Meanwhile, Wardha Road and Narendra Nagar benefit directly from Nagpur Metro connectivity, airport access, and proximity to MIHAN\u2014driving consistent demand for both ready-to-move residences and Grade-A commercial spaces.'
+      ],
+      takeaways: [
+        'Central West Nagpur (Shivaji Nagar) commands enduring scarcity value for low-density luxury residences.',
+        'Wardha Road and Narendra Nagar combine Metro transit access with strong rental and commercial demand.',
+        'Established social infrastructure protects long-term resale liquidity.'
+      ]
+    },
+    'igbc-green-homes': {
+      category: 'Sustainability',
+      time: '4 min read',
+      title: 'Designing IGBC-Aligned Green Homes for Vidarbha\u2019s Climate',
+      img: 'assets/project-empire.jpg',
+      excerpt: 'How passive cross-ventilation, solar orientation, rainwater harvesting, and low-heat glazing reduce energy bills while elevating year-round comfort.',
+      paragraphs: [
+        'Vidarbha\u2019s intense summer heat demands architecture that works with the climate rather than against it. At Himalaya Infra Projects, sustainable design begins at the site-orientation and massing stage long before mechanical cooling is considered.',
+        'Cross-ventilated floor plates, shaded balconies, rainwater harvesting pits, and solar-ready rooftops help reduce peak indoor temperatures and lower recurring maintenance costs for residents.',
+        'Inspired by CII-IGBC green building principles championed by our leadership, every contemporary Himalaya development balances daylight, air movement, and water conservation.'
+      ],
+      takeaways: [
+        'North-south orientation and shaded balconies cut direct summer solar heat gain.',
+        'Rainwater harvesting and STP water recycling support sustainable community landscaping.',
+        'Natural cross-ventilation improves indoor air quality and lowers cooling loads.'
+      ]
+    },
+    'maharera-checklist': {
+      category: 'Homebuyer Guide',
+      time: '6 min read',
+      title: 'The Homebuyer\u2019s MahaRERA & Legal Due-Diligence Checklist',
+      img: 'assets/project-capital.jpg',
+      excerpt: 'A step-by-step guide to verifying MahaRERA registration, QR-coded disclosures, carpet area definitions, and sanctioned floor plans before booking.',
+      paragraphs: [
+        'Before committing to any residential or commercial property in Maharashtra, buyers should verify the project\u2019s MahaRERA registration number and scan the mandatory QR code on official brochures and advertisements.',
+        'Always review the sanctioned building plan, verify carpet area versus balcony/terrace specifications, and check the developer\u2019s delivered track record across completed projects.',
+        'Working with an established developer with decades of clean title history and on-time handovers removes uncertainty and protects your family\u2019s long-term investment.'
+      ],
+      takeaways: [
+        'Verify the MahaRERA registration number and QR code on every project advertisement.',
+        'Review sanctioned plans and exact RERA carpet area before signing the allotment.',
+        'Prioritize developers with a multi-decade track record of completed deliveries.'
+      ]
+    },
+    'biophilic-clubhouses': {
+      category: 'Architecture',
+      time: '4 min read',
+      title: 'Beyond Four Walls: Why Clubhouses & Open Greens Define Modern Luxury',
+      img: 'assets/gallery-clubhouse.jpg',
+      excerpt: 'Today\u2019s families look for wellness decks, double-height lobbies, and community lounges that extend everyday living beyond the apartment door.',
+      paragraphs: [
+        'Modern luxury in Nagpur is no longer measured solely by square footage inside an apartment. Families increasingly value landscaped podiums, quiet reading lounges, fitness studios, and safe play zones for children and seniors.',
+        'Thoughtfully planned arrival lobbies and shared clubhouses foster genuine neighbourhood community while giving residents dedicated spaces to host, unwind, and stay active without leaving their gates.'
+      ],
+      takeaways: [
+        'Shared wellness decks and lounges extend functional living space for every family member.',
+        'Landscaped open greens improve microclimate comfort and daily well-being.',
+        'Well-managed common amenities strengthen long-term property desirability.'
+      ]
+    },
+    'nri-nagpur-investment': {
+      category: 'Nagpur Real Estate',
+      time: '5 min read',
+      title: 'Nagpur for NRI Investors: Stability, Rental Yields & Infrastructure Momentum',
+      img: 'assets/gallery-pool.jpg',
+      excerpt: 'With Samruddhi Mahamarg, MIHAN IT & aviation hubs, and Nagpur Metro Phase II, discover why NRIs are anchoring portfolios in central India.',
+      paragraphs: [
+        'With the Samruddhi Mahamarg expressway, expanding Metro corridors, and steady growth across MIHAN\u2019s IT and aviation ecosystem, Nagpur offers NRIs a rare combination of entry-point value and steady rental demand.',
+        'Unlike hyper-speculative metro markets, Nagpur\u2019s end-user-driven economy provides resilient capital preservation, transparent MahaRERA governance, and strong preference for reputed local developers.'
+      ],
+      takeaways: [
+        'Major infrastructure corridors (Samruddhi Mahamarg, Metro, MIHAN) drive steady demand.',
+        'End-user-led pricing keeps Nagpur resilient against speculative volatility.',
+        'Dedicated NRI advisory support simplifies documentation and remote site walkthroughs.'
+      ]
+    },
+    'resale-vs-new': {
+      category: 'Homebuyer Guide',
+      time: '5 min read',
+      title: 'Ready-to-Move Resale vs. Under-Construction Luxury: Making the Right Call',
+      img: 'assets/gallery-lobby.jpg',
+      excerpt: 'Compare immediate possession, GST savings, and established neighbourhoods against modern floor plans and phased payment milestones.',
+      paragraphs: [
+        'Choosing between a ready-to-move resale residence and a newly launched under-construction home depends on your timeline and financial goals. Ready homes offer immediate possession, zero GST, and an already-thriving neighbourhood.',
+        'Under-construction luxury projects, on the other hand, provide milestone-linked payment schedules, brand-new specifications, and early-bird appreciation. Our advisory desk assists buyers with both primary launches and verified resale opportunities across Nagpur.'
+      ],
+      takeaways: [
+        'Ready-to-move resale homes offer immediate handover and zero GST.',
+        'New launches provide modern layouts, updated amenities, and staggered payment plans.',
+        'Himalaya Infra assists with both primary bookings and verified resale properties.'
+      ]
+    }
+  };
+
+  // Populate Single Blog Page (blog.html?id=...)
+  const singleBlogTitle = document.getElementById('singleBlogTitle');
+  const singleBlogCategory = document.getElementById('singleBlogCategory');
+  const singleBlogTime = document.getElementById('singleBlogTime');
+  const singleBlogSideCat = document.getElementById('singleBlogSideCat');
+  const singleBlogSideTime = document.getElementById('singleBlogSideTime');
+  const singleBlogBodyImg = document.getElementById('singleBlogBodyImg');
+  const singleBlogBody = document.getElementById('singleBlogBody');
+  const singleBlogTakeaways = document.getElementById('singleBlogTakeaways');
+  const singleBlogRelatedGrid = document.getElementById('singleBlogRelatedGrid');
+
+  if (singleBlogTitle && singleBlogBody) {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const currentId = blogArticles[id] ? id : 'nagpur-corridors';
+    const article = blogArticles[currentId];
+
+    document.title = `${article.title} — Himalaya Infra Projects`;
+    singleBlogTitle.textContent = article.title;
+    if (singleBlogCategory) singleBlogCategory.textContent = article.category.toUpperCase();
+    if (singleBlogTime) singleBlogTime.textContent = article.time.toUpperCase();
+    if (singleBlogSideCat) singleBlogSideCat.textContent = article.category;
+    if (singleBlogSideTime) singleBlogSideTime.textContent = article.time;
+    if (singleBlogBodyImg) {
+      singleBlogBodyImg.src = article.img;
+      singleBlogBodyImg.alt = article.title;
+    }
+    singleBlogBody.innerHTML = article.paragraphs.map((p) => `<p>${p}</p>`).join('');
+    if (singleBlogTakeaways && article.takeaways) {
+      singleBlogTakeaways.innerHTML = article.takeaways.map((t) => `<li>${t}</li>`).join('');
+    }
+    if (singleBlogRelatedGrid) {
+      const relatedKeys = Object.keys(blogArticles).filter((k) => k !== currentId).slice(0, 3);
+      singleBlogRelatedGrid.innerHTML = relatedKeys
+        .map((key) => {
+          const item = blogArticles[key];
+          return `
+            <article class="blog-card">
+              <a href="blog.html?id=${key}" class="blog-thumb-btn" aria-label="Read ${item.title}">
+                <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              </a>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">
+                  <span class="blog-cat-badge">${item.category}</span>
+                  <span class="blog-read-time">${item.time}</span>
+                </div>
+                <h3>${item.title}</h3>
+                <p>${item.excerpt}</p>
+                <a href="blog.html?id=${key}" class="blog-read-btn">Read Full Article &rarr;</a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  const blogReaderModal = document.getElementById('blogReaderModal');
+  const blogModalClose = document.getElementById('blogModalClose');
+  const blogModalCat = document.getElementById('blogModalCat');
+  const blogModalTime = document.getElementById('blogModalTime');
+  const blogModalTitle = document.getElementById('blogModalTitle');
+  const blogModalImg = document.getElementById('blogModalImg');
+  const blogModalContent = document.getElementById('blogModalContent');
+  const blogOpenTriggers = document.querySelectorAll('[data-blog-id]');
+
+  if (blogReaderModal && blogModalClose && blogOpenTriggers.length) {
+    const openBlogModal = (id) => {
+      const article = blogArticles[id];
+      if (!article) return;
+      blogModalCat.textContent = article.category;
+      blogModalTime.textContent = article.time;
+      blogModalTitle.textContent = article.title;
+      blogModalImg.src = article.img;
+      blogModalImg.alt = article.title;
+      blogModalContent.innerHTML = article.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      blogReaderModal.classList.add('open');
+      blogReaderModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeBlogModal = () => {
+      blogReaderModal.classList.remove('open');
+      blogReaderModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    blogOpenTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openBlogModal(trigger.dataset.blogId));
+    });
+
+    blogModalClose.addEventListener('click', closeBlogModal);
+    blogReaderModal.addEventListener('click', (e) => {
+      if (e.target === blogReaderModal) closeBlogModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && blogReaderModal.classList.contains('open')) {
+        closeBlogModal();
+      }
+    });
+  }
 });
