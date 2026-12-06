@@ -3768,7 +3768,7 @@ button {
 
 .media-clippings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
   gap: 1.65rem;
 }
 
@@ -4258,7 +4258,7 @@ a.clipping-source-link:hover {
 
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -4669,6 +4669,18 @@ a.clipping-source-link:hover {
   }
   .single-blog-cta-card {
     position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .single-blog-hero {
+    padding: 7.5rem 0 2.75rem;
+  }
+  .single-blog-takeaways,
+  .single-blog-info-card,
+  .single-blog-cta-card,
+  .career-card {
+    padding: 1.35rem;
   }
 }
 
