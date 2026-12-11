@@ -1,0 +1,9 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "echo Static assets ready",
+        "dev": "echo Static assets ready"
+    }
+}
