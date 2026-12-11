@@ -30,23 +30,6 @@
   <link rel="stylesheet" href="{{ asset('css/styles.css') }}?v={{ filemtime(public_path('css/styles.css')) }}" />
 </head>
 <body>
-  <!-- Antra-Style Preloader -->
-  @php
-    $loaderWord = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', explode(' ', trim($siteName))[0] ?? '') ?: 'HIMALAYA');
-  @endphp
-  <div class="preloader" id="antraPreloader" aria-hidden="true">
-    <div class="site-name"><span>{{ $loaderWord }}</span></div>
-    <div class="preloader-gutters">
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-      <div class="bar"><div class="inner-bar"></div></div>
-    </div>
-  </div>
   <!-- Minimal Architectural Top Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -323,6 +306,6 @@
   @stack('modals')
 
   @stack('scripts')
-  <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
+  <script src="{{ asset('js/app.js') }}?v=20261210homemap1" defer></script>
 </body>
 </html>

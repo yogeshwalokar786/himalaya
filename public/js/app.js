@@ -5,50 +5,6 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Antra-Style 8-Bar Preloader
-  const preloader = document.getElementById('antraPreloader');
-  if (preloader) {
-    const innerBars = preloader.querySelectorAll('.inner-bar');
-    let increment = 0;
-
-    const finishPreloader = () => {
-      if (preloader.classList.contains('is-done')) return;
-      preloader.classList.add('is-done');
-      setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 750);
-    };
-
-    const animateBars = () => {
-      if (increment >= innerBars.length) {
-        setTimeout(finishPreloader, 350);
-        return;
-      }
-
-      for (let i = 0; i < 2; i++) {
-        const bar = innerBars[i + increment];
-        if (bar) {
-          const randomWidth = Math.floor(Math.random() * 61) + 25;
-          bar.style.width = randomWidth + '%';
-        }
-      }
-
-      setTimeout(() => {
-        for (let i = 0; i < 2; i++) {
-          const bar = innerBars[i + increment];
-          if (bar) {
-            bar.style.width = '100%';
-          }
-        }
-        increment += 2;
-        animateBars();
-      }, 200);
-    };
-
-    animateBars();
-    setTimeout(finishPreloader, 2600);
-  }
-
   // Admin Mobile Sidebar Drawer (Left-to-Right 75%)
   const adminSidebar = document.getElementById('adminSidebar');
   const adminSidebarToggle = document.getElementById('adminSidebarToggle');
