@@ -247,11 +247,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>
-          &copy; {{ date('Y') }} {{ $siteLegal }} All rights reserved.
-          <span style="margin-inline: 0.45rem; opacity: 0.45;">&bull;</span>
-          Developed by <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: #c59b4f;">bluebasetechnologies.com</a>
-        </span>
+        <span>&copy; {{ date('Y') }} {{ $siteLegal }} All rights reserved.</span>
         @php
           $footerPolicies = collect();
           try {
