@@ -33,6 +33,7 @@
       </div>
 
       <nav class="admin-sidebar-nav" aria-label="Admin Navigation">
+        <span class="admin-nav-section-title">Overview</span>
         <a href="{{ route('admin.dashboard') }}" class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
           <span class="admin-nav-label">
             <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -44,6 +45,33 @@
             <span>Dashboard</span>
           </span>
         </a>
+
+        <span class="admin-nav-section-title">Portfolio &amp; Content</span>
+        @if (auth('admin')->user()->hasPermission('projects.manage'))
+          <details class="admin-nav-group" {{ request()->routeIs('admin.projects.*') ? 'open' : '' }}>
+            <summary class="admin-nav-link admin-nav-group-summary {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
+              <span class="admin-nav-label">
+                <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21h18"></path>
+                  <path d="M5 21V7l7-4 7 4v14"></path>
+                  <path d="M9 21v-6h6v6"></path>
+                </svg>
+                <span>Projects</span>
+              </span>
+              <svg class="admin-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="admin-nav-submenu">
+              <a href="{{ route('admin.projects.index') }}" class="admin-nav-sublink {{ request()->routeIs('admin.projects.index', 'admin.projects.edit') ? 'active' : '' }}">
+                <span>All Projects</span>
+              </a>
+              <a href="{{ route('admin.projects.create') }}" class="admin-nav-sublink {{ request()->routeIs('admin.projects.create') ? 'active' : '' }}">
+                <span>Add Project</span>
+              </a>
+            </div>
+          </details>
+        @endif
 
         @if (auth('admin')->user()->hasPermission('blogs.manage'))
           <details class="admin-nav-group" {{ request()->routeIs('admin.blogs.*', 'admin.blog-categories.*') ? 'open' : '' }}>
@@ -92,56 +120,6 @@
           </details>
         @endif
 
-        <a href="{{ route('admin.hero-slides.index') }}" class="admin-nav-link {{ request()->routeIs('admin.hero-slides.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="23 7 16 12 23 17 23 7"></polygon>
-              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-            </svg>
-            <span>Hero Slider</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.page-headers.index') }}" class="admin-nav-link {{ request()->routeIs('admin.page-headers.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="3" y1="9" x2="21" y2="9"></line>
-            </svg>
-            <span>Page Headers</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Testimonials</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.schemes.index') }}" class="admin-nav-link {{ request()->routeIs('admin.schemes.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <span>Schemes</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.directors.index') }}" class="admin-nav-link {{ request()->routeIs('admin.directors.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Directors</span>
-          </span>
-        </a>
-
         <a href="{{ route('admin.media.index') }}" class="admin-nav-link {{ request()->routeIs('admin.media.*') ? 'active' : '' }}">
           <span class="admin-nav-label">
             <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -151,73 +129,6 @@
               <path d="M10 6h8v4h-8V6Z"></path>
             </svg>
             <span>Media &amp; Press</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.faqs.index') }}" class="admin-nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-              <line x1="12" y1="17" x2="12.01" y2="17"></line>
-            </svg>
-            <span>FAQs</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.policy-pages.index') }}" class="admin-nav-link {{ request()->routeIs('admin.policy-pages.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <span>Policy Pages</span>
-          </span>
-        </a>
-
-        <a href="{{ route('admin.settings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-            <span>Settings</span>
-          </span>
-        </a>
-
-        @if (auth('admin')->user()->hasPermission('projects.manage'))
-          <details class="admin-nav-group" {{ request()->routeIs('admin.projects.*') ? 'open' : '' }}>
-            <summary class="admin-nav-link admin-nav-group-summary {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
-              <span class="admin-nav-label">
-                <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 21h18"></path>
-                  <path d="M5 21V7l7-4 7 4v14"></path>
-                  <path d="M9 21v-6h6v6"></path>
-                </svg>
-                <span>Projects</span>
-              </span>
-              <svg class="admin-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="admin-nav-submenu">
-              <a href="{{ route('admin.projects.index') }}" class="admin-nav-sublink {{ request()->routeIs('admin.projects.index', 'admin.projects.edit') ? 'active' : '' }}">
-                <span>All Projects</span>
-              </a>
-              <a href="{{ route('admin.projects.create') }}" class="admin-nav-sublink {{ request()->routeIs('admin.projects.create') ? 'active' : '' }}">
-                <span>Add Project</span>
-              </a>
-            </div>
-          </details>
-        @endif
-
-        <a href="{{ route('admin.filemanager.index') }}" class="admin-nav-link {{ request()->routeIs('admin.filemanager.*') ? 'active' : '' }}">
-          <span class="admin-nav-label">
-            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            <span>File Manager</span>
           </span>
         </a>
 
@@ -258,6 +169,99 @@
             </div>
           </details>
         @endif
+
+        <span class="admin-nav-section-title">Homepage &amp; Pages</span>
+        <a href="{{ route('admin.hero-slides.index') }}" class="admin-nav-link {{ request()->routeIs('admin.hero-slides.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span>Hero Slider</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.page-headers.index') }}" class="admin-nav-link {{ request()->routeIs('admin.page-headers.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+            </svg>
+            <span>Page Headers</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.schemes.index') }}" class="admin-nav-link {{ request()->routeIs('admin.schemes.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Schemes</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.testimonials.index') }}" class="admin-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Testimonials</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.directors.index') }}" class="admin-nav-link {{ request()->routeIs('admin.directors.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Directors</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.faqs.index') }}" class="admin-nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>FAQs</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.policy-pages.index') }}" class="admin-nav-link {{ request()->routeIs('admin.policy-pages.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Policy Pages</span>
+          </span>
+        </a>
+
+        <span class="admin-nav-section-title">System &amp; Media</span>
+        <a href="{{ route('admin.filemanager.index') }}" class="admin-nav-link {{ request()->routeIs('admin.filemanager.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>File Manager</span>
+          </span>
+        </a>
+
+        <a href="{{ route('admin.settings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </span>
+        </a>
       </nav>
 
       <div class="admin-sidebar-footer">

@@ -5512,6 +5512,21 @@ a.clipping-source-link:hover {
   overflow-y: auto;
 }
 
+.admin-nav-section-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  padding: 0.85rem 0.75rem 0.25rem;
+  margin-top: 0.15rem;
+}
+
+.admin-nav-section-title:first-child {
+  padding-top: 0.15rem;
+  margin-top: 0;
+}
+
 .admin-nav-link {
   display: flex;
   align-items: center;
