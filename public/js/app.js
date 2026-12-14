@@ -1690,5 +1690,31 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       spatialObserver.observe(spatialSlider);
     }
+
+    if (slides.length > 1) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      spatialSlider.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      spatialSlider.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            showSpatialSlide(currentIndex + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+          }
+        },
+        { passive: true }
+      );
+    }
   }
 });

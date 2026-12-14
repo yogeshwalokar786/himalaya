@@ -8409,6 +8409,65 @@ a.clipping-source-link:hover {
   }
 }
 
+.sp-floorplan-slides {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .sp-floorplan-topbar {
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .sp-floorplan-meta {
+    gap: 0.55rem 0.75rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sp-floorplan-more-badge {
+    width: 100%;
+    text-align: center;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    order: 3;
+  }
+
+  .sp-floorplan-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+  }
+
+  .sp-floorplan-grid {
+    gap: 1.5rem;
+  }
+
+  .sp-floorplan-visual {
+    order: -1;
+    padding: 0.85rem;
+  }
+
+  .sp-floorplan-slider.has-multiple .sp-floorplan-visual {
+    width: calc(100% - 10px);
+    margin-bottom: 10px;
+    box-shadow:
+      5px 5px 0 -1px #f3f1eb,
+      5px 5px 0 0 rgba(17, 19, 24, 0.12),
+      10px 10px 0 -1px #ebe7dd,
+      10px 10px 0 0 rgba(17, 19, 24, 0.08);
+  }
+
+  .sp-floorplan-visual img {
+    max-height: 290px;
+  }
+
+  .sp-plan-bullets {
+    margin-bottom: 1.35rem;
+  }
+}
+
 .sp-floorplan-grid.is-reversed .sp-floorplan-visual {
   order: -1;
 }
