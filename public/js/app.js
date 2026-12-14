@@ -1624,4 +1624,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* =========================================================
+     SPATIAL LAYOUT SLIDER (PREV / NEXT ARROWS)
+  ========================================================= */
+  const spatialSlider = document.querySelector('[data-spatial-slider]');
+  if (spatialSlider) {
+    const slides = Array.from(spatialSlider.querySelectorAll('[data-spatial-slide]'));
+    const prevBtn = document.getElementById('spatialPrevBtn');
+    const nextBtn = document.getElementById('spatialNextBtn');
+    const counterEl = document.getElementById('spatialCounter');
+    let currentIndex = 0;
+
+    const showSpatialSlide = (idx) => {
+      if (!slides.length) return;
+      currentIndex = (idx + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const isActive = i === currentIndex;
+        slide.classList.toggle('is-active', isActive);
+        if (isActive) {
+          slide.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+        }
+      });
+      if (counterEl) {
+        const curStr = String(currentIndex + 1).padStart(2, '0');
+        const totStr = String(slides.length).padStart(2, '0');
+        counterEl.textContent = `${curStr} / ${totStr}`;
+      }
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => showSpatialSlide(currentIndex - 1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => showSpatialSlide(currentIndex + 1));
+    }
+  }
 });

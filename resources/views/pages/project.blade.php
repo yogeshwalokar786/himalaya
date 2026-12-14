@@ -148,37 +148,54 @@
     @endif
 
     @if (! empty($project->spatial_layouts))
-      <!-- SPATIAL LAYOUTS (MULTIPLE SECTIONS SUPPORTED) -->
+      @php($spatialCount = count($project->spatial_layouts))
+      <!-- SPATIAL LAYOUTS (SLIDER WITH PREV / NEXT ARROWS) -->
       <section class="section sp-floorplan-section" id="sp-floorplan">
-        <div class="container sp-floorplan-stack">
-          @foreach ($project->spatial_layouts as $idx => $layout)
-            <div class="sp-floorplan-grid {{ $idx % 2 === 1 ? 'is-reversed' : '' }}">
-              <div class="sp-floorplan-copy reveal">
-                <span class="section-tag tag-gold">SPATIAL LAYOUT {{ count($project->spatial_layouts) > 1 ? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) : '' }}</span>
-                <h2 class="section-title">{{ $layout['heading'] ?? 'Floor Plan' }}</h2>
-                @if (! empty($layout['description']))
-                  <p class="sp-plan-desc">{{ $layout['description'] }}</p>
-                @endif
-                @if (! empty($layout['bullets']))
-                  <ul class="sp-plan-bullets">
-                    @foreach ($layout['bullets'] as $bullet)
-                      <li>{{ $bullet }}</li>
-                    @endforeach
-                  </ul>
-                @endif
-                @if ($project->brochure_path)
-                  <a href="{{ asset($project->brochure_path) }}" target="_blank" rel="noopener noreferrer" download class="btn btn-dark">
-                    Download Brochure &darr;
-                  </a>
-                @endif
+        <div class="container sp-floorplan-slider" data-spatial-slider>
+          @if ($spatialCount > 1)
+            <div class="sp-floorplan-topbar">
+              <div class="sp-floorplan-counter" id="spatialCounter" aria-live="polite">
+                01 / {{ str_pad((string) $spatialCount, 2, '0', STR_PAD_LEFT) }}
               </div>
-              @if (! empty($layout['image']))
-                <div class="sp-floorplan-visual reveal">
-                  <img src="{{ asset($layout['image']) }}" alt="{{ $layout['heading'] ?? $project->name }}" loading="lazy" />
-                </div>
-              @endif
+              <div class="sp-floorplan-arrows">
+                <button type="button" class="sp-floorplan-arrow" id="spatialPrevBtn" aria-label="Previous spatial layout">&larr;</button>
+                <button type="button" class="sp-floorplan-arrow" id="spatialNextBtn" aria-label="Next spatial layout">&rarr;</button>
+              </div>
             </div>
-          @endforeach
+          @endif
+
+          <div class="sp-floorplan-slides">
+            @foreach ($project->spatial_layouts as $idx => $layout)
+              <div class="sp-floorplan-slide {{ $idx === 0 ? 'is-active' : '' }}" data-spatial-slide>
+                <div class="sp-floorplan-grid">
+                  <div class="sp-floorplan-copy reveal">
+                    <span class="section-tag tag-gold">SPATIAL LAYOUT {{ $spatialCount > 1 ? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) : '' }}</span>
+                    <h2 class="section-title">{{ $layout['heading'] ?? 'Floor Plan' }}</h2>
+                    @if (! empty($layout['description']))
+                      <p class="sp-plan-desc">{{ $layout['description'] }}</p>
+                    @endif
+                    @if (! empty($layout['bullets']))
+                      <ul class="sp-plan-bullets">
+                        @foreach ($layout['bullets'] as $bullet)
+                          <li>{{ $bullet }}</li>
+                        @endforeach
+                      </ul>
+                    @endif
+                    @if ($project->brochure_path)
+                      <a href="{{ asset($project->brochure_path) }}" target="_blank" rel="noopener noreferrer" download class="btn btn-dark">
+                        Download Brochure &darr;
+                      </a>
+                    @endif
+                  </div>
+                  @if (! empty($layout['image']))
+                    <div class="sp-floorplan-visual reveal">
+                      <img src="{{ asset($layout['image']) }}" alt="{{ $layout['heading'] ?? $project->name }}" loading="lazy" />
+                    </div>
+                  @endif
+                </div>
+              </div>
+            @endforeach
+          </div>
         </div>
       </section>
     @endif

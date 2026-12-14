@@ -8226,6 +8226,70 @@ a.clipping-source-link:hover {
   gap: 4rem;
 }
 
+.sp-floorplan-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-floorplan-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
+
+.sp-floorplan-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sp-floorplan-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 19, 24, 0.2);
+  background-color: #ffffff;
+  color: #111318;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sp-floorplan-arrow:hover {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  color: #000000;
+}
+
+.sp-floorplan-slide {
+  display: none;
+}
+
+.sp-floorplan-slide.is-active {
+  display: block;
+  animation: spFloorplanFade 0.3s ease;
+}
+
+@keyframes spFloorplanFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .sp-floorplan-grid.is-reversed .sp-floorplan-visual {
   order: -1;
 }
