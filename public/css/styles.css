@@ -8230,17 +8230,59 @@ a.clipping-source-link:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1.75rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.sp-floorplan-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
 .sp-floorplan-counter {
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.sp-floorplan-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sp-floorplan-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background-color: rgba(17, 19, 24, 0.18);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.sp-floorplan-dot.is-active {
+  width: 24px;
+  background-color: var(--gold);
+}
+
+.sp-floorplan-more-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dark, #9a7424);
+  background-color: rgba(201, 162, 77, 0.12);
+  border: 1px solid rgba(201, 162, 77, 0.35);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
 }
 
 .sp-floorplan-arrows {
@@ -8250,6 +8292,7 @@ a.clipping-source-link:hover {
 }
 
 .sp-floorplan-arrow {
+  position: relative;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -8270,13 +8313,38 @@ a.clipping-source-link:hover {
   color: #000000;
 }
 
+.sp-floorplan-slider.has-multiple .sp-floorplan-visual {
+  position: relative;
+  box-shadow:
+    8px 8px 0 -1px #f3f1eb,
+    8px 8px 0 0 rgba(17, 19, 24, 0.12),
+    16px 16px 0 -1px #ebe7dd,
+    16px 16px 0 0 rgba(17, 19, 24, 0.08);
+}
+
+.sp-floorplan-slider.is-in-view .sp-floorplan-arrow-next {
+  animation: spArrowPulse 1.6s ease-out 2;
+}
+
+.sp-floorplan-slider.is-in-view .sp-floorplan-slide.is-active .sp-floorplan-visual {
+  animation: spPeekNudge 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
 .sp-floorplan-slide {
   display: none;
 }
 
 .sp-floorplan-slide.is-active {
   display: block;
-  animation: spFloorplanFade 0.3s ease;
+  animation: spFloorplanFade 0.32s ease;
+}
+
+.sp-floorplan-slide.is-active.slide-next {
+  animation: spSlideNext 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-floorplan-slide.is-active.slide-prev {
+  animation: spSlidePrev 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes spFloorplanFade {
@@ -8287,6 +8355,57 @@ a.clipping-source-link:hover {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes spSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spSlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spPeekNudge {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-12px);
+  }
+  70% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spArrowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 162, 77, 0.55);
+    border-color: var(--gold);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(201, 162, 77, 0);
+    border-color: var(--gold);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 162, 77, 0);
   }
 }
 

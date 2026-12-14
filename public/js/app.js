@@ -1631,20 +1631,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const spatialSlider = document.querySelector('[data-spatial-slider]');
   if (spatialSlider) {
     const slides = Array.from(spatialSlider.querySelectorAll('[data-spatial-slide]'));
+    const dots = Array.from(spatialSlider.querySelectorAll('[data-spatial-dot]'));
     const prevBtn = document.getElementById('spatialPrevBtn');
     const nextBtn = document.getElementById('spatialNextBtn');
     const counterEl = document.getElementById('spatialCounter');
     let currentIndex = 0;
 
-    const showSpatialSlide = (idx) => {
+    const showSpatialSlide = (idx, direction = 'next') => {
       if (!slides.length) return;
       currentIndex = (idx + slides.length) % slides.length;
       slides.forEach((slide, i) => {
         const isActive = i === currentIndex;
+        slide.classList.remove('slide-next', 'slide-prev');
         slide.classList.toggle('is-active', isActive);
         if (isActive) {
+          slide.classList.add(direction === 'prev' ? 'slide-prev' : 'slide-next');
           slide.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
         }
+      });
+      dots.forEach((dot, i) => {
+        const isActive = i === currentIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
       if (counterEl) {
         const curStr = String(currentIndex + 1).padStart(2, '0');
@@ -1654,10 +1662,33 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => showSpatialSlide(currentIndex - 1));
+      prevBtn.addEventListener('click', () => showSpatialSlide(currentIndex - 1, 'prev'));
     }
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => showSpatialSlide(currentIndex + 1));
+      nextBtn.addEventListener('click', () => showSpatialSlide(currentIndex + 1, 'next'));
+    }
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const targetIdx = Number(dot.dataset.spatialDot || 0);
+        if (targetIdx !== currentIndex) {
+          showSpatialSlide(targetIdx, targetIdx > currentIndex ? 'next' : 'prev');
+        }
+      });
+    });
+
+    if (slides.length > 1 && 'IntersectionObserver' in window) {
+      const spatialObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              spatialSlider.classList.add('is-in-view');
+              spatialObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      spatialObserver.observe(spatialSlider);
     }
   }
 });

@@ -151,15 +151,29 @@
       @php($spatialCount = count($project->spatial_layouts))
       <!-- SPATIAL LAYOUTS (SLIDER WITH PREV / NEXT ARROWS) -->
       <section class="section sp-floorplan-section" id="sp-floorplan">
-        <div class="container sp-floorplan-slider" data-spatial-slider>
+        <div class="container sp-floorplan-slider {{ $spatialCount > 1 ? 'has-multiple' : '' }}" data-spatial-slider>
           @if ($spatialCount > 1)
             <div class="sp-floorplan-topbar">
-              <div class="sp-floorplan-counter" id="spatialCounter" aria-live="polite">
-                01 / {{ str_pad((string) $spatialCount, 2, '0', STR_PAD_LEFT) }}
+              <div class="sp-floorplan-meta">
+                <div class="sp-floorplan-counter" id="spatialCounter" aria-live="polite">
+                  01 / {{ str_pad((string) $spatialCount, 2, '0', STR_PAD_LEFT) }}
+                </div>
+                <div class="sp-floorplan-dots" role="tablist" aria-label="Spatial layouts">
+                  @foreach ($project->spatial_layouts as $idx => $layout)
+                    <button
+                      type="button"
+                      class="sp-floorplan-dot {{ $idx === 0 ? 'is-active' : '' }}"
+                      data-spatial-dot="{{ $idx }}"
+                      aria-label="View spatial layout {{ $idx + 1 }}"
+                      aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
+                    ></button>
+                  @endforeach
+                </div>
+                <span class="sp-floorplan-more-badge">{{ $spatialCount }} Layouts &bull; Slide to explore</span>
               </div>
               <div class="sp-floorplan-arrows">
                 <button type="button" class="sp-floorplan-arrow" id="spatialPrevBtn" aria-label="Previous spatial layout">&larr;</button>
-                <button type="button" class="sp-floorplan-arrow" id="spatialNextBtn" aria-label="Next spatial layout">&rarr;</button>
+                <button type="button" class="sp-floorplan-arrow sp-floorplan-arrow-next" id="spatialNextBtn" aria-label="Next spatial layout">&rarr;</button>
               </div>
             </div>
           @endif

@@ -302,6 +302,6 @@
   @stack('modals')
 
   @stack('scripts')
-  <script src="{{ asset('js/app.js') }}?v=20261210homemap1" defer></script>
+  <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
 </body>
 </html>
