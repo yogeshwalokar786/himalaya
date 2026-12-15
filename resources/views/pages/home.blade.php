@@ -37,7 +37,7 @@
             <div class="hero-media">
               @if ($slide->media_type === 'video' && ! empty($slide->video_path))
                 @php
-                  $videoPoster = $slide->image_path ?: 'assets/hero-architecture.jpg';
+                  $videoPoster = $slide->image_path ?: 'assets/hero-video-fallback.jpg';
                 @endphp
                 <img src="{{ asset($videoPoster) }}" alt="{{ strip_tags($slide->title) }}" class="hero-img hero-fallback" />
                 <video class="hero-video" @if($idx === 0) id="heroVideo" @endif autoplay muted loop playsinline preload="metadata" poster="{{ asset($videoPoster) }}">
