@@ -253,6 +253,15 @@
           </span>
         </a>
 
+        <a href="{{ route('admin.tracking.index') }}" class="admin-nav-link {{ request()->routeIs('admin.tracking.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>Analytics &amp; Pixels</span>
+          </span>
+        </a>
+
         <a href="{{ route('admin.settings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
           <span class="admin-nav-label">
             <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -353,6 +362,10 @@
               <a href="{{ route('admin.policy-pages.index') }}" class="admin-nova-result" data-keywords="privacy policy terms conditions rera legal">
                 <span>Policy Pages</span>
                 <small>Legal</small>
+              </a>
+              <a href="{{ route('admin.tracking.index') }}" class="admin-nova-result" data-keywords="analytics pixels gtm ga4 meta facebook clarity tags scripts">
+                <span>Analytics &amp; Pixels</span>
+                <small>Tracking</small>
               </a>
               <a href="{{ route('admin.settings.index') }}" class="admin-nova-result" data-keywords="settings logo favicon site name contact address phone">
                 <span>Site Settings</span>

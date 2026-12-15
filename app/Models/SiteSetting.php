@@ -35,6 +35,18 @@ class SiteSetting extends Model
             'social_instagram' => '',
             'social_youtube' => '',
             'social_facebook' => '',
+            'tracking_enabled' => '1',
+            'gtm_container_id' => '',
+            'ga4_measurement_id' => '',
+            'google_ads_id' => '',
+            'meta_pixel_id' => '',
+            'clarity_project_id' => '',
+            'google_site_verification' => '',
+            'bing_site_verification' => '',
+            'meta_domain_verification' => '',
+            'custom_head_scripts' => '',
+            'custom_body_start_scripts' => '',
+            'custom_body_end_scripts' => '',
         ];
     }
 

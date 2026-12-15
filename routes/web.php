@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SchemeController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\TrackingController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -92,6 +93,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+        Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
+        Route::put('/tracking', [TrackingController::class, 'update'])->name('tracking.update');
 
         Route::get('/policy-pages', [PolicyPageController::class, 'index'])->name('policy-pages.index');
         Route::get('/policy-pages/create', [PolicyPageController::class, 'create'])->name('policy-pages.create');

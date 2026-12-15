@@ -11,6 +11,20 @@
   $waDigits = preg_replace('/\D+/', '', (string) ($cfg['whatsapp_number'] ?? ''));
   $waUrl = $waDigits !== '' ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode("Hello {$siteName}, I would like to enquire about your projects.") : '';
   $watermark = $cfg['footer_watermark'] ?? '';
+
+  $trackingEnabled = ($cfg['tracking_enabled'] ?? '1') === '1';
+  $gtmId = trim((string) ($cfg['gtm_container_id'] ?? ''));
+  $ga4Id = trim((string) ($cfg['ga4_measurement_id'] ?? ''));
+  $gadsId = trim((string) ($cfg['google_ads_id'] ?? ''));
+  $metaPixelId = trim((string) ($cfg['meta_pixel_id'] ?? ''));
+  $clarityId = trim((string) ($cfg['clarity_project_id'] ?? ''));
+  $gscVerify = trim((string) ($cfg['google_site_verification'] ?? ''));
+  $bingVerify = trim((string) ($cfg['bing_site_verification'] ?? ''));
+  $metaDomainVerify = trim((string) ($cfg['meta_domain_verification'] ?? ''));
+  $customHeadScripts = (string) ($cfg['custom_head_scripts'] ?? '');
+  $customBodyStartScripts = (string) ($cfg['custom_body_start_scripts'] ?? '');
+  $customBodyEndScripts = (string) ($cfg['custom_body_end_scripts'] ?? '');
+  $primaryGtagId = $ga4Id !== '' ? $ga4Id : $gadsId;
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -28,8 +42,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   @stack('head')
   <link rel="stylesheet" href="{{ asset('css/styles.css') }}?v={{ filemtime(public_path('css/styles.css')) }}" />
+  @if ($gscVerify !== '')
+    <meta name="google-site-verification" content="{{ $gscVerify }}" />
+  @endif
+  @if ($bingVerify !== '')
+    <meta name="msvalidate.01" content="{{ $bingVerify }}" />
+  @endif
+  @if ($metaDomainVerify !== '')
+    <meta name="facebook-domain-verification" content="{{ $metaDomainVerify }}" />
+  @endif
+  @if ($trackingEnabled)
+    @if ($gtmId !== '')
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($gtmId));</script>
+    @endif
+    @if ($primaryGtagId !== '')
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($primaryGtagId) }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        @if ($ga4Id !== '')
+          gtag('config', @json($ga4Id));
+        @endif
+        @if ($gadsId !== '')
+          gtag('config', @json($gadsId));
+        @endif
+      </script>
+    @endif
+    @if ($metaPixelId !== '')
+      <script>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', @json($metaPixelId));
+        fbq('track', 'PageView');
+      </script>
+    @endif
+    @if ($clarityId !== '')
+      <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",@json($clarityId));</script>
+    @endif
+    @if (trim($customHeadScripts) !== '')
+      {!! $customHeadScripts !!}
+    @endif
+  @endif
 </head>
 <body>
+  @if ($trackingEnabled)
+    @if ($gtmId !== '')
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($gtmId) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
+    @if ($metaPixelId !== '')
+      <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={{ urlencode($metaPixelId) }}&ev=PageView&noscript=1" alt="" /></noscript>
+    @endif
+    @if (trim($customBodyStartScripts) !== '')
+      {!! $customBodyStartScripts !!}
+    @endif
+  @endif
   <!-- Minimal Architectural Top Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -303,5 +369,8 @@
 
   @stack('scripts')
   <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
+  @if ($trackingEnabled && trim($customBodyEndScripts) !== '')
+    {!! $customBodyEndScripts !!}
+  @endif
 </body>
 </html>
