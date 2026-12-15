@@ -55,7 +55,7 @@
         </div>
       </a>
 
-      <a href="{{ route('admin.careers.index') }}" class="dash-kpi-card">
+      <a href="{{ route('admin.careers.applications.index') }}" class="dash-kpi-card">
         <div class="dash-kpi-top">
           <span class="dash-kpi-label">Career Applications</span>
           <span class="dash-kpi-icon dash-tone-emerald">
@@ -156,7 +156,7 @@
               <h2>Recent Job Applications</h2>
               <p class="admin-hint">Latest candidates from the Careers page.</p>
             </div>
-            <a href="{{ route('admin.careers.index') }}" class="btn btn-outline-dark btn-sm">View All</a>
+            <a href="{{ route('admin.careers.applications.index') }}" class="btn btn-outline-dark btn-sm">View All</a>
           </div>
 
           @if ($recentApplications->isEmpty())
@@ -175,10 +175,10 @@
                   @foreach ($recentApplications as $app)
                     <tr>
                       <td>
-                        <strong>{{ $app->name }}</strong>
+                        <strong>{{ $app->applicant_name ?: 'Candidate' }}</strong>
                         <div class="admin-hint">{{ $app->email }}</div>
                       </td>
-                      <td>{{ $app->jobPosting?->title ?? 'General Application' }}</td>
+                      <td>{{ $app->jobPosting?->title ?? ($app->position_title ?: 'General Application') }}</td>
                       <td>{{ $app->created_at?->diffForHumans() ?? '—' }}</td>
                     </tr>
                   @endforeach
