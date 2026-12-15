@@ -206,33 +206,6 @@
             <a href="{{ route('admin.settings.index') }}" class="dash-quick-btn">Site Settings</a>
           </div>
         </section>
-
-        <section class="admin-panel">
-          <div class="admin-panel-head">
-            <div><h2>Team &amp; Access</h2></div>
-            @if ($admin->isSuperAdmin() || $admin->hasPermission('staff.manage'))
-              <a href="{{ route('admin.staff') }}" class="btn btn-outline-dark btn-sm">Manage</a>
-            @endif
-          </div>
-          <div style="display: grid; gap: 0.6rem;">
-            <div class="dash-team-stat">
-              <span>Active Staff / Admins</span>
-              <strong>{{ $stats['active_admins'] }} / {{ $stats['total_admins'] }}</strong>
-            </div>
-            <div class="dash-team-stat">
-              <span>Configured Roles</span>
-              <strong>{{ $stats['total_roles'] }}</strong>
-            </div>
-            <div class="dash-team-stat">
-              <span>Active Directors</span>
-              <strong>{{ $stats['directors_total'] }}</strong>
-            </div>
-            <div class="dash-team-stat">
-              <span>Policy Pages</span>
-              <strong>{{ $stats['policies_total'] }}</strong>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   </div>
