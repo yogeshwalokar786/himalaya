@@ -262,6 +262,18 @@
           </span>
         </a>
 
+        <a href="{{ route('admin.sitemap.index') }}" class="admin-nav-link {{ request()->routeIs('admin.sitemap.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="5" r="2.5"></circle>
+              <circle cx="5" cy="19" r="2.5"></circle>
+              <circle cx="19" cy="19" r="2.5"></circle>
+              <path d="M12 7.5V12M12 12H5v4.5M12 12h7v4.5"></path>
+            </svg>
+            <span>Sitemap Generator</span>
+          </span>
+        </a>
+
         <a href="{{ route('admin.settings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
           <span class="admin-nav-label">
             <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -366,6 +378,10 @@
               <a href="{{ route('admin.tracking.index') }}" class="admin-nova-result" data-keywords="analytics pixels gtm ga4 meta facebook clarity tags scripts">
                 <span>Analytics &amp; Pixels</span>
                 <small>Tracking</small>
+              </a>
+              <a href="{{ route('admin.sitemap.index') }}" class="admin-nova-result" data-keywords="sitemap xml seo google search console robots">
+                <span>Sitemap Generator</span>
+                <small>SEO</small>
               </a>
               <a href="{{ route('admin.settings.index') }}" class="admin-nova-result" data-keywords="settings logo favicon site name contact address phone">
                 <span>Site Settings</span>

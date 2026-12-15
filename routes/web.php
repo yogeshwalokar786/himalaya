@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PolicyPageController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SchemeController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SitemapController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TrackingController;
 use App\Http\Controllers\PageController;
@@ -36,6 +37,7 @@ Route::get('/directors', [PageController::class, 'directors'])->name('directors'
 Route::get('/nri-corner', [PageController::class, 'nriCorner'])->name('nri-corner');
 Route::get('/faqs', [PageController::class, 'faqs'])->name('faqs');
 Route::get('/policy/{slug}', [PageController::class, 'policyShow'])->name('policy.show');
+Route::get('/sitemap.xml', [SitemapController::class, 'publicXml'])->name('sitemap.xml');
 Route::get('/privacy-policy', fn () => redirect()->route('policy.show', ['slug' => 'privacy-policy'], 301));
 Route::get('/terms-and-conditions', fn () => redirect()->route('policy.show', ['slug' => 'terms-and-conditions'], 301));
 Route::get('/rera-compliance', fn () => redirect()->route('policy.show', ['slug' => 'rera-compliance'], 301));
@@ -96,6 +98,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
         Route::put('/tracking', [TrackingController::class, 'update'])->name('tracking.update');
+
+        Route::get('/sitemap', [SitemapController::class, 'index'])->name('sitemap.index');
+        Route::post('/sitemap/generate', [SitemapController::class, 'generate'])->name('sitemap.generate');
+        Route::get('/sitemap/download', [SitemapController::class, 'download'])->name('sitemap.download');
 
         Route::get('/policy-pages', [PolicyPageController::class, 'index'])->name('policy-pages.index');
         Route::get('/policy-pages/create', [PolicyPageController::class, 'create'])->name('policy-pages.create');

@@ -58,6 +58,14 @@ class SiteSetting extends Model
             'custom_body_start_scripts' => '',
             'custom_body_end_enabled' => '1',
             'custom_body_end_scripts' => '',
+            'sitemap_include_static' => '1',
+            'sitemap_include_projects' => '1',
+            'sitemap_include_blogs' => '1',
+            'sitemap_include_categories' => '1',
+            'sitemap_include_policies' => '1',
+            'sitemap_default_changefreq' => 'weekly',
+            'sitemap_custom_urls' => '',
+            'sitemap_last_generated_at' => '',
         ];
     }
 
