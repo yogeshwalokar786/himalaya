@@ -11,8 +11,8 @@
     <div class="admin-fm-modal-toolbar">
       <input type="search" id="fmModalSearch" class="admin-nova-search-input" placeholder="Search media..." />
       <label class="btn btn-gold btn-sm admin-fm-upload-btn">
-        <span>+ Upload New</span>
-        <input type="file" id="fmModalUploadInput" accept="image/*,video/mp4,video/webm,video/quicktime" hidden />
+        <span>+ Upload Files</span>
+        <input type="file" id="fmModalUploadInput" accept="image/*,video/mp4,video/webm,video/quicktime" multiple hidden />
       </label>
     </div>
 
@@ -262,24 +262,34 @@
     });
 
     uploadInput?.addEventListener('change', async () => {
-      const rawFile = uploadInput.files?.[0];
-      if (!rawFile) return;
+      const rawFiles = Array.from(uploadInput.files || []);
+      if (!rawFiles.length) return;
+
+      const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      const total = rawFiles.length;
+      let lastUploaded = null;
 
       try {
-        setStatus('Optimizing image for fast upload...');
-        const file = await optimizeImageForUpload(rawFile);
-        const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-        setStatus('Uploading... 0%');
-        const uploaded = await uploadMediaWithProgress(
-          '{{ route('admin.filemanager.upload') }}',
-          csrf,
-          file,
-          (pct) => setStatus(`Uploading... ${pct}%`)
-        );
-        cachedFiles.unshift(uploaded);
+        for (let idx = 0; idx < total; idx++) {
+          const rawFile = rawFiles[idx];
+          setStatus(`Optimizing ${idx + 1} of ${total}: ${rawFile.name}...`);
+          const file = await optimizeImageForUpload(rawFile);
+          const uploaded = await uploadMediaWithProgress(
+            '{{ route('admin.filemanager.upload') }}',
+            csrf,
+            file,
+            (pct) => setStatus(`Uploading ${idx + 1} of ${total}... ${pct}%`)
+          );
+          cachedFiles.unshift(uploaded);
+          lastUploaded = uploaded;
+        }
         renderGrid(cachedFiles);
-        setStatus(`Uploaded ${uploaded.name} (${uploaded.size_kb} KB) — selected.`);
-        selectFile(uploaded);
+        if (total === 1 && lastUploaded) {
+          setStatus(`Uploaded ${lastUploaded.name} (${lastUploaded.size_kb} KB) — selected.`);
+          selectFile(lastUploaded);
+        } else {
+          setStatus(`Uploaded ${total} files — click any file below to select.`);
+        }
       } catch (err) {
         setStatus('Upload failed. Please check the file format and try again.', true);
       } finally {

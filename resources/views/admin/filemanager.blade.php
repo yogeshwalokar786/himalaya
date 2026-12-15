@@ -19,11 +19,11 @@
     <form method="POST" action="{{ route('admin.filemanager.upload') }}" enctype="multipart/form-data" class="admin-form-grid" id="fmDirectUploadForm">
       @csrf
       <div class="admin-field admin-field-span-2">
-        <label for="fmDirectFile">Select Image or Video (JPG, PNG, WEBP, SVG, MP4, WebM, MOV)</label>
-        <input type="file" id="fmDirectFile" name="file" accept="image/*,video/mp4,video/webm,video/quicktime" required />
+        <label for="fmDirectFile">Select Images or Videos (Multiple allowed — JPG, PNG, WEBP, SVG, MP4, WebM, MOV)</label>
+        <input type="file" id="fmDirectFile" name="files[]" accept="image/*,video/mp4,video/webm,video/quicktime" multiple required />
       </div>
       <div class="admin-field admin-field-submit">
-        <button type="submit" class="btn btn-gold btn-full" id="fmDirectUploadBtn">Upload File +</button>
+        <button type="submit" class="btn btn-gold btn-full" id="fmDirectUploadBtn">Upload Files +</button>
       </div>
       <div class="admin-field admin-field-span-full" id="fmDirectUploadStatus" hidden style="font-size: 0.85rem; font-weight: 600; color: #8c6a1f;"></div>
     </form>
@@ -298,29 +298,33 @@
       const directBtn = document.getElementById('fmDirectUploadBtn');
       const directStatus = document.getElementById('fmDirectUploadStatus');
       directForm?.addEventListener('submit', async (e) => {
-        const rawFile = directFile?.files?.[0];
-        if (!rawFile || typeof window.optimizeImageForUpload !== 'function' || typeof window.uploadMediaWithProgress !== 'function') {
+        const rawFiles = Array.from(directFile?.files || []);
+        if (!rawFiles.length || typeof window.optimizeImageForUpload !== 'function' || typeof window.uploadMediaWithProgress !== 'function') {
           return;
         }
         e.preventDefault();
         if (directBtn) directBtn.disabled = true;
-        if (directStatus) {
-          directStatus.hidden = false;
-          directStatus.style.color = '#8c6a1f';
-          directStatus.textContent = 'Optimizing image for fast upload...';
-        }
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        const total = rawFiles.length;
         try {
-          const file = await window.optimizeImageForUpload(rawFile);
-          const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-          await window.uploadMediaWithProgress(
-            '{{ route('admin.filemanager.upload') }}',
-            csrf,
-            file,
-            (pct) => {
-              if (directStatus) directStatus.textContent = `Uploading... ${pct}%`;
+          for (let idx = 0; idx < total; idx++) {
+            const rawFile = rawFiles[idx];
+            if (directStatus) {
+              directStatus.hidden = false;
+              directStatus.style.color = '#8c6a1f';
+              directStatus.textContent = `Optimizing ${idx + 1} of ${total}: ${rawFile.name}...`;
             }
-          );
-          if (directStatus) directStatus.textContent = 'Uploaded! Refreshing library...';
+            const file = await window.optimizeImageForUpload(rawFile);
+            await window.uploadMediaWithProgress(
+              '{{ route('admin.filemanager.upload') }}',
+              csrf,
+              file,
+              (pct) => {
+                if (directStatus) directStatus.textContent = `Uploading ${idx + 1} of ${total} (${pct}%)...`;
+              }
+            );
+          }
+          if (directStatus) directStatus.textContent = `Uploaded ${total} ${total === 1 ? 'file' : 'files'}! Refreshing library...`;
           window.location.reload();
         } catch (err) {
           if (directStatus) {

@@ -84,26 +84,46 @@ class FileManagerController extends Controller
     public function upload(Request $request): RedirectResponse|JsonResponse
     {
         $request->validate([
-            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif,svg,mp4,webm,mov'],
+            'file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif,svg,mp4,webm,mov'],
+            'files' => ['nullable', 'array'],
+            'files.*' => ['file', 'mimes:jpg,jpeg,png,webp,gif,svg,mp4,webm,mov'],
         ]);
 
-        $file = $request->file('file');
-        $ext = strtolower($file->getClientOriginalExtension());
-        $isVideo = in_array($ext, self::VIDEO_EXT, true);
-        $baseName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'media';
-        $filename = time() . '-' . $baseName . '.' . $ext;
-        $subdir = $isVideo ? 'uploads/videos' : 'uploads/media';
-        $targetDir = public_path($subdir);
-
-        if (! File::isDirectory($targetDir)) {
-            File::makeDirectory($targetDir, 0755, true);
+        $incoming = [];
+        if ($request->hasFile('file')) {
+            $incoming[] = $request->file('file');
+        }
+        if ($request->hasFile('files')) {
+            foreach ($request->file('files') as $f) {
+                $incoming[] = $f;
+            }
         }
 
-        $file->move($targetDir, $filename);
-        $relPath = $subdir . '/' . $filename;
+        if (empty($incoming)) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json(['message' => 'Please select at least one valid file.'], 422);
+            }
 
-        if ($request->wantsJson() || $request->ajax()) {
-            return response()->json([
+            return back()->withErrors(['file' => 'Please select at least one valid file.']);
+        }
+
+        $uploaded = [];
+        foreach ($incoming as $file) {
+            $ext = strtolower($file->getClientOriginalExtension());
+            $isVideo = in_array($ext, self::VIDEO_EXT, true);
+            $baseName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'media';
+            $filename = time() . '-' . Str::lower(Str::random(4)) . '-' . $baseName . '.' . $ext;
+            $subdir = $isVideo ? 'uploads/videos' : 'uploads/media';
+            $targetDir = public_path($subdir);
+
+            if (! File::isDirectory($targetDir)) {
+                File::makeDirectory($targetDir, 0755, true);
+            }
+
+            $file->move($targetDir, $filename);
+            $relPath = $subdir . '/' . $filename;
+
+            $uploaded[] = [
                 'name' => $filename,
                 'path' => $relPath,
                 'url' => asset($relPath),
@@ -111,10 +131,26 @@ class FileManagerController extends Controller
                 'kind' => $isVideo ? 'video' : 'image',
                 'size_kb' => round(File::size(public_path($relPath)) / 1024, 1),
                 'deletable' => true,
+            ];
+        }
+
+        if ($request->wantsJson() || $request->ajax()) {
+            if (count($uploaded) === 1) {
+                return response()->json($uploaded[0]);
+            }
+
+            return response()->json([
+                'uploaded' => $uploaded,
+                'count' => count($uploaded),
             ]);
         }
 
-        return back()->with('success', "Uploaded '{$filename}' to File Manager.");
+        $count = count($uploaded);
+        $msg = $count === 1
+            ? "Uploaded '{$uploaded[0]['name']}' to File Manager."
+            : "Uploaded {$count} files to File Manager.";
+
+        return back()->with('success', $msg);
     }
 
     private function resolveAllowedMediaPath(string $rawPath): ?string
