@@ -326,15 +326,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (mapEl && typeof L !== 'undefined') {
     const nagpurMap = L.map('nagpurGoogleMap', {
-      center: [21.1458, 79.0882],
-      zoom: 12,
+      center: [21.138, 79.058],
+      zoom: 13,
       dragging: false,
       touchZoom: false,
       scrollWheelZoom: false,
       doubleClickZoom: false,
       boxZoom: false,
       keyboard: false,
-      zoomControl: false,
+      zoomControl: true,
     });
 
     L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
@@ -390,11 +390,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nagpurMap.hasLayer(marker)) visibleCoords.push(marker.getLatLng());
       });
       if (visibleCoords.length > 1) {
-        nagpurMap.fitBounds(L.latLngBounds(visibleCoords), { padding: [36, 36] });
+        nagpurMap.fitBounds(L.latLngBounds(visibleCoords), { padding: [20, 20], maxZoom: 15 });
       } else if (visibleCoords.length === 1) {
-        nagpurMap.setView(visibleCoords[0], 13, { animate: true });
+        nagpurMap.setView(visibleCoords[0], 15, { animate: true });
       } else {
-        nagpurMap.setView([21.1458, 79.0882], 12, { animate: true });
+        nagpurMap.setView([21.138, 79.058], 13, { animate: true });
       }
     };
 
@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.addEventListener('click', () => {
         const entry = markerMap[targetId];
         if (entry && nagpurMap.hasLayer(entry.marker)) {
-          nagpurMap.setView(entry.marker.getLatLng(), 13, { animate: true });
+          nagpurMap.setView(entry.marker.getLatLng(), 15, { animate: true });
           entry.marker.openTooltip();
         }
       });
@@ -779,14 +779,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (spMapEl && typeof L !== 'undefined') {
       const spMap = L.map('spNagpurMap', {
         center: data.coords,
-        zoom: 14,
+        zoom: 16,
         dragging: false,
         touchZoom: false,
         scrollWheelZoom: false,
         doubleClickZoom: false,
         boxZoom: false,
         keyboard: false,
-        zoomControl: false,
+        zoomControl: true,
       });
       L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
         maxZoom: 20,
@@ -821,14 +821,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const spMap = L.map('spNagpurMap', {
       center: coords,
-      zoom: 14,
+      zoom: 16,
       dragging: false,
       touchZoom: false,
       scrollWheelZoom: false,
       doubleClickZoom: false,
       boxZoom: false,
       keyboard: false,
-      zoomControl: false,
+      zoomControl: true,
     });
     L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
       maxZoom: 20,
