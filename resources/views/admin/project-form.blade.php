@@ -372,21 +372,28 @@
       </section>
 
       <section class="admin-panel">
-        <div class="admin-panel-head"><div><h2>Project Brochure</h2></div></div>
+        <div class="admin-panel-head"><div><h2>Project Brochures</h2></div></div>
         <div class="admin-aside-stack">
-          @if ($project->brochure_path)
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-              <a href="{{ asset($project->brochure_path) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">View Brochure &nearr;</a>
-              <label style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: #b91c1c; cursor: pointer;">
-                <input type="checkbox" name="remove_brochure" value="1" />
-                <span>Remove</span>
-              </label>
+          @php
+            $existingBrochures = $project->brochureList();
+          @endphp
+          @if (! empty($existingBrochures))
+            <div style="display: grid; gap: 0.5rem;">
+              @foreach ($existingBrochures as $bPath)
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.6rem; border: 1px solid rgba(17,19,24,0.1); border-radius: 8px; background: #fafafa;">
+                  <a href="{{ asset($bPath) }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; font-weight: 600; word-break: break-all;">{{ basename($bPath) }} &nearr;</a>
+                  <label style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: #b91c1c; cursor: pointer; flex-shrink: 0;">
+                    <input type="checkbox" name="remove_brochures[]" value="{{ $bPath }}" />
+                    <span>Remove</span>
+                  </label>
+                </div>
+              @endforeach
             </div>
           @endif
           <div class="admin-field">
-            <label for="projBrochureFile">Upload Brochure (PDF / DOC)</label>
-            <input type="file" id="projBrochureFile" name="brochure_file" accept=".pdf,.doc,.docx" />
-            @error('brochure_file')
+            <label for="projBrochureFile">Upload Brochures (Multiple PDF / DOC allowed)</label>
+            <input type="file" id="projBrochureFile" name="brochure_files[]" accept=".pdf,.doc,.docx" multiple />
+            @error('brochure_files.*')
               <small style="color: #b91c1c; display: block; margin-top: 0.35rem;">{{ $message }}</small>
             @enderror
           </div>

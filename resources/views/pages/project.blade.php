@@ -216,9 +216,12 @@
                         @endforeach
                       </ul>
                     @endif
-                    @if ($project->brochure_path)
-                      <a href="{{ asset($project->brochure_path) }}" target="_blank" rel="noopener noreferrer" download class="btn btn-dark">
-                        Download Brochure &darr;
+                    @php
+                      $brochureFiles = $project->brochureList();
+                    @endphp
+                    @if (! empty($brochureFiles))
+                      <a href="{{ route('project.brochure', ['slug' => $project->slug]) }}" class="btn btn-dark">
+                        {{ count($brochureFiles) > 1 ? 'Download All Brochures (' . count($brochureFiles) . ')' : 'Download Brochure' }} &darr;
                       </a>
                     @endif
                   </div>

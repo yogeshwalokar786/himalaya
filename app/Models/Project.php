@@ -17,6 +17,7 @@ class Project extends Model
         'overview_text',
         'hero_image',
         'brochure_path',
+        'brochures',
         'location',
         'config',
         'floors',
@@ -50,10 +51,21 @@ class Project extends Model
             'amenities' => 'array',
             'spatial_layouts' => 'array',
             'gallery' => 'array',
+            'brochures' => 'array',
             'is_active' => 'boolean',
             'sort_order' => 'integer',
             'map_lat' => 'float',
             'map_lng' => 'float',
         ];
+    }
+
+    public function brochureList(): array
+    {
+        $list = is_array($this->brochures) ? $this->brochures : [];
+        if (! empty($this->brochure_path) && ! in_array($this->brochure_path, $list, true)) {
+            array_unshift($list, $this->brochure_path);
+        }
+
+        return array_values(array_filter(array_map('trim', $list), fn ($p) => $p !== ''));
     }
 }

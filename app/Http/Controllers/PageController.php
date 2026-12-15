@@ -149,6 +149,52 @@ class PageController extends Controller
         return view('pages.project', compact('project'));
     }
 
+    public function downloadBrochures(string $slug)
+    {
+        if (! Schema::hasTable('projects')) {
+            abort(404);
+        }
+
+        $project = Project::where('is_active', true)->where('slug', $slug)->first();
+        if (! $project) {
+            abort(404);
+        }
+
+        $files = array_values(array_filter(
+            $project->brochureList(),
+            fn ($rel) => File::exists(public_path($rel))
+        ));
+
+        if (empty($files)) {
+            abort(404);
+        }
+
+        if (count($files) === 1) {
+            return response()->download(public_path($files[0]));
+        }
+
+        if (class_exists(\ZipArchive::class)) {
+            $zipName = $project->slug . '-brochures.zip';
+            $tmpDir = storage_path('app');
+            File::ensureDirectoryExists($tmpDir);
+            $zipPath = $tmpDir . DIRECTORY_SEPARATOR . $project->slug . '-' . time() . '-brochures.zip';
+
+            $zip = new \ZipArchive();
+            if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === true) {
+                foreach ($files as $idx => $rel) {
+                    $abs = public_path($rel);
+                    $entryName = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) . '-' . basename($abs);
+                    $zip->addFile($abs, $entryName);
+                }
+                $zip->close();
+
+                return response()->download($zipPath, $zipName)->deleteFileAfterSend(true);
+            }
+        }
+
+        return response()->download(public_path($files[0]));
+    }
+
     public function project(Request $request): RedirectResponse
     {
         $slug = trim((string) ($request->query('slug') ?? $request->query('id', '')));

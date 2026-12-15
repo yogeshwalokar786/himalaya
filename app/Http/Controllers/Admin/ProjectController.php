@@ -97,6 +97,11 @@ class ProjectController extends Controller
                 $table->string('brochure_path')->nullable()->after('hero_image');
             });
         }
+        if (Schema::hasTable('projects') && ! Schema::hasColumn('projects', 'brochures')) {
+            Schema::table('projects', function (Blueprint $table) {
+                $table->longText('brochures')->nullable()->after('brochure_path');
+            });
+        }
     }
 
     private function filterExistingColumns(string $table, array $attributes): array
@@ -119,7 +124,10 @@ class ProjectController extends Controller
             'overview_text' => ['nullable', 'string'],
             'hero_image' => ['nullable', 'string', 'max:255'],
             'brochure_file' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:20480'],
+            'brochure_files' => ['nullable', 'array'],
+            'brochure_files.*' => ['file', 'mimes:pdf,doc,docx', 'max:20480'],
             'remove_brochure' => ['nullable', 'boolean'],
+            'remove_brochures' => ['nullable', 'array'],
             'location' => ['required', 'string', 'max:255'],
             'config' => ['nullable', 'string', 'max:255'],
             'floors' => ['nullable', 'string', 'max:255'],
@@ -207,13 +215,15 @@ class ProjectController extends Controller
         $data = $this->validateProject($request);
         [$pillars, $amenities, $spatialLayouts, $gallery] = $this->parseRepeaterData($request);
         $slug = $this->uniqueSlug(($data['slug'] ?? '') ?: $data['name']);
-        $brochurePath = $this->uploadBrochure($request);
+        $brochures = $this->uploadBrochures($request);
+        $brochurePath = $brochures[0] ?? null;
 
         try {
             $project = Project::create($this->filterExistingColumns('projects', [
                 ...$data,
                 'slug' => $slug,
                 'brochure_path' => $brochurePath,
+                'brochures' => $brochures,
                 'pillars' => $pillars,
                 'amenities' => $amenities,
                 'spatial_layouts' => $spatialLayouts,
@@ -239,25 +249,32 @@ class ProjectController extends Controller
         [$pillars, $amenities, $spatialLayouts, $gallery] = $this->parseRepeaterData($request);
         $slug = $this->uniqueSlug(($data['slug'] ?? '') ?: $data['name'], $project->id);
 
-        $brochurePath = $project->brochure_path;
-        if ($request->boolean('remove_brochure') && $brochurePath) {
-            if (File::exists(public_path($brochurePath))) {
-                File::delete(public_path($brochurePath));
-            }
-            $brochurePath = null;
+        $brochures = $project->brochureList();
+        $toRemove = (array) $request->input('remove_brochures', []);
+        if ($request->boolean('remove_brochure') && $project->brochure_path) {
+            $toRemove[] = $project->brochure_path;
         }
-        if ($uploadedBrochure = $this->uploadBrochure($request)) {
-            if ($brochurePath && $brochurePath !== $uploadedBrochure && File::exists(public_path($brochurePath))) {
-                File::delete(public_path($brochurePath));
+        if (! empty($toRemove)) {
+            foreach ($toRemove as $remPath) {
+                if (is_string($remPath) && $remPath !== '' && File::exists(public_path($remPath))) {
+                    File::delete(public_path($remPath));
+                }
             }
-            $brochurePath = $uploadedBrochure;
+            $brochures = array_values(array_filter($brochures, fn ($p) => ! in_array($p, $toRemove, true)));
         }
+
+        $newlyUploaded = $this->uploadBrochures($request);
+        if (! empty($newlyUploaded)) {
+            $brochures = array_values(array_unique(array_merge($brochures, $newlyUploaded)));
+        }
+        $brochurePath = $brochures[0] ?? null;
 
         try {
             $project->update($this->filterExistingColumns('projects', [
                 ...$data,
                 'slug' => $slug,
                 'brochure_path' => $brochurePath,
+                'brochures' => $brochures,
                 'pillars' => $pillars,
                 'amenities' => $amenities,
                 'spatial_layouts' => $spatialLayouts,
@@ -286,23 +303,32 @@ class ProjectController extends Controller
             ->with('success', "Deleted project '{$name}'.");
     }
 
-    private function uploadBrochure(Request $request): ?string
+    private function uploadBrochures(Request $request): array
     {
-        if (! $request->hasFile('brochure_file')) {
-            return null;
+        $files = [];
+        if ($request->hasFile('brochure_file')) {
+            $files[] = $request->file('brochure_file');
+        }
+        if ($request->hasFile('brochure_files')) {
+            foreach ($request->file('brochure_files') as $f) {
+                $files[] = $f;
+            }
         }
 
-        $file = $request->file('brochure_file');
-        if (! $file->isValid()) {
-            return null;
-        }
-        $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'brochure';
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'pdf');
-        $filename = time() . '-' . $base . '.' . $ext;
+        $paths = [];
         $dir = public_path('uploads/brochures');
-        File::ensureDirectoryExists($dir);
-        $file->move($dir, $filename);
+        foreach ($files as $file) {
+            if (! $file || ! $file->isValid()) {
+                continue;
+            }
+            $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'brochure';
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'pdf');
+            $filename = time() . '-' . Str::lower(Str::random(4)) . '-' . $base . '.' . $ext;
+            File::ensureDirectoryExists($dir);
+            $file->move($dir, $filename);
+            $paths[] = 'uploads/brochures/' . $filename;
+        }
 
-        return 'uploads/brochures/' . $filename;
+        return $paths;
     }
 }
