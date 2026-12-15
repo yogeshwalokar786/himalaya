@@ -3,7 +3,9 @@
 @include('partials.page-seo', ['seoKey' => 'nri-corner'])
 
 @section('content')
-  @php($nri = $nri ?? \App\Http\Controllers\Admin\NriCornerController::content())
+  @php
+    $nri = $nri ?? \App\Http\Controllers\Admin\NriCornerController::content();
+  @endphp
 
   <!-- NRI HERO BANNER -->
   @include('partials.page-header', ['pageKey' => 'nri-corner'])
@@ -159,7 +161,9 @@
       @if (! empty($nri['contacts']))
         <div class="nri-contacts-grid reveal">
           @foreach ($nri['contacts'] as $contact)
-            @php($telHref = preg_replace('/[^0-9+]/', '', (string) ($contact['phone'] ?? '')))
+            @php
+              $telHref = preg_replace('/[^0-9+]/', '', (string) ($contact['phone'] ?? ''));
+            @endphp
             <div class="nri-contact-card">
               @if (! empty($contact['role']))
                 <span class="nri-contact-role">{{ $contact['role'] }}</span>

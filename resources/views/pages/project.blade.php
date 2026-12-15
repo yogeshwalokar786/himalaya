@@ -167,7 +167,9 @@
     @endif
 
     @if (! empty($project->spatial_layouts))
-      @php($spatialCount = count($project->spatial_layouts))
+      @php
+        $spatialCount = count($project->spatial_layouts);
+      @endphp
       <!-- SPATIAL LAYOUTS (SLIDER WITH PREV / NEXT ARROWS) -->
       <section class="section sp-floorplan-section" id="sp-floorplan">
         <div class="container sp-floorplan-slider {{ $spatialCount > 1 ? 'has-multiple' : '' }}" data-spatial-slider>

@@ -61,7 +61,9 @@
 
           <div style="display: grid; gap: 0.75rem;">
             @foreach ($includeGroups as $grp)
-              @php($checked = ($settings[$grp['key']] ?? '1') === '1')
+              @php
+                $checked = ($settings[$grp['key']] ?? '1') === '1';
+              @endphp
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; border: 1px solid rgba(17,19,24,0.1); border-radius: 10px; background: #fff;">
                 <div>
                   <strong style="display: block; font-size: 0.92rem; color: #111318;">{{ $grp['label'] }}</strong>
@@ -79,7 +81,9 @@
             <div class="admin-field">
               <label for="sitemapFreq">Default Change Frequency</label>
               <select id="sitemapFreq" name="sitemap_default_changefreq">
-                @php($freq = $settings['sitemap_default_changefreq'] ?? 'weekly')
+                @php
+                  $freq = $settings['sitemap_default_changefreq'] ?? 'weekly';
+                @endphp
                 <option value="daily" {{ $freq === 'daily' ? 'selected' : '' }}>Daily</option>
                 <option value="weekly" {{ $freq === 'weekly' ? 'selected' : '' }}>Weekly (Recommended)</option>
                 <option value="monthly" {{ $freq === 'monthly' ? 'selected' : '' }}>Monthly</option>
