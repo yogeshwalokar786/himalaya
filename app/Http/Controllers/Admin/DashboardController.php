@@ -4,12 +4,26 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\Blog;
+use App\Models\Director;
+use App\Models\Faq;
+use App\Models\HeroSlide;
+use App\Models\JobApplication;
+use App\Models\JobPosting;
+use App\Models\MediaItem;
 use App\Models\Permission;
+use App\Models\PolicyPage;
+use App\Models\Project;
 use App\Models\Role;
+use App\Models\Scheme;
+use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -20,17 +34,72 @@ class DashboardController extends Controller
     {
         $admin = Auth::guard('admin')->user()->load('role.permissions');
 
+        $safeCount = static function (string $table, callable $callback, int $default = 0): int {
+            try {
+                return Schema::hasTable($table) ? (int) $callback() : $default;
+            } catch (\Throwable $e) {
+                return $default;
+            }
+        };
+
         $stats = [
             'total_admins' => Admin::count(),
             'active_admins' => Admin::where('is_active', true)->count(),
             'total_roles' => Role::count(),
             'total_permissions' => Permission::count(),
+            'projects_total' => $safeCount('projects', fn () => Project::count()),
+            'projects_current' => $safeCount('projects', fn () => Project::where('stage', 'current')->count()),
+            'projects_upcoming' => $safeCount('projects', fn () => Project::where('stage', 'upcoming')->count()),
+            'projects_past' => $safeCount('projects', fn () => Project::where('stage', 'past')->count()),
+            'blogs_total' => $safeCount('blogs', fn () => Blog::count()),
+            'blogs_published' => $safeCount('blogs', fn () => Blog::where('is_published', true)->count()),
+            'jobs_open' => $safeCount('job_postings', fn () => JobPosting::where('is_active', true)->count()),
+            'applications_total' => $safeCount('job_applications', fn () => JobApplication::count()),
+            'media_total' => $safeCount('media_items', fn () => MediaItem::count()),
+            'testimonials_active' => $safeCount('testimonials', fn () => Testimonial::where('is_active', true)->count()),
+            'hero_active' => $safeCount('hero_slides', fn () => HeroSlide::where('is_active', true)->count()),
+            'schemes_total' => $safeCount('schemes', fn () => Scheme::where('is_active', true)->count()),
+            'faqs_total' => $safeCount('faqs', fn () => Faq::where('is_active', true)->count()),
+            'directors_total' => $safeCount('directors', fn () => Director::where('is_active', true)->count()),
+            'policies_total' => $safeCount('policy_pages', fn () => PolicyPage::where('is_active', true)->count()),
         ];
 
-        $recentAdmins = Admin::with('role')->latest()->take(6)->get();
+        $settings = SiteSetting::allCached();
+        $trackingKeys = ['gtm_container_id', 'ga4_measurement_id', 'google_ads_id', 'meta_pixel_id', 'clarity_project_id'];
+        $activeTrackers = collect($trackingKeys)->filter(fn ($k) => trim((string) ($settings[$k] ?? '')) !== '')->count();
+        $sitemapExists = File::exists(public_path('sitemap.xml'));
+
+        $recentProjects = collect();
+        try {
+            if (Schema::hasTable('projects')) {
+                $recentProjects = Project::orderByDesc('updated_at')->orderByDesc('id')->take(6)->get();
+            }
+        } catch (\Throwable $e) {
+            $recentProjects = collect();
+        }
+
+        $recentApplications = collect();
+        try {
+            if (Schema::hasTable('job_applications')) {
+                $recentApplications = JobApplication::with('jobPosting')->latest()->take(5)->get();
+            }
+        } catch (\Throwable $e) {
+            $recentApplications = collect();
+        }
+
+        $recentAdmins = Admin::with('role')->latest()->take(5)->get();
         $roles = Role::with('permissions')->withCount('admins')->get();
 
-        return view('admin.dashboard', compact('admin', 'stats', 'recentAdmins', 'roles'));
+        return view('admin.dashboard', compact(
+            'admin',
+            'stats',
+            'activeTrackers',
+            'sitemapExists',
+            'recentProjects',
+            'recentApplications',
+            'recentAdmins',
+            'roles'
+        ));
     }
 
     public function staff(): View
