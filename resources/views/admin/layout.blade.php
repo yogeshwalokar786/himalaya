@@ -283,6 +283,16 @@
             <span>Settings</span>
           </span>
         </a>
+
+        <a href="{{ route('admin.profile.index') }}" class="admin-nav-link {{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile &amp; Password</span>
+          </span>
+        </a>
       </nav>
 
       <div class="admin-sidebar-footer">
@@ -316,103 +326,6 @@
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-
-          <div class="admin-nova-search" id="adminNovaSearch">
-            <svg class="admin-nova-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="adminSearchInput" class="admin-nova-search-input" placeholder="Search admin..." autocomplete="off" aria-label="Search admin" />
-            <kbd class="admin-nova-kbd">/</kbd>
-            <div class="admin-nova-search-results" id="adminSearchResults" hidden>
-              <a href="{{ route('admin.dashboard') }}" class="admin-nova-result" data-keywords="dashboard home">
-                <span>Dashboard</span>
-                <small>Admin</small>
-              </a>
-              @if ($adminUser->hasPermission('blogs.manage'))
-                <a href="{{ route('admin.blogs.index') }}" class="admin-nova-result" data-keywords="blogs posts articles write">
-                  <span>All Blogs</span>
-                  <small>Articles</small>
-                </a>
-                <a href="{{ route('admin.blogs.create') }}" class="admin-nova-result" data-keywords="add new blog post article">
-                  <span>Add New Blog</span>
-                  <small>Articles</small>
-                </a>
-                <a href="{{ route('admin.blog-categories.index') }}" class="admin-nova-result" data-keywords="blog categories topics posts">
-                  <span>Blog Categories</span>
-                  <small>Articles</small>
-                </a>
-              @endif
-              <a href="{{ route('admin.hero-slides.index') }}" class="admin-nova-result" data-keywords="hero video banner slider homepage">
-                <span>Hero Slider</span>
-                <small>Media</small>
-              </a>
-              <a href="{{ route('admin.page-headers.index') }}" class="admin-nova-result" data-keywords="page headers banner title image about projects">
-                <span>Page Headers</span>
-                <small>Appearance</small>
-              </a>
-              <a href="{{ route('admin.testimonials.index') }}" class="admin-nova-result" data-keywords="testimonials reviews quotes homeowner stories">
-                <span>Testimonials</span>
-                <small>Homepage</small>
-              </a>
-              <a href="{{ route('admin.schemes.index') }}" class="admin-nova-result" data-keywords="schemes brands marquee homepage">
-                <span>Schemes</span>
-                <small>Homepage</small>
-              </a>
-              <a href="{{ route('admin.directors.index') }}" class="admin-nova-result" data-keywords="directors leadership sunil kunal board">
-                <span>Directors</span>
-                <small>Leadership</small>
-              </a>
-              <a href="{{ route('admin.media.index') }}" class="admin-nova-result" data-keywords="media press news clippings video hitavada">
-                <span>Media &amp; Press</span>
-                <small>Archive</small>
-              </a>
-              <a href="{{ route('admin.faqs.index') }}" class="admin-nova-result" data-keywords="faqs questions answers help rera booking">
-                <span>FAQs</span>
-                <small>Help Center</small>
-              </a>
-              <a href="{{ route('admin.policy-pages.index') }}" class="admin-nova-result" data-keywords="privacy policy terms conditions rera legal">
-                <span>Policy Pages</span>
-                <small>Legal</small>
-              </a>
-              <a href="{{ route('admin.tracking.index') }}" class="admin-nova-result" data-keywords="analytics pixels gtm ga4 meta facebook clarity tags scripts">
-                <span>Analytics &amp; Pixels</span>
-                <small>Tracking</small>
-              </a>
-              <a href="{{ route('admin.sitemap.index') }}" class="admin-nova-result" data-keywords="sitemap xml seo google search console robots">
-                <span>Sitemap Generator</span>
-                <small>SEO</small>
-              </a>
-              <a href="{{ route('admin.settings.index') }}" class="admin-nova-result" data-keywords="settings logo favicon site name contact address phone">
-                <span>Site Settings</span>
-                <small>Configuration</small>
-              </a>
-              @if ($adminUser->hasPermission('projects.manage'))
-                <a href="{{ route('admin.projects.index') }}" class="admin-nova-result" data-keywords="projects rera floorplan amenities">
-                  <span>All Projects</span>
-                  <small>Portfolio</small>
-                </a>
-                <a href="{{ route('admin.projects.create') }}" class="admin-nova-result" data-keywords="add new project">
-                  <span>Add Project</span>
-                  <small>Portfolio</small>
-                </a>
-              @endif
-              <a href="{{ route('admin.filemanager.index') }}" class="admin-nova-result" data-keywords="file manager media images uploads">
-                <span>File Manager</span>
-                <small>Media</small>
-              </a>
-              @if ($adminUser->hasPermission('careers.manage'))
-                <a href="{{ route('admin.careers.jobs.index') }}" class="admin-nova-result" data-keywords="jobs careers openings hiring">
-                  <span>Job Postings</span>
-                  <small>Careers</small>
-                </a>
-                <a href="{{ route('admin.careers.applications.index') }}" class="admin-nova-result" data-keywords="applications resumes candidates cv">
-                  <span>Career Applications</span>
-                  <small>Careers</small>
-                </a>
-              @endif
-            </div>
-          </div>
         </div>
 
         <div class="admin-topbar-right">
@@ -438,6 +351,9 @@
                 <strong>{{ $adminUser->name }}</strong>
                 <span>{{ $adminUser->role?->name ?? 'Administrator' }}</span>
               </div>
+              <a href="{{ route('admin.profile.index') }}" class="admin-user-dropdown-item" role="menuitem" style="display: block; text-decoration: none;">
+                Profile &amp; Password
+              </a>
               <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
                 <button type="submit" class="admin-user-dropdown-item" role="menuitem">

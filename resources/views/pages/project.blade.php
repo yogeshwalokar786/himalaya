@@ -1,21 +1,40 @@
 @extends('layouts.app')
 
-@section('title', $project->meta_title ?: ($project->name . ' — Himalaya Infra Projects | Nagpur'))
-@section('meta_description', $project->meta_description ?: ($project->subtitle ?: $project->short_description))
+@php
+  $projSeoTitle = $project->meta_title ?: ($project->name . ' — Himalaya Infra Projects | ' . ($project->location ?: 'Nagpur'));
+  $projSeoDesc = $project->meta_description ?: ($project->subtitle ?: $project->short_description);
+  $projSeoKeywords = $project->meta_keywords ?: ($project->name . ', ' . ($project->location ?: 'Nagpur') . ', Himalaya Infra Projects, Nagpur real estate, ' . ($project->config ?: 'residential project'));
+  $projRobots = $project->robots ?: 'index, follow';
+  $projCanonical = $project->canonical_url ?: route('project.show', ['slug' => $project->slug]);
+  $projOgTitle = $project->og_title ?: $projSeoTitle;
+  $projOgDesc = $project->og_description ?: $projSeoDesc;
+  $projOgImage = $project->og_image ?: $project->hero_image;
+@endphp
+
+@section('title', $projSeoTitle)
+@section('meta_description', $projSeoDesc)
 
 @push('head')
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  @if ($project->meta_keywords)
-    <meta name="keywords" content="{{ $project->meta_keywords }}" />
+  <meta name="keywords" content="{{ $projSeoKeywords }}" />
+  <meta name="robots" content="{{ $projRobots }}" />
+  <link rel="canonical" href="{{ $projCanonical }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ $projCanonical }}" />
+  <meta property="og:title" content="{{ $projOgTitle }}" />
+  @if ($projOgDesc)
+    <meta property="og:description" content="{{ $projOgDesc }}" />
   @endif
-  @if ($project->robots)
-    <meta name="robots" content="{{ $project->robots }}" />
+  @if ($projOgImage)
+    <meta property="og:image" content="{{ asset($projOgImage) }}" />
   @endif
-  <link rel="canonical" href="{{ $project->canonical_url ?: route('project.show', ['slug' => $project->slug]) }}" />
-  <meta property="og:title" content="{{ $project->og_title ?: ($project->meta_title ?: $project->name) }}" />
-  <meta property="og:description" content="{{ $project->og_description ?: ($project->meta_description ?: ($project->subtitle ?: $project->short_description)) }}" />
-  @if ($project->og_image || $project->hero_image)
-    <meta property="og:image" content="{{ asset($project->og_image ?: $project->hero_image) }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ $projOgTitle }}" />
+  @if ($projOgDesc)
+    <meta name="twitter:description" content="{{ $projOgDesc }}" />
+  @endif
+  @if ($projOgImage)
+    <meta name="twitter:image" content="{{ asset($projOgImage) }}" />
   @endif
 @endpush
 
