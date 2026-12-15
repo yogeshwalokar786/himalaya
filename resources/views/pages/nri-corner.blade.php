@@ -129,53 +129,63 @@
     </section>
   @endif
 
-  <!-- MINIMAL NRI DESK CTA & CONTACTS (Pure White) -->
-  <section class="section nri-cta-section">
-    <div class="container">
-      <div class="nri-cta-minimal reveal">
-        <div>
-          @if (! empty($nri['cta_tag']))
-            <span class="section-tag tag-gold">{{ $nri['cta_tag'] }}</span>
-          @endif
-          <h2>{{ $nri['cta_title'] ?? 'Ready for a Live Virtual Walkthrough?' }}</h2>
-        </div>
-        <div class="nri-cta-actions">
-          @php
-            $nriWa = preg_replace('/\D+/', '', (string) (($siteSettings['whatsapp_number'] ?? '') ?: '919823000000')) ?: '919823000000';
-            $waMsg = ! empty($nri['cta_wa_message'])
-              ? $nri['cta_wa_message']
-              : 'Hello Himalaya Infra Projects, I am an NRI investor and would like to schedule a virtual consultation.';
-          @endphp
-          <a
-            href="https://wa.me/{{ $nriWa }}?text={{ rawurlencode($waMsg) }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-gold"
-          >
-            {{ $nri['cta_wa_text'] ?? 'WhatsApp NRI Desk' }} &nearr;
-          </a>
-          <a href="{{ route('projects') }}" class="btn btn-ghost blog-contact-btn">{{ $nri['cta_secondary_text'] ?? 'Explore Projects' }} &rarr;</a>
-        </div>
-      </div>
-
-      @if (! empty($nri['contacts']))
-        <div class="nri-contacts-grid reveal">
-          @foreach ($nri['contacts'] as $contact)
-            @php
-              $telHref = preg_replace('/[^0-9+]/', '', (string) ($contact['phone'] ?? ''));
-            @endphp
-            <div class="nri-contact-card">
-              @if (! empty($contact['role']))
-                <span class="nri-contact-role">{{ $contact['role'] }}</span>
+  @if (! empty($nri['cta_title']) || ! empty($nri['cta_wa_text']) || ! empty($nri['contacts']))
+    <!-- MINIMAL NRI DESK CTA & CONTACTS (Pure White) -->
+    <section class="section nri-cta-section">
+      <div class="container">
+        @if (! empty($nri['cta_title']) || ! empty($nri['cta_wa_text']))
+          <div class="nri-cta-minimal reveal">
+            <div>
+              @if (! empty($nri['cta_tag']))
+                <span class="section-tag tag-gold">{{ $nri['cta_tag'] }}</span>
               @endif
-              <h3>{{ $contact['name'] ?? '' }}</h3>
-              @if (! empty($contact['phone']))
-                <a href="tel:{{ $telHref }}" class="nri-contact-phone">{{ $contact['phone'] }}</a>
+              @if (! empty($nri['cta_title']))
+                <h2>{{ $nri['cta_title'] }}</h2>
               @endif
             </div>
-          @endforeach
-        </div>
-      @endif
-    </div>
-  </section>
+            <div class="nri-cta-actions">
+              @php
+                $nriWa = preg_replace('/\D+/', '', (string) (($siteSettings['whatsapp_number'] ?? '') ?: '')) ?: '';
+                $waMsg = ! empty($nri['cta_wa_message'])
+                  ? $nri['cta_wa_message']
+                  : 'Hello Himalaya Infra Projects, I am an NRI investor and would like to schedule a virtual consultation.';
+              @endphp
+              @if ($nriWa !== '' && ! empty($nri['cta_wa_text']))
+                <a
+                  href="https://wa.me/{{ $nriWa }}?text={{ rawurlencode($waMsg) }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-gold"
+                >
+                  {{ $nri['cta_wa_text'] }} &nearr;
+                </a>
+              @endif
+              @if (! empty($nri['cta_secondary_text']))
+                <a href="{{ route('projects') }}" class="btn btn-ghost blog-contact-btn">{{ $nri['cta_secondary_text'] }} &rarr;</a>
+              @endif
+            </div>
+          </div>
+        @endif
+
+        @if (! empty($nri['contacts']))
+          <div class="nri-contacts-grid reveal">
+            @foreach ($nri['contacts'] as $contact)
+              @php
+                $telHref = preg_replace('/[^0-9+]/', '', (string) ($contact['phone'] ?? ''));
+              @endphp
+              <div class="nri-contact-card">
+                @if (! empty($contact['role']))
+                  <span class="nri-contact-role">{{ $contact['role'] }}</span>
+                @endif
+                <h3>{{ $contact['name'] ?? '' }}</h3>
+                @if (! empty($contact['phone']))
+                  <a href="tel:{{ $telHref }}" class="nri-contact-phone">{{ $contact['phone'] }}</a>
+                @endif
+              </div>
+            @endforeach
+          </div>
+        @endif
+      </div>
+    </section>
+  @endif
 @endsection

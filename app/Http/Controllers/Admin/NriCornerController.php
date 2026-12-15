@@ -100,20 +100,44 @@ class NriCornerController extends Controller
         ];
     }
 
+    public static function emptyStructure(): array
+    {
+        return [
+            'pillars' => [],
+            'guide_tag' => '',
+            'guide_title' => '',
+            'guide_tabs' => [],
+            'steps_tag' => '',
+            'steps_title' => '',
+            'steps_lead' => '',
+            'steps' => [],
+            'faqs_tag' => '',
+            'faqs_title' => '',
+            'faqs_lead' => '',
+            'faqs' => [],
+            'cta_tag' => '',
+            'cta_title' => '',
+            'cta_wa_text' => '',
+            'cta_wa_message' => '',
+            'cta_secondary_text' => '',
+            'contacts' => [],
+        ];
+    }
+
     public static function content(): array
     {
-        $defaults = self::defaults();
+        $empty = self::emptyStructure();
         $raw = SiteSetting::getValue('nri_corner_content', '');
         if (! is_string($raw) || trim($raw) === '') {
-            return $defaults;
+            return $empty;
         }
 
         $decoded = json_decode($raw, true);
         if (! is_array($decoded)) {
-            return $defaults;
+            return $empty;
         }
 
-        return array_replace($defaults, $decoded);
+        return array_replace($empty, $decoded);
     }
 
     public function index(): View

@@ -62,6 +62,7 @@
           <h2>2. NRI Investment Guide (Tabs)</h2>
           <p class="admin-hint">Configure the section heading and each guide tab's rows.</p>
         </div>
+        <button type="button" class="btn btn-gold btn-sm" data-nri-add="guide_tab">+ Add Guide Tab</button>
       </div>
 
       <div class="admin-form-grid" style="margin-bottom: 1.25rem;">
@@ -75,7 +76,7 @@
         </div>
       </div>
 
-      <div style="display: grid; gap: 1.15rem;">
+      <div id="nriGuideTabsList" style="display: grid; gap: 1.15rem;">
         @foreach ($data['guide_tabs'] as $tIdx => $tab)
           <div class="admin-repeater-card" style="padding: 1rem 1.15rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
@@ -295,7 +296,26 @@
         const type = addBtn.dataset.nriAdd;
         const idx = ++uid;
 
-        if (type === 'pillars') {
+        } else if (type === 'guide_tab') {
+          const wrap = document.getElementById('nriGuideTabsList');
+          const el = document.createElement('div');
+          el.className = 'admin-repeater-card';
+          el.style.padding = '1rem 1.15rem';
+          el.setAttribute('data-nri-row', '');
+          el.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;">' +
+            '<div style="display:flex;gap:0.75rem;align-items:center;flex:1;">' +
+            '<input type="hidden" name="guide_tabs[' + idx + '][key]" value="tab-' + idx + '" />' +
+            '<input type="text" name="guide_tabs[' + idx + '][label]" placeholder="Tab Label (e.g. Eligibility & FEMA)" style="max-width:280px;font-weight:700;" required />' +
+            '</div>' +
+            '<div style="display:flex;gap:0.5rem;">' +
+            '<button type="button" class="btn btn-outline-dark btn-sm" data-nri-add-tab-row="' + idx + '">+ Add Row</button>' +
+            '<button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove Tab</button>' +
+            '</div>' +
+            '</div>' +
+            '<div id="nriTabRows' + idx + '" style="display:grid;gap:0.65rem;"></div>';
+          wrap.appendChild(el);
+        } else if (type === 'pillars') {
           const wrap = document.getElementById('nriPillarsList');
           const el = document.createElement('div');
           el.className = 'admin-repeater-card';
