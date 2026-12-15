@@ -50,55 +50,98 @@ class SitemapController extends Controller
             }
         }
 
+        $formatDate = static function ($dt): string {
+            if ($dt instanceof \DateTimeInterface) {
+                return $dt->format(DATE_ATOM);
+            }
+            if (is_string($dt) && trim($dt) !== '') {
+                try {
+                    return \Illuminate\Support\Carbon::parse($dt)->toAtomString();
+                } catch (\Throwable $e) {
+                    return now()->toAtomString();
+                }
+            }
+
+            return now()->toAtomString();
+        };
+
         if (($settings['sitemap_include_projects'] ?? '1') === '1' && Schema::hasTable('projects')) {
-            $projects = Project::where('is_active', true)->orderBy('sort_order')->orderByDesc('id')->get();
-            foreach ($projects as $project) {
-                $entries[] = [
-                    'loc' => route('project.show', ['slug' => $project->slug]),
-                    'lastmod' => ($project->updated_at ?? now())->toAtomString(),
-                    'changefreq' => $defaultFreq,
-                    'priority' => $project->stage === 'current' ? '0.9' : '0.8',
-                    'type' => 'Project',
-                ];
+            try {
+                $projects = Project::where('is_active', true)->orderBy('sort_order')->orderByDesc('id')->get();
+                foreach ($projects as $project) {
+                    if (empty($project->slug)) {
+                        continue;
+                    }
+                    $entries[] = [
+                        'loc' => route('project.show', ['slug' => $project->slug]),
+                        'lastmod' => $formatDate($project->updated_at),
+                        'changefreq' => $defaultFreq,
+                        'priority' => $project->stage === 'current' ? '0.9' : '0.8',
+                        'type' => 'Project',
+                    ];
+                }
+            } catch (\Throwable $e) {
+                // Skip if schema mismatch
             }
         }
 
         if (($settings['sitemap_include_blogs'] ?? '1') === '1' && Schema::hasTable('blogs')) {
-            $blogs = Blog::where('is_published', true)->orderByDesc('published_at')->orderByDesc('id')->get();
-            foreach ($blogs as $blog) {
-                $entries[] = [
-                    'loc' => route('blog.show', ['slug' => $blog->slug]),
-                    'lastmod' => ($blog->updated_at ?? $blog->published_at ?? now())->toAtomString(),
-                    'changefreq' => $defaultFreq,
-                    'priority' => '0.7',
-                    'type' => 'Blog',
-                ];
+            try {
+                $blogs = Blog::where('is_published', true)->orderByDesc('published_at')->orderByDesc('id')->get();
+                foreach ($blogs as $blog) {
+                    if (empty($blog->slug)) {
+                        continue;
+                    }
+                    $entries[] = [
+                        'loc' => route('blog.show', ['slug' => $blog->slug]),
+                        'lastmod' => $formatDate($blog->updated_at ?? $blog->published_at),
+                        'changefreq' => $defaultFreq,
+                        'priority' => '0.7',
+                        'type' => 'Blog',
+                    ];
+                }
+            } catch (\Throwable $e) {
+                // Skip if schema mismatch
             }
         }
 
         if (($settings['sitemap_include_categories'] ?? '1') === '1' && Schema::hasTable('blog_categories')) {
-            $categories = BlogCategory::where('is_active', true)->orderBy('sort_order')->get();
-            foreach ($categories as $category) {
-                $entries[] = [
-                    'loc' => route('blogs.category', ['slug' => $category->slug]),
-                    'lastmod' => ($category->updated_at ?? now())->toAtomString(),
-                    'changefreq' => $defaultFreq,
-                    'priority' => '0.6',
-                    'type' => 'Category',
-                ];
+            try {
+                $categories = BlogCategory::where('is_active', true)->orderBy('name')->get();
+                foreach ($categories as $category) {
+                    if (empty($category->slug)) {
+                        continue;
+                    }
+                    $entries[] = [
+                        'loc' => route('blogs.category', ['slug' => $category->slug]),
+                        'lastmod' => $formatDate($category->updated_at),
+                        'changefreq' => $defaultFreq,
+                        'priority' => '0.6',
+                        'type' => 'Category',
+                    ];
+                }
+            } catch (\Throwable $e) {
+                // Skip if schema mismatch
             }
         }
 
         if (($settings['sitemap_include_policies'] ?? '1') === '1' && Schema::hasTable('policy_pages')) {
-            $policies = PolicyPage::where('is_active', true)->orderBy('sort_order')->get();
-            foreach ($policies as $policy) {
-                $entries[] = [
-                    'loc' => route('policy.show', ['slug' => $policy->slug]),
-                    'lastmod' => ($policy->updated_at ?? now())->toAtomString(),
-                    'changefreq' => 'yearly',
-                    'priority' => '0.4',
-                    'type' => 'Policy',
-                ];
+            try {
+                $policies = PolicyPage::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+                foreach ($policies as $policy) {
+                    if (empty($policy->slug)) {
+                        continue;
+                    }
+                    $entries[] = [
+                        'loc' => route('policy.show', ['slug' => $policy->slug]),
+                        'lastmod' => $formatDate($policy->updated_at),
+                        'changefreq' => 'yearly',
+                        'priority' => '0.4',
+                        'type' => 'Policy',
+                    ];
+                }
+            } catch (\Throwable $e) {
+                // Skip if schema mismatch
             }
         }
 
