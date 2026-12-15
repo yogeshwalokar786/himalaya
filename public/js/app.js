@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mapEl && typeof L !== 'undefined') {
     const nagpurMap = L.map('nagpurGoogleMap', {
       center: [21.138, 79.058],
-      zoom: 14,
+      zoom: 15,
       dragging: false,
       touchZoom: false,
       scrollWheelZoom: false,
@@ -390,11 +390,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nagpurMap.hasLayer(marker)) visibleCoords.push(marker.getLatLng());
       });
       if (visibleCoords.length > 1) {
-        nagpurMap.fitBounds(L.latLngBounds(visibleCoords), { padding: [10, 10], maxZoom: 16 });
+        nagpurMap.fitBounds(L.latLngBounds(visibleCoords), { padding: [6, 6], maxZoom: 17 });
       } else if (visibleCoords.length === 1) {
-        nagpurMap.setView(visibleCoords[0], 16, { animate: true });
+        nagpurMap.setView(visibleCoords[0], 17, { animate: true });
       } else {
-        nagpurMap.setView([21.138, 79.058], 14, { animate: true });
+        nagpurMap.setView([21.138, 79.058], 15, { animate: true });
       }
     };
 
@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       item.addEventListener('click', () => {
         const entry = markerMap[targetId];
         if (entry && nagpurMap.hasLayer(entry.marker)) {
-          nagpurMap.setView(entry.marker.getLatLng(), 16, { animate: true });
+          nagpurMap.setView(entry.marker.getLatLng(), 17, { animate: true });
           entry.marker.openTooltip();
         }
       });
@@ -779,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (spMapEl && typeof L !== 'undefined') {
       const spMap = L.map('spNagpurMap', {
         center: data.coords,
-        zoom: 17,
+        zoom: 18,
         dragging: false,
         touchZoom: false,
         scrollWheelZoom: false,
@@ -821,7 +821,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const spMap = L.map('spNagpurMap', {
       center: coords,
-      zoom: 17,
+      zoom: 18,
       dragging: false,
       touchZoom: false,
       scrollWheelZoom: false,
