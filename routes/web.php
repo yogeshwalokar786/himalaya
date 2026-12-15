@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CareerController;
@@ -111,6 +112,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/nri-corner', [NriCornerController::class, 'index'])->name('nri-corner.index');
         Route::put('/nri-corner', [NriCornerController::class, 'update'])->name('nri-corner.update');
+
+        Route::get('/about-page', [AboutPageController::class, 'index'])->name('about-page.index');
+        Route::put('/about-page', [AboutPageController::class, 'update'])->name('about-page.update');
 
         Route::get('/policy-pages', [PolicyPageController::class, 'index'])->name('policy-pages.index');
         Route::get('/policy-pages/create', [PolicyPageController::class, 'create'])->name('policy-pages.create');

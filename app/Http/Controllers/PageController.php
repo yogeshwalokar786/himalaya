@@ -117,8 +117,9 @@ class PageController extends Controller
         $directors = Schema::hasTable('directors')
             ? Director::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
             : collect();
+        $about = \App\Http\Controllers\Admin\AboutPageController::content();
 
-        return view('pages.about', compact('directors'));
+        return view('pages.about', compact('directors', 'about'));
     }
 
     public function projects(): View

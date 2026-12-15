@@ -252,6 +252,17 @@
           </span>
         </a>
 
+        <a href="{{ route('admin.about-page.index') }}" class="admin-nav-link {{ request()->routeIs('admin.about-page.*') ? 'active' : '' }}">
+          <span class="admin-nav-label">
+            <svg class="admin-nav-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>About Page</span>
+          </span>
+        </a>
+
         <span class="admin-nav-section-title">System &amp; Media</span>
         <a href="{{ route('admin.filemanager.index') }}" class="admin-nav-link {{ request()->routeIs('admin.filemanager.*') ? 'active' : '' }}">
           <span class="admin-nav-label">
