@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FileManagerController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\MediaItemController;
+use App\Http\Controllers\Admin\NriCornerController;
 use App\Http\Controllers\Admin\PageHeaderController;
 use App\Http\Controllers\Admin\PolicyPageController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -107,6 +108,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
         Route::put('/profile', [ProfileController::class, 'updateProfile'])->name('profile.update');
         Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+        Route::get('/nri-corner', [NriCornerController::class, 'index'])->name('nri-corner.index');
+        Route::put('/nri-corner', [NriCornerController::class, 'update'])->name('nri-corner.update');
 
         Route::get('/policy-pages', [PolicyPageController::class, 'index'])->name('policy-pages.index');
         Route::get('/policy-pages/create', [PolicyPageController::class, 'create'])->name('policy-pages.create');

@@ -342,7 +342,9 @@ class PageController extends Controller
 
     public function nriCorner(): View
     {
-        return view('pages.nri-corner');
+        $nri = \App\Http\Controllers\Admin\NriCornerController::content();
+
+        return view('pages.nri-corner', compact('nri'));
     }
 
     public function faqs(): View
