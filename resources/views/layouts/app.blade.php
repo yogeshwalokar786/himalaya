@@ -13,17 +13,17 @@
   $watermark = $cfg['footer_watermark'] ?? '';
 
   $trackingEnabled = ($cfg['tracking_enabled'] ?? '1') === '1';
-  $gtmId = trim((string) ($cfg['gtm_container_id'] ?? ''));
-  $ga4Id = trim((string) ($cfg['ga4_measurement_id'] ?? ''));
-  $gadsId = trim((string) ($cfg['google_ads_id'] ?? ''));
-  $metaPixelId = trim((string) ($cfg['meta_pixel_id'] ?? ''));
-  $clarityId = trim((string) ($cfg['clarity_project_id'] ?? ''));
-  $gscVerify = trim((string) ($cfg['google_site_verification'] ?? ''));
-  $bingVerify = trim((string) ($cfg['bing_site_verification'] ?? ''));
-  $metaDomainVerify = trim((string) ($cfg['meta_domain_verification'] ?? ''));
-  $customHeadScripts = (string) ($cfg['custom_head_scripts'] ?? '');
-  $customBodyStartScripts = (string) ($cfg['custom_body_start_scripts'] ?? '');
-  $customBodyEndScripts = (string) ($cfg['custom_body_end_scripts'] ?? '');
+  $gtmId = ($cfg['gtm_enabled'] ?? '1') === '1' ? trim((string) ($cfg['gtm_container_id'] ?? '')) : '';
+  $ga4Id = ($cfg['ga4_enabled'] ?? '1') === '1' ? trim((string) ($cfg['ga4_measurement_id'] ?? '')) : '';
+  $gadsId = ($cfg['google_ads_enabled'] ?? '1') === '1' ? trim((string) ($cfg['google_ads_id'] ?? '')) : '';
+  $metaPixelId = ($cfg['meta_pixel_enabled'] ?? '1') === '1' ? trim((string) ($cfg['meta_pixel_id'] ?? '')) : '';
+  $clarityId = ($cfg['clarity_enabled'] ?? '1') === '1' ? trim((string) ($cfg['clarity_project_id'] ?? '')) : '';
+  $gscVerify = ($cfg['google_verify_enabled'] ?? '1') === '1' ? trim((string) ($cfg['google_site_verification'] ?? '')) : '';
+  $bingVerify = ($cfg['bing_verify_enabled'] ?? '1') === '1' ? trim((string) ($cfg['bing_site_verification'] ?? '')) : '';
+  $metaDomainVerify = ($cfg['meta_verify_enabled'] ?? '1') === '1' ? trim((string) ($cfg['meta_domain_verification'] ?? '')) : '';
+  $customHeadScripts = ($cfg['custom_head_enabled'] ?? '1') === '1' ? (string) ($cfg['custom_head_scripts'] ?? '') : '';
+  $customBodyStartScripts = ($cfg['custom_body_start_enabled'] ?? '1') === '1' ? (string) ($cfg['custom_body_start_scripts'] ?? '') : '';
+  $customBodyEndScripts = ($cfg['custom_body_end_enabled'] ?? '1') === '1' ? (string) ($cfg['custom_body_end_scripts'] ?? '') : '';
   $primaryGtagId = $ga4Id !== '' ? $ga4Id : $gadsId;
 @endphp
 <!DOCTYPE html>

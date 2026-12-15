@@ -52,9 +52,25 @@ class TrackingController extends Controller
             'custom_body_end_scripts' => ['nullable', 'string', 'max:20000'],
         ]);
 
-        $payload = [
-            'tracking_enabled' => $request->boolean('tracking_enabled') ? '1' : '0',
+        $toggles = [
+            'tracking_enabled',
+            'gtm_enabled',
+            'ga4_enabled',
+            'google_ads_enabled',
+            'meta_pixel_enabled',
+            'clarity_enabled',
+            'google_verify_enabled',
+            'bing_verify_enabled',
+            'meta_verify_enabled',
+            'custom_head_enabled',
+            'custom_body_start_enabled',
+            'custom_body_end_enabled',
         ];
+
+        $payload = [];
+        foreach ($toggles as $toggleKey) {
+            $payload[$toggleKey] = $request->boolean($toggleKey) ? '1' : '0';
+        }
 
         foreach ($data as $key => $value) {
             $payload[$key] = trim((string) ($value ?? ''));
