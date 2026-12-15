@@ -31,7 +31,7 @@
       </div>
       <div id="nriPillarsList" style="display: grid; gap: 0.85rem;">
         @foreach ($data['pillars'] as $i => $pillar)
-          <div class="admin-repeater-card" data-nri-row>
+          <div class="admin-repeater-row" data-nri-row>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
               <strong>Pillar #{{ $loop->iteration }}</strong>
               <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button>
@@ -78,20 +78,28 @@
 
       <div id="nriGuideTabsList" style="display: grid; gap: 1.15rem;">
         @foreach ($data['guide_tabs'] as $tIdx => $tab)
-          <div class="admin-repeater-card" style="padding: 1rem 1.15rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
-              <div style="display: flex; gap: 0.75rem; align-items: center; flex: 1;">
+          <div class="admin-repeater-row" style="padding: 1rem 1.15rem;" data-nri-row>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
+              <div class="admin-field" style="flex: 1; min-width: 220px; max-width: 340px;">
+                <label>Tab Label</label>
                 <input type="hidden" name="guide_tabs[{{ $tIdx }}][key]" value="{{ $tab['key'] ?? 'tab-' . $tIdx }}" />
-                <input type="text" name="guide_tabs[{{ $tIdx }}][label]" value="{{ $tab['label'] ?? '' }}" placeholder="Tab Label" style="max-width: 280px; font-weight: 700;" />
+                <input type="text" name="guide_tabs[{{ $tIdx }}][label]" value="{{ $tab['label'] ?? '' }}" placeholder="Tab Label" style="font-weight: 700;" />
               </div>
-              <button type="button" class="btn btn-outline-dark btn-sm" data-nri-add-tab-row="{{ $tIdx }}">+ Add Row</button>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-outline-dark btn-sm" data-nri-add-tab-row="{{ $tIdx }}">+ Add Row</button>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove Tab</button>
+              </div>
             </div>
-            <div id="nriTabRows{{ $tIdx }}" style="display: grid; gap: 0.65rem;">
+            <div id="nriTabRows{{ $tIdx }}" style="display: grid; gap: 0.75rem;">
               @foreach ($tab['rows'] ?? [] as $rIdx => $row)
-                <div style="display: grid; grid-template-columns: 220px 1fr auto; gap: 0.65rem; align-items: start;" data-nri-row>
-                  <input type="text" name="guide_tabs[{{ $tIdx }}][rows][{{ $rIdx }}][key]" value="{{ $row['key'] ?? '' }}" placeholder="Topic Key" />
-                  <textarea name="guide_tabs[{{ $tIdx }}][rows][{{ $rIdx }}][text]" rows="2" placeholder="Explanation text">{{ $row['text'] ?? '' }}</textarea>
-                  <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>&times;</button>
+                <div class="admin-form-grid" style="grid-template-columns: minmax(180px, 240px) 1fr auto; align-items: start; gap: 0.65rem;" data-nri-row>
+                  <div class="admin-field">
+                    <input type="text" name="guide_tabs[{{ $tIdx }}][rows][{{ $rIdx }}][key]" value="{{ $row['key'] ?? '' }}" placeholder="Topic Key" />
+                  </div>
+                  <div class="admin-field">
+                    <textarea name="guide_tabs[{{ $tIdx }}][rows][{{ $rIdx }}][text]" rows="2" placeholder="Explanation text">{{ $row['text'] ?? '' }}</textarea>
+                  </div>
+                  <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove style="margin-top: 0.15rem;">&times;</button>
                 </div>
               @endforeach
             </div>
@@ -127,7 +135,7 @@
 
       <div id="nriStepsList" style="display: grid; gap: 0.85rem;">
         @foreach ($data['steps'] as $i => $step)
-          <div class="admin-repeater-card" data-nri-row>
+          <div class="admin-repeater-row" data-nri-row>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
               <strong>Step #{{ $loop->iteration }}</strong>
               <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button>
@@ -178,7 +186,7 @@
 
       <div id="nriFaqsList" style="display: grid; gap: 0.85rem;">
         @foreach ($data['faqs'] as $i => $faq)
-          <div class="admin-repeater-card" data-nri-row>
+          <div class="admin-repeater-row" data-nri-row>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
               <strong>FAQ #{{ $loop->iteration }}</strong>
               <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button>
@@ -233,7 +241,7 @@
 
       <div id="nriContactsList" style="display: grid; gap: 0.85rem;">
         @foreach ($data['contacts'] as $i => $contact)
-          <div class="admin-repeater-card" data-nri-row>
+          <div class="admin-repeater-row" data-nri-row>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
               <strong>Advisor #{{ $loop->iteration }}</strong>
               <button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button>
@@ -281,12 +289,13 @@
           if (!wrap) return;
           const rIdx = ++uid;
           const div = document.createElement('div');
-          div.style.cssText = 'display: grid; grid-template-columns: 220px 1fr auto; gap: 0.65rem; align-items: start;';
+          div.className = 'admin-form-grid';
+          div.style.cssText = 'grid-template-columns: minmax(180px, 240px) 1fr auto; gap: 0.65rem; align-items: start;';
           div.setAttribute('data-nri-row', '');
           div.innerHTML =
-            '<input type="text" name="guide_tabs[' + tIdx + '][rows][' + rIdx + '][key]" placeholder="Topic Key" />' +
-            '<textarea name="guide_tabs[' + tIdx + '][rows][' + rIdx + '][text]" rows="2" placeholder="Explanation text"></textarea>' +
-            '<button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>&times;</button>';
+            '<div class="admin-field"><input type="text" name="guide_tabs[' + tIdx + '][rows][' + rIdx + '][key]" placeholder="Topic Key" /></div>' +
+            '<div class="admin-field"><textarea name="guide_tabs[' + tIdx + '][rows][' + rIdx + '][text]" rows="2" placeholder="Explanation text"></textarea></div>' +
+            '<button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove style="margin-top: 0.15rem;">&times;</button>';
           wrap.appendChild(div);
           return;
         }
@@ -296,29 +305,30 @@
         const type = addBtn.dataset.nriAdd;
         const idx = ++uid;
 
-        } else if (type === 'guide_tab') {
+        if (type === 'guide_tab') {
           const wrap = document.getElementById('nriGuideTabsList');
           const el = document.createElement('div');
-          el.className = 'admin-repeater-card';
+          el.className = 'admin-repeater-row';
           el.style.padding = '1rem 1.15rem';
           el.setAttribute('data-nri-row', '');
           el.innerHTML =
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;">' +
-            '<div style="display:flex;gap:0.75rem;align-items:center;flex:1;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:0.85rem;flex-wrap:wrap;">' +
+            '<div class="admin-field" style="flex:1;min-width:220px;max-width:340px;">' +
+            '<label>Tab Label</label>' +
             '<input type="hidden" name="guide_tabs[' + idx + '][key]" value="tab-' + idx + '" />' +
-            '<input type="text" name="guide_tabs[' + idx + '][label]" placeholder="Tab Label (e.g. Eligibility & FEMA)" style="max-width:280px;font-weight:700;" required />' +
+            '<input type="text" name="guide_tabs[' + idx + '][label]" placeholder="Tab Label (e.g. Eligibility & FEMA)" style="font-weight:700;" required />' +
             '</div>' +
             '<div style="display:flex;gap:0.5rem;">' +
             '<button type="button" class="btn btn-outline-dark btn-sm" data-nri-add-tab-row="' + idx + '">+ Add Row</button>' +
             '<button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove Tab</button>' +
             '</div>' +
             '</div>' +
-            '<div id="nriTabRows' + idx + '" style="display:grid;gap:0.65rem;"></div>';
+            '<div id="nriTabRows' + idx + '" style="display:grid;gap:0.75rem;"></div>';
           wrap.appendChild(el);
         } else if (type === 'pillars') {
           const wrap = document.getElementById('nriPillarsList');
           const el = document.createElement('div');
-          el.className = 'admin-repeater-card';
+          el.className = 'admin-repeater-row';
           el.setAttribute('data-nri-row', '');
           el.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;"><strong>New Pillar</strong><button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button></div>' +
@@ -331,7 +341,7 @@
         } else if (type === 'steps') {
           const wrap = document.getElementById('nriStepsList');
           const el = document.createElement('div');
-          el.className = 'admin-repeater-card';
+          el.className = 'admin-repeater-row';
           el.setAttribute('data-nri-row', '');
           el.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;"><strong>New Step</strong><button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button></div>' +
@@ -344,7 +354,7 @@
         } else if (type === 'faqs') {
           const wrap = document.getElementById('nriFaqsList');
           const el = document.createElement('div');
-          el.className = 'admin-repeater-card';
+          el.className = 'admin-repeater-row';
           el.setAttribute('data-nri-row', '');
           el.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;"><strong>New FAQ</strong><button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button></div>' +
@@ -356,7 +366,7 @@
         } else if (type === 'contacts') {
           const wrap = document.getElementById('nriContactsList');
           const el = document.createElement('div');
-          el.className = 'admin-repeater-card';
+          el.className = 'admin-repeater-row';
           el.setAttribute('data-nri-row', '');
           el.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;"><strong>New Advisor</strong><button type="button" class="btn btn-outline-dark btn-sm" data-nri-remove>Remove</button></div>' +

@@ -6077,6 +6077,7 @@ a.clipping-source-link:hover {
 
 .admin-main .admin-field input,
 .admin-main .admin-field select,
+.admin-main .admin-field textarea,
 .admin-main .admin-repeater-row input,
 .admin-main .admin-repeater-row select,
 .admin-main .admin-repeater-row textarea {
@@ -6093,6 +6094,7 @@ a.clipping-source-link:hover {
 
 .admin-main .admin-field input:focus,
 .admin-main .admin-field select:focus,
+.admin-main .admin-field textarea:focus,
 .admin-main .admin-repeater-row input:focus,
 .admin-main .admin-repeater-row select:focus,
 .admin-main .admin-repeater-row textarea:focus {
