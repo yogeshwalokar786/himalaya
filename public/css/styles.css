@@ -188,10 +188,16 @@ button:focus:not(:focus-visible) {
 }
 
 .brand-logo {
-  height: 44px;
+  height: 60px;
   width: auto;
   object-fit: contain;
   transition: transform 0.25s ease;
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 44px;
+  }
 }
 
 .brand:hover .brand-logo {
