@@ -163,7 +163,7 @@
       <div class="container">
         <div class="section-header-split">
           <div>
-            <span class="section-tag">SIGNATURE PORTFOLIO</span>
+            <span class="section-tag">HIMALAYA PORTFOLIO</span>
             <h2 class="section-title">Curated Developments</h2>
           </div>
           @php
