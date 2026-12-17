@@ -144,7 +144,7 @@
             <article class="project-card reveal">
               <div class="project-media">
                 <img src="{{ asset($project->hero_image ?: 'assets/no-image.svg') }}" alt="{{ $project->name }}" loading="lazy" />
-                <span class="status-badge status-delivered">{{ $project->badge_label ?: 'Delivered' }}</span>
+                <span class="status-badge status-completed">{{ $project->badge_label ?: 'Completed' }}</span>
               </div>
               <div class="project-body">
                 <div class="project-meta">
