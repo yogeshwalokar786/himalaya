@@ -86,6 +86,8 @@ class BlogController extends Controller
                 ->paginate(12)
                 ->withQueryString();
 
+        session(['admin_blog_categories_return_url' => $request->fullUrl()]);
+
         return view('admin.blog-categories', compact('categories', 'migrationMissing', 'search'));
     }
 
@@ -173,7 +175,7 @@ class BlogController extends Controller
         }
 
         return redirect()
-            ->route('admin.blog-categories.index')
+            ->to(session('admin_blog_categories_return_url', route('admin.blog-categories.index')))
             ->with('success', "Updated blog category '{$category->name}'.");
     }
 
@@ -183,7 +185,7 @@ class BlogController extends Controller
         $category->delete();
 
         return redirect()
-            ->route('admin.blog-categories.index')
+            ->to(session('admin_blog_categories_return_url', route('admin.blog-categories.index')))
             ->with('success', "Deleted blog category '{$name}'.");
     }
 
@@ -203,6 +205,8 @@ class BlogController extends Controller
                 ->latest('id')
                 ->paginate(12)
                 ->withQueryString();
+
+        session(['admin_blogs_return_url' => $request->fullUrl()]);
 
         return view('admin.blogs', compact('blogs', 'migrationMissing', 'search', 'status'));
     }
@@ -349,7 +353,7 @@ class BlogController extends Controller
         }
 
         return redirect()
-            ->route('admin.blogs.index')
+            ->to(session('admin_blogs_return_url', route('admin.blogs.index')))
             ->with('success', "Updated article '{$blog->title}'.");
     }
 
@@ -359,7 +363,7 @@ class BlogController extends Controller
         $blog->delete();
 
         return redirect()
-            ->route('admin.blogs.index')
+            ->to(session('admin_blogs_return_url', route('admin.blogs.index')))
             ->with('success', "Deleted article '{$title}'.");
     }
 }

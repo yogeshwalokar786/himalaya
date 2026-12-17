@@ -110,6 +110,8 @@ class DirectorController extends Controller
 
         $directors = Director::orderBy('sort_order')->orderBy('id')->paginate(15)->withQueryString();
 
+        session(['admin_directors_return_url' => request()->fullUrl()]);
+
         return view('admin.directors', compact('directors'));
     }
 
@@ -189,7 +191,7 @@ class DirectorController extends Controller
         }
 
         return redirect()
-            ->route('admin.directors.index')
+            ->to(session('admin_directors_return_url', route('admin.directors.index')))
             ->with('success', "Updated director '{$director->name}'.");
     }
 
@@ -199,7 +201,7 @@ class DirectorController extends Controller
         $director->delete();
 
         return redirect()
-            ->route('admin.directors.index')
+            ->to(session('admin_directors_return_url', route('admin.directors.index')))
             ->with('success', "Deleted director '{$name}'.");
     }
 }

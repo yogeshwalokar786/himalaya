@@ -166,6 +166,8 @@ class ProjectController extends Controller
                 ->paginate(12)
                 ->withQueryString();
 
+        session(['admin_projects_return_url' => $request->fullUrl()]);
+
         return view('admin.projects', compact('projects', 'migrationMissing', 'search', 'stage'));
     }
 
@@ -289,7 +291,7 @@ class ProjectController extends Controller
         }
 
         return redirect()
-            ->route('admin.projects.index')
+            ->to(session('admin_projects_return_url', route('admin.projects.index')))
             ->with('success', "Updated project '{$project->name}'.");
     }
 
@@ -299,7 +301,7 @@ class ProjectController extends Controller
         $project->delete();
 
         return redirect()
-            ->route('admin.projects.index')
+            ->to(session('admin_projects_return_url', route('admin.projects.index')))
             ->with('success', "Deleted project '{$name}'.");
     }
 

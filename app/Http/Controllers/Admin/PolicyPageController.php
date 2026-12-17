@@ -112,6 +112,8 @@ class PolicyPageController extends Controller
 
         $pages = PolicyPage::orderBy('sort_order')->orderBy('id')->paginate(15)->withQueryString();
 
+        session(['admin_policy_pages_return_url' => request()->fullUrl()]);
+
         return view('admin.policy-pages', compact('pages'));
     }
 
@@ -184,7 +186,7 @@ class PolicyPageController extends Controller
         }
 
         return redirect()
-            ->route('admin.policy-pages.index')
+            ->to(session('admin_policy_pages_return_url', route('admin.policy-pages.index')))
             ->with('success', "Updated '{$policyPage->title}'.");
     }
 
@@ -194,7 +196,7 @@ class PolicyPageController extends Controller
         $policyPage->delete();
 
         return redirect()
-            ->route('admin.policy-pages.index')
+            ->to(session('admin_policy_pages_return_url', route('admin.policy-pages.index')))
             ->with('success', "Deleted '{$title}'.");
     }
 }
