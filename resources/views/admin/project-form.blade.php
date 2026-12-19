@@ -89,11 +89,11 @@
             <input type="text" id="projFloors" name="floors" value="{{ old('floors', $project->floors) }}" placeholder="G + 6 Floors" />
           </div>
           <div class="admin-field">
-            <label for="projFlats">Flats / Floor</label>
-            <input type="text" id="projFlats" name="flats_per_floor" value="{{ old('flats_per_floor', $project->flats_per_floor) }}" placeholder="1 Exclusive Flat" />
+            <label for="projFlats">Apartments / Floor</label>
+            <input type="text" id="projFlats" name="flats_per_floor" value="{{ old('flats_per_floor', $project->flats_per_floor) }}" placeholder="1 Exclusive Apartment" />
           </div>
           <div class="admin-field">
-            <label for="projParking">Parking / Flat</label>
+            <label for="projParking">Car Parking / Apartment</label>
             <input type="text" id="projParking" name="parking" value="{{ old('parking', $project->parking) }}" placeholder="2 Covered Car Parks" />
           </div>
           <div class="admin-field">

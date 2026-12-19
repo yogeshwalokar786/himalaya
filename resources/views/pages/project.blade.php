@@ -75,8 +75,8 @@
         ['label' => 'Location', 'value' => trim((string) ($project->location ?? ''))],
         ['label' => 'Configuration', 'value' => trim((string) ($project->config ?? ''))],
         ['label' => 'Total Floors', 'value' => trim((string) ($project->floors ?? ''))],
-        ['label' => 'Flats / Floor', 'value' => trim((string) ($project->flats_per_floor ?? ''))],
-        ['label' => 'Car Parking / Flat', 'value' => trim((string) ($project->parking ?? ''))],
+        ['label' => 'Apartments / Floor', 'value' => trim((string) ($project->flats_per_floor ?? ''))],
+        ['label' => 'Car Parking / Apartment', 'value' => trim((string) ($project->parking ?? ''))],
         ['label' => 'Status / Year', 'value' => trim((string) ($project->status_year ?: ucfirst((string) $project->stage)))],
       ], fn ($item) => $item['value'] !== ''));
     @endphp
