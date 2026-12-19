@@ -91,7 +91,7 @@
             <strong>{{ $project->flats_per_floor ?: '—' }}</strong>
           </div>
           <div class="sp-spec-item">
-            <span class="sp-spec-label">Parking / Flat</span>
+            <span class="sp-spec-label">Car Parking / Flat</span>
             <strong>{{ $project->parking ?: '—' }}</strong>
           </div>
           <div class="sp-spec-item">
