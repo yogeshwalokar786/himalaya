@@ -9,45 +9,10 @@
     ->filter(fn ($c) => ! empty(trim((string) $c->publication)))
     ->groupBy('publication')
     ->map(fn ($group) => $group->count());
-  $years = $clippingsList
-    ->map(function ($c) {
-      if (preg_match('/\b(19|20)\d{2}\b/', (string) $c->published_date, $m)) {
-        return (int) $m[0];
-      }
-      return null;
-    })
-    ->filter();
-  $yearRange = $years->isNotEmpty()
-    ? ($years->min() === $years->max() ? (string) $years->min() : $years->min() . '–' . $years->max())
-    : 'Archive';
 @endphp
 
 <!-- MEDIA HERO BANNER -->
     @include('partials.page-header', ['pageKey' => 'media'])
-
-    <!-- PRESS STATS COUNTER STRIP (Pure White) -->
-    <section class="section media-stats-section">
-      <div class="container">
-        <div class="media-stats-strip reveal">
-          <div class="media-stat-item">
-            <span class="media-stat-num">{{ $clippingsList->count() }}</span>
-            <span class="media-stat-label">Archival Print Cutouts</span>
-          </div>
-          <div class="media-stat-item">
-            <span class="media-stat-num">{{ $pubCounts->count() }}</span>
-            <span class="media-stat-label">Leading Newspapers</span>
-          </div>
-          <div class="media-stat-item">
-            <span class="media-stat-num">{{ $yearRange }}</span>
-            <span class="media-stat-label">Coverage Archive</span>
-          </div>
-          <div class="media-stat-item">
-            <span class="media-stat-num">Nagpur</span>
-            <span class="media-stat-label">CREDAI &amp; Urban Policy</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- FEATURED INTERVIEW VIDEO (Minimal Horizontal Layout) -->
     @if ($featuredVideo && $featuredVideo->embed_url)
