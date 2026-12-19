@@ -18,8 +18,6 @@ class Director extends Model
         'full_bio',
         'image',
         'facts',
-        'highlights_title',
-        'highlights',
         'quote',
         'sort_order',
         'is_active',
@@ -27,7 +25,6 @@ class Director extends Model
 
     protected $casts = [
         'facts' => 'array',
-        'highlights' => 'array',
         'sort_order' => 'integer',
         'is_active' => 'boolean',
     ];

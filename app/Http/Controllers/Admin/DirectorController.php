@@ -31,8 +31,6 @@ class DirectorController extends Controller
                 $table->longText('full_bio')->nullable();
                 $table->string('image')->nullable();
                 $table->json('facts')->nullable();
-                $table->string('highlights_title')->nullable();
-                $table->json('highlights')->nullable();
                 $table->text('quote')->nullable();
                 $table->integer('sort_order')->default(0);
                 $table->boolean('is_active')->default(true);
@@ -77,7 +75,6 @@ class DirectorController extends Controller
             'short_bio' => ['nullable', 'string', 'max:1000'],
             'full_bio' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:255'],
-            'highlights_title' => ['nullable', 'string', 'max:255'],
             'quote' => ['nullable', 'string', 'max:1000'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
@@ -95,13 +92,7 @@ class DirectorController extends Controller
             ->values()
             ->all();
 
-        $highlights = collect($request->input('highlights', []))
-            ->map(fn ($line) => trim((string) $line))
-            ->filter()
-            ->values()
-            ->all();
-
-        return [$facts, $highlights];
+        return $facts;
     }
 
     public function index(): View
@@ -122,13 +113,11 @@ class DirectorController extends Controller
         $director = new Director([
             'is_active' => true,
             'sort_order' => 0,
-            'highlights_title' => 'Key Milestones & Recognition',
             'facts' => [
                 ['label' => 'Designation', 'value' => ''],
                 ['label' => 'Education', 'value' => ''],
                 ['label' => 'Experience', 'value' => ''],
             ],
-            'highlights' => [''],
         ]);
 
         return view('admin.director-form', compact('director'));
@@ -138,7 +127,7 @@ class DirectorController extends Controller
     {
         $this->ensureDirectorsTable();
         $data = $this->validateDirector($request);
-        [$facts, $highlights] = $this->parseRepeaters($request);
+        $facts = $this->parseRepeaters($request);
         $slug = $this->uniqueSlug(($data['slug'] ?? '') ?: $data['name']);
 
         try {
@@ -146,7 +135,6 @@ class DirectorController extends Controller
                 ...$data,
                 'slug' => $slug,
                 'facts' => $facts,
-                'highlights' => $highlights,
                 'sort_order' => (int) ($data['sort_order'] ?? 0),
                 'is_active' => $request->boolean('is_active', true),
             ]);
@@ -172,7 +160,7 @@ class DirectorController extends Controller
     {
         $this->ensureDirectorsTable();
         $data = $this->validateDirector($request, $director->id);
-        [$facts, $highlights] = $this->parseRepeaters($request);
+        $facts = $this->parseRepeaters($request);
         $slug = $this->uniqueSlug(($data['slug'] ?? '') ?: $data['name'], $director->id);
 
         try {
@@ -180,7 +168,6 @@ class DirectorController extends Controller
                 ...$data,
                 'slug' => $slug,
                 'facts' => $facts,
-                'highlights' => $highlights,
                 'sort_order' => (int) ($data['sort_order'] ?? 0),
                 'is_active' => $request->boolean('is_active'),
             ]);

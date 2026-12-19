@@ -3,7 +3,6 @@
 @php
   $isEdit = $director->exists;
   $factsList = old('facts', $director->facts ?: []);
-  $highlightsList = old('highlights', $director->highlights ?: []);
 @endphp
 
 @section('title', ($isEdit ? 'Edit Director' : 'Add Director') . ' — Himalaya Infra Admin')
@@ -104,32 +103,6 @@
           @endforelse
         </div>
       </section>
-
-      <section class="admin-panel">
-        <div class="admin-panel-head">
-          <div><h2>Key Milestones &amp; Highlights</h2></div>
-          <button type="button" class="btn btn-outline-dark btn-sm" id="addHighlightBtn">+ Add Point</button>
-        </div>
-
-        <div class="admin-field" style="margin-bottom: 0.75rem;">
-          <label for="dirHighlightsTitle">Section Heading</label>
-          <input type="text" id="dirHighlightsTitle" name="highlights_title" value="{{ old('highlights_title', $director->highlights_title ?: 'Key Milestones & Recognition') }}" />
-        </div>
-
-        <div id="highlightsContainer" style="display: grid; gap: 0.6rem;">
-          @forelse ($highlightsList as $point)
-            <div class="admin-repeater-row" style="display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center;">
-              <input type="text" name="highlights[]" value="{{ $point }}" placeholder="Milestone or key achievement..." />
-              <button type="button" class="btn btn-danger-outline btn-sm" data-remove-row>&minus;</button>
-            </div>
-          @empty
-            <div class="admin-repeater-row" style="display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center;">
-              <input type="text" name="highlights[]" placeholder="Milestone or key achievement..." />
-              <button type="button" class="btn btn-danger-outline btn-sm" data-remove-row>&minus;</button>
-            </div>
-          @endforelse
-        </div>
-      </section>
     </div>
 
     <aside class="admin-editor-aside">
@@ -225,19 +198,6 @@
         `;
         factsContainer.appendChild(row);
         factIdx++;
-      });
-
-      const highlightsContainer = document.getElementById('highlightsContainer');
-      const addHighlightBtn = document.getElementById('addHighlightBtn');
-      addHighlightBtn?.addEventListener('click', () => {
-        const row = document.createElement('div');
-        row.className = 'admin-repeater-row';
-        row.style.cssText = 'display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center;';
-        row.innerHTML = `
-          <input type="text" name="highlights[]" placeholder="Milestone or key achievement..." />
-          <button type="button" class="btn btn-danger-outline btn-sm" data-remove-row>&minus;</button>
-        `;
-        highlightsContainer.appendChild(row);
       });
 
       document.addEventListener('click', (e) => {

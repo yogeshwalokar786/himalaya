@@ -35,7 +35,6 @@
             @php
               $isActive = $dir->slug === $activeSlug;
               $facts = is_array($dir->facts) ? $dir->facts : [];
-              $highlights = is_array($dir->highlights) ? $dir->highlights : [];
               $paragraphs = preg_split('/\r?\n\s*\r?\n/', trim((string) $dir->full_bio)) ?: [];
             @endphp
             <div class="director-detail-panel" data-director-panel="{{ $dir->slug }}" @if (! $isActive) hidden @endif>
@@ -80,17 +79,6 @@
                   @elseif ($dir->short_bio)
                     <div class="director-detail-bio">
                       <p>{{ $dir->short_bio }}</p>
-                    </div>
-                  @endif
-
-                  @if (count($highlights) > 0)
-                    <div class="director-highlights-box">
-                      <h3>{{ $dir->highlights_title ?: 'Key Milestones & Recognition' }}</h3>
-                      <ul class="director-highlights-list">
-                        @foreach ($highlights as $point)
-                          <li>{{ $point }}</li>
-                        @endforeach
-                      </ul>
                     </div>
                   @endif
 
