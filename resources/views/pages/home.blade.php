@@ -214,9 +214,11 @@
                 @if ($project->short_description)
                   <p class="project-desc">{{ $project->short_description }}</p>
                 @endif
-                <div class="project-actions">
-                  <a href="{{ route('project.show', ['slug' => $project->slug]) }}" class="text-link">View Project &rarr;</a>
-                </div>
+                @if ($project->show_view_btn ?? true)
+                  <div class="project-actions">
+                    <a href="{{ route('project.show', ['slug' => $project->slug]) }}" class="text-link">View Project &rarr;</a>
+                  </div>
+                @endif
               </div>
             </article>
           @empty

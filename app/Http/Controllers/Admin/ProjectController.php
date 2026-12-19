@@ -102,6 +102,11 @@ class ProjectController extends Controller
                 $table->longText('brochures')->nullable()->after('brochure_path');
             });
         }
+        if (Schema::hasTable('projects') && ! Schema::hasColumn('projects', 'show_view_btn')) {
+            Schema::table('projects', function (Blueprint $table) {
+                $table->boolean('show_view_btn')->default(true)->after('is_active');
+            });
+        }
     }
 
     private function filterExistingColumns(string $table, array $attributes): array
@@ -148,6 +153,7 @@ class ProjectController extends Controller
             'robots' => ['nullable', 'string', 'max:50'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
+            'show_view_btn' => ['nullable', 'boolean'],
         ]);
     }
 
@@ -181,6 +187,7 @@ class ProjectController extends Controller
             'map_lng' => 79.0882,
             'robots' => 'index, follow',
             'is_active' => true,
+            'show_view_btn' => true,
             'sort_order' => 0,
             'pillars' => [
                 ['title' => 'Cross-Ventilated Design', 'description' => 'Wide sit-out balconies and corner-open planning for abundant natural light and airflow.'],
@@ -232,6 +239,7 @@ class ProjectController extends Controller
                 'gallery' => $gallery,
                 'sort_order' => (int) ($data['sort_order'] ?? 0),
                 'is_active' => $request->boolean('is_active', true),
+                'show_view_btn' => $request->boolean('show_view_btn', true),
             ]));
         } catch (\Throwable $e) {
             Log::error('Project store failed', ['error' => $e->getMessage()]);
@@ -283,6 +291,7 @@ class ProjectController extends Controller
                 'gallery' => $gallery,
                 'sort_order' => (int) ($data['sort_order'] ?? 0),
                 'is_active' => $request->boolean('is_active'),
+                'show_view_btn' => $request->boolean('show_view_btn'),
             ]));
         } catch (\Throwable $e) {
             Log::error('Project update failed', ['error' => $e->getMessage()]);

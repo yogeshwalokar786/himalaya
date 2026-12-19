@@ -340,6 +340,10 @@
             <input type="checkbox" name="is_active" value="1" {{ old('is_active', $project->is_active) ? 'checked' : '' }} />
             <span>{{ old('is_active', $project->is_active) ? 'Active' : 'Hidden' }}</span>
           </label>
+          <label class="admin-switch">
+            <input type="checkbox" name="show_view_btn" value="1" {{ old('show_view_btn', $project->show_view_btn ?? true) ? 'checked' : '' }} />
+            <span>Show "View Project" Button</span>
+          </label>
           <button type="submit" class="btn btn-gold btn-full">{{ $isEdit ? 'Update Project' : 'Save Project' }}</button>
         </div>
       </section>

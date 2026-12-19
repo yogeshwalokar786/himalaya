@@ -42,6 +42,7 @@ class Project extends Model
         'robots',
         'sort_order',
         'is_active',
+        'show_view_btn',
     ];
 
     protected function casts(): array
@@ -53,6 +54,7 @@ class Project extends Model
             'gallery' => 'array',
             'brochures' => 'array',
             'is_active' => 'boolean',
+            'show_view_btn' => 'boolean',
             'sort_order' => 'integer',
             'map_lat' => 'float',
             'map_lng' => 'float',
