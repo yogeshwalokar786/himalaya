@@ -70,37 +70,31 @@
       </div>
     </section>
 
-    <!-- KEY SPECIFICATIONS & BUILDING NUMBERS STRIP (White) -->
-    <section class="section sp-specs-section">
-      <div class="container">
-        <div class="sp-specs-grid sp-specs-6">
-          <div class="sp-spec-item">
-            <span class="sp-spec-label">Location</span>
-            <strong>{{ $project->location }}</strong>
-          </div>
-          <div class="sp-spec-item">
-            <span class="sp-spec-label">Configuration</span>
-            <strong>{{ $project->config ?: '—' }}</strong>
-          </div>
-          <div class="sp-spec-item">
-            <span class="sp-spec-label">Total Floors</span>
-            <strong>{{ $project->floors ?: '—' }}</strong>
-          </div>
-          <div class="sp-spec-item">
-            <span class="sp-spec-label">Flats / Floor</span>
-            <strong>{{ $project->flats_per_floor ?: '—' }}</strong>
-          </div>
-          <div class="sp-spec-item">
-            <span class="sp-spec-label">Car Parking / Flat</span>
-            <strong>{{ $project->parking ?: '—' }}</strong>
-          </div>
-          <div class="sp-spec-item">
-            <span class="sp-spec-label">Status / Year</span>
-            <strong>{{ $project->status_year ?: ucfirst($project->stage) }}</strong>
+    @php
+      $specItems = array_values(array_filter([
+        ['label' => 'Location', 'value' => trim((string) ($project->location ?? ''))],
+        ['label' => 'Configuration', 'value' => trim((string) ($project->config ?? ''))],
+        ['label' => 'Total Floors', 'value' => trim((string) ($project->floors ?? ''))],
+        ['label' => 'Flats / Floor', 'value' => trim((string) ($project->flats_per_floor ?? ''))],
+        ['label' => 'Car Parking / Flat', 'value' => trim((string) ($project->parking ?? ''))],
+        ['label' => 'Status / Year', 'value' => trim((string) ($project->status_year ?: ucfirst((string) $project->stage)))],
+      ], fn ($item) => $item['value'] !== ''));
+    @endphp
+    @if (! empty($specItems))
+      <!-- KEY SPECIFICATIONS & BUILDING NUMBERS STRIP (White) -->
+      <section class="section sp-specs-section">
+        <div class="container">
+          <div class="sp-specs-grid sp-specs-6" style="--sp-cols: {{ count($specItems) }};">
+            @foreach ($specItems as $spec)
+              <div class="sp-spec-item">
+                <span class="sp-spec-label">{{ $spec['label'] }}</span>
+                <strong>{{ $spec['value'] }}</strong>
+              </div>
+            @endforeach
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    @endif
 
     <!-- PROJECT OVERVIEW & PILLARS (Black) -->
     <section class="section about-vision-section">

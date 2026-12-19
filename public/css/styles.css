@@ -2878,7 +2878,7 @@ button:focus:not(:focus-visible) {
 }
 
 .sp-specs-6 {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(var(--sp-cols, 6), 1fr);
   gap: 1.5rem;
 }
 
