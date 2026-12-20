@@ -146,8 +146,12 @@
             <h3>Speak with Resale Team</h3>
             <p>Call or message our resale specialists directly—no forms required.</p>
             <div class="resale-actions">
-              <a href="tel:+919823000000" class="btn btn-dark">Call Resale Desk</a>
-              <a href="https://wa.me/919823000000?text=Hello%20Himalaya%20Infra%20Projects%2C%20I%20would%20like%20to%20enquire%20about%20Resale%20Properties." target="_blank" rel="noopener noreferrer" class="btn btn-gold">WhatsApp Resale</a>
+              @if ($phoneHref !== '')
+                <a href="{{ $phoneHref }}" class="btn btn-dark">Call Resale Desk</a>
+              @endif
+              @if ($waDigits !== '')
+                <a href="https://wa.me/{{ $waDigits }}?text={{ rawurlencode("Hello {$siteName}, I would like to enquire about Resale Properties.") }}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">WhatsApp Resale</a>
+              @endif
             </div>
           </article>
         </div>
