@@ -131,13 +131,9 @@
 
         <div class="decades-timeline" id="decadesTimeline">
           @foreach ($milestonesGrouped as $decadeKey => $items)
-            @php
-              $decadeLabel = $items->pluck('decade_title')->filter()->first() ?: $decadeKey;
-            @endphp
             <div class="decade-group {{ $loop->first ? 'active' : '' }}" data-decade-group="{{ $decadeKey }}">
               <div class="decade-label-col">
                 <span class="decade-num">{{ $decadeKey }}</span>
-                <span class="decade-title">{{ $decadeLabel }}</span>
               </div>
               <div class="decade-years-col">
                 @foreach ($items as $entry)

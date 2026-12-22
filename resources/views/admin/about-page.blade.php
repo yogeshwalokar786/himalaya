@@ -157,7 +157,6 @@
             </div>
             <div class="admin-form-grid">
               <div class="admin-field"><label>Decade</label><input type="text" name="milestones[{{ $i }}][decade]" value="{{ $ms['decade'] ?? '2020s' }}" placeholder="1980s" /></div>
-              <div class="admin-field"><label>Decade Label</label><input type="text" name="milestones[{{ $i }}][decade_title]" value="{{ $ms['decade_title'] ?? '' }}" placeholder="The Foundation" /></div>
               <div class="admin-field"><label>Year</label><input type="text" name="milestones[{{ $i }}][year]" value="{{ $ms['year'] ?? '' }}" placeholder="1987" /></div>
               <div class="admin-field"><label>Milestone Title</label><input type="text" name="milestones[{{ $i }}][title]" value="{{ $ms['title'] ?? '' }}" required /></div>
               <div class="admin-field admin-field-span-full"><label>Description</label><textarea name="milestones[{{ $i }}][description]" rows="2">{{ $ms['description'] ?? '' }}</textarea></div>
@@ -342,7 +341,7 @@
           },
           milestones: {
             list: 'aboutMilestonesList',
-            html: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;"><strong>New Milestone</strong><button type="button" class="btn btn-outline-dark btn-sm" data-about-remove>Remove</button></div><div class="admin-form-grid"><div class="admin-field"><label>Decade</label><input type="text" name="milestones[' + idx + '][decade]" value="2020s" /></div><div class="admin-field"><label>Decade Label</label><input type="text" name="milestones[' + idx + '][decade_title]" placeholder="Flagship Era" /></div><div class="admin-field"><label>Year</label><input type="text" name="milestones[' + idx + '][year]" placeholder="2026" /></div><div class="admin-field"><label>Milestone Title</label><input type="text" name="milestones[' + idx + '][title]" required /></div><div class="admin-field admin-field-span-full"><label>Description</label><textarea name="milestones[' + idx + '][description]" rows="2"></textarea></div></div>'
+            html: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;"><strong>New Milestone</strong><button type="button" class="btn btn-outline-dark btn-sm" data-about-remove>Remove</button></div><div class="admin-form-grid"><div class="admin-field"><label>Decade</label><input type="text" name="milestones[' + idx + '][decade]" value="2020s" /></div><div class="admin-field"><label>Year</label><input type="text" name="milestones[' + idx + '][year]" placeholder="2026" /></div><div class="admin-field"><label>Milestone Title</label><input type="text" name="milestones[' + idx + '][title]" required /></div><div class="admin-field admin-field-span-full"><label>Description</label><textarea name="milestones[' + idx + '][description]" rows="2"></textarea></div></div>'
           },
           credentials: {
             list: 'aboutCredentialsList',
