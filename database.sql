@@ -1776,7 +1776,7 @@ CREATE TABLE `about_page_configs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `about_page_configs` (`id`, `overview_image`, `overview_badge_year`, `overview_badge_caption`, `overview_tag`, `overview_title`, `overview_body`, `overview_quote`, `vision_pill`, `vision_title`, `vision_lead`, `vision_bg_image`, `milestones_tag`, `milestones_title`, `directors_tag`, `directors_title`, `directors_lead`, `promoter_tag`, `promoter_title`, `promoter_lead`, `promoter_body`, `promoter_credentials_label`, `tete_pill`, `tete_title`, `tete_lead`, `tete_image`, `tete_quote_tag`, `tete_quote`, `tete_quote_author`, `showcase_tag`, `showcase_title`, `showcase_subtitle`, `showcase_description`, `showcase_cta_text`, `showcase_image`, `created_at`, `updated_at`) VALUES
-(1, 'assets/project-empire.jpg', '1987', 'Year Founded · Nagpur, Maharashtra', 'COMPANY PROFILE', 'A Legacy Built on Quality, Integrity & Sustainability', 'Himalaya Infraprojects Pvt. Ltd. is one of the leading real estate developers in Central India. For nearly four decades, we persist with our responsibility to excellence by striving for quality in every project. The high quality and luxurious residential projects make us one of the most trusted brands of Nagpur. We preserve the foundation of quality, integrity and sustainability, which has made the business an ever-expanding success for our organization. Embracing a dedicated commitment to quality and customer service, we create valuable assets for our customers.\n\nOur people are essential to our success. Leveraging the creativity, entrepreneurship and innovation, we collaborate across disciplines to consistently create real estate landmarks of enduring value around our city. We pride ourselves on being accomplished and knowledgeable in all aspects of civil work and this has established us as major players in this industry.', 'Our vision is to build beautiful and sustainable cities, thereby improving the quality of public life.', 'PURPOSE & VALUES', 'Our Vision, Mission & Core Values', 'Guided by Prestige-grade corporate governance and Himalaya Infra\'s lifelong commitment to quality, integrity, and sustainability.', 'assets/bg-colony-elevation.png', 'JOURNEY OF EXCELLENCE', 'Milestones by Decade', 'BOARD OF DIRECTORS', 'Leadership & Stewardship', 'Civil engineering leadership combining decades of local trust with global structural expertise.', 'PROMOTER\'S PROFILE', 'Leadership Driving Central India\'s Growth', 'Civil engineering vision, CREDAI & CII-IGBC stewardship, and multi-generational excellence.', 'Driven by the enormous experience of group chairman and CEO Mr. Sunil Duddalwar, Himalaya Group has been leading its growth since past four decades and delivering successful projects across Nagpur. Under his invaluable guidance, the Company has initiated in becoming one of the greatest rising entities in the realty sector.\n\nMr. Sunil Duddalwar graduated as a Civil Engineer from University of Mysore, India in 1986. He had been the President of CREDAI Nagpur from 2007 to 2012 for 2 successive terms and 5 years of tenure as President is the longest for anyone serving as the President of the top local body of real estate developers in the city till this date. He is currently serving as the founding Co-Chairman of Confederation of Indian Industry: Indian Green Building Council (CII-IGBC), Vidarbha Chapter. He takes an active part in shaping the future growth of Nagpur. Out of Nagpur\'s population of 3 million, his name was featured in the coveted list of 50 people chosen as ‘Icons of Nagpur’ in 2013 in recognition of his outstanding contribution to the local economy as a leader of the construction industry and his various philanthropic initiatives.\n\nMr. Sunil at the rudder and his young son Kunal Duddalwar joining the Group as a Group Director, the company grew by leaps and bounds over the next few years. Kunal Duddalwar oversees the design and construction activities of the company. He has graduated from Visvesvaraya National Institute of Technology, Nagpur with Bachelors in Civil Engineering and earned a Masters in Civil Engineering from Columbia University, New York City.', 'KEY CREDENTIALS', 'TETE-A-TETE', 'In Conversation with Sunil Duddalwar', 'Reflections on beginning the journey, overcoming industry challenges, and building sustainable cities.', 'assets/about-tete-architecture.jpg', 'SUCCESS MANTRA', 'Live in the present moment.', 'Mr. Sunil Duddalwar — Group Chairman & CEO', 'SHOWCASE PROJECTS', 'Himalaya Infra Landmarks', 'Twin Bungalows, Row Houses, Apartments & Commercial Spaces', 'Surely it is a dream to have our own house and Himalaya Infraprojects promises you the life you have been dreaming for. You are going to spend entire life in your Home and thus while choosing it, make such a decision that pleases you for lifetime and lets you feel proud of yourself.', 'Explore Our Projects', 'assets/hero-architecture.jpg', NULL, NULL);
+(1, 'assets/project-signature.jpg', '1987', 'Year Founded · Nagpur, Maharashtra', 'COMPANY PROFILE', 'A Legacy Built on Quality, Integrity & Sustainability', 'Himalaya Infraprojects Pvt. Ltd. is one of the leading real estate developers in Central India. For nearly four decades, we persist with our responsibility to excellence by striving for quality in every project. The high quality and luxurious residential projects make us one of the most trusted brands of Nagpur. We preserve the foundation of quality, integrity and sustainability, which has made the business an ever-expanding success for our organization. Embracing a dedicated commitment to quality and customer service, we create valuable assets for our customers.\r\n\r\nOur people are essential to our success. Leveraging the creativity, entrepreneurship and innovation, we collaborate across disciplines to consistently create real estate landmarks of enduring value around our city. We pride ourselves on being accomplished and knowledgeable in all aspects of civil work and this has established us as major players in this industry.', 'Our vision is to build beautiful and sustainable cities, thereby improving the quality of public life.', 'PURPOSE & VALUES', 'Our Vision, Mission & Core Values', 'Guided by Prestige-grade corporate governance and Himalaya Infraproject\'s lifelong commitment to quality, integrity, and sustainability.', 'assets/bg-colony-elevation.png', 'JOURNEY OF EXCELLENCE', 'Milestones by Decade', 'BOARD OF DIRECTORS', 'Leadership & Stewardship', 'Civil engineering leadership combining decades of local trust with global structural expertise.', 'PROMOTER\'S PROFILE', 'Leadership Driving Central India\'s Growth', 'Civil engineering vision, CREDAI & CII-IGBC stewardship, and multi-generational excellence.', 'Driven by the enormous experience of group chairman and CEO Mr. Sunil Duddalwar, Himalaya Group has been leading its growth since past four decades and delivering successful projects across Nagpur. Under his invaluable guidance, the Company has initiated in becoming one of the greatest rising entities in the realty sector.\r\n\r\nMr. Sunil Duddalwar graduated as a Civil Engineer from University of Mysore, India in 1986. He had been the President of CREDAI Nagpur from 2007 to 2012 for 2 successive terms and 5 years of tenure as President is the longest for anyone serving as the President of the top local body of real estate developers in the city till this date. He is currently serving as the founding Co-Chairman of Confederation of Indian Industry: Indian Green Building Council (CII-IGBC), Vidarbha Chapter. He takes an active part in shaping the future growth of Nagpur. Out of Nagpur\'s population of 3 million, his name was featured in the coveted list of 50 people chosen as ‘Icons of Nagpur’ in 2013 in recognition of his outstanding contribution to the local economy as a leader of the construction industry and his various philanthropic initiatives.\r\n\r\nMr. Sunil at the rudder and his young son Kunal Duddalwar joining the Group as a Group Director, the company grew by leaps and bounds over the next few years. Kunal Duddalwar oversees the design and construction activities of the company. He has graduated from Visvesvaraya National Institute of Technology, Nagpur with Bachelors in Civil Engineering and earned a Masters in Civil Engineering from Columbia University, New York City.', 'KEY CREDENTIALS', 'TETE-A-TETE', 'In Conversation with Sunil Duddalwar', 'Reflections on beginning the journey, overcoming industry challenges, and building sustainable cities.', 'uploads/media/1797314431-b-night-view.webp', 'SUCCESS MANTRA', 'Live in the present moment.', 'Mr. Sunil Duddalwar — Group Chairman & CEO', 'SHOWCASE PROJECTS', 'Himalaya Infra Landmarks', 'Twin Bungalows, Row Houses, Apartments & Commercial Spaces', 'Surely it is a dream to have our own house and Himalaya Infraprojects promises you the life you have been dreaming for. You are going to spend entire life in your Home and thus while choosing it, make such a decision that pleases you for lifetime and lets you feel proud of yourself.', 'Explore Our Projects', 'uploads/media/1797316334-c-row-house-night-view.webp', NULL, NULL);
 
 CREATE TABLE `about_metrics` (
   `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1792,7 +1792,7 @@ CREATE TABLE `about_metrics` (
 INSERT INTO `about_metrics` (`id`, `value`, `label`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
 (1, '37+', 'Years of Experience', 1, 1, NULL, NULL),
 (2, '30+', 'Delivered Landmarks', 2, 1, NULL, NULL),
-(3, '3,500+', 'Happy Families', 3, 1, NULL, NULL);
+(3, '1,500+', 'Happy Families', 3, 1, NULL, NULL);
 
 CREATE TABLE `about_pillars` (
   `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1825,17 +1825,40 @@ CREATE TABLE `about_milestones` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `about_milestones` (`id`, `decade`, `year`, `title`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, '1980s', '1987', 'Himalaya Infra Founded in Nagpur', 'Civil engineer Sunil Duddalwar establishes the group with a focus on structural integrity and customer trust.', 1, 1, NULL, NULL),
-(2, '1990s', '1992', 'Himalaya Apartments', 'Delivered one of Nagpur\'s foundational multi-unit residential communities on schedule.', 2, 1, NULL, NULL),
-(3, '1990s', '1998', 'Him Sai & Manoshanti', 'Completed twin heritage residential landmarks known for enduring construction quality.', 3, 1, NULL, NULL),
-(4, '2000s', '2004', 'Him Gauri', 'Completed classic urban residences in West Nagpur, strengthening multi-generational homeowner trust.', 4, 1, NULL, NULL),
-(5, '2000s', '2008', 'CREDAI & Quality Systems', 'Expanded engineering governance and regional industry leadership across Vidarbha.', 5, 1, NULL, NULL),
-(6, '2010s', '2010', 'Himalaya Himsagar', 'Delivered modern urban apartments in Central Nagpur with spacious ventilated layouts.', 6, 1, NULL, NULL),
-(7, '2010s', '2015', 'Himalaya Paradise', 'Completed a landmark residential enclave in South-West Nagpur with community amenities.', 7, 1, NULL, NULL),
-(8, '2020s', '2021', 'Himalaya Empire', 'Delivered luxury 2 & 3 BHK residences in Narendra Nagar, Nagpur.', 8, 1, NULL, NULL),
-(9, '2020s', '2023', 'Himalaya Capital', 'Launched a Grade-A commercial office and retail destination in Central Nagpur.', 9, 1, NULL, NULL),
-(10, '2020s', '2024', 'Himalaya Sunshine', 'Introduced an expansive integrated enclave of twin bungalows, row houses, and 2/3 BHK homes in Dabha.', 10, 1, NULL, NULL),
-(11, '2020s', '2025', 'Himalaya Signature', 'Unveiled flagship luxury residences featuring spacious Flat No. 101–601 layouts and CII-IGBC green design.', 11, 1, NULL, NULL);
+(1, '1980s', '1987', 'Himalaya Infra Founded in Nagpur', 'Sunil Duddalwar establishes the group with a focus on structural integrity and customer trust.', 1, 1, NULL, NULL),
+(2, '1980s', '1987', 'Himalaya Apartments', '', 2, 1, NULL, NULL),
+(3, '1980s', '1988', 'Him Gauri', '', 3, 1, NULL, NULL),
+(4, '1980s', '1989', 'Manoshanti', '', 4, 1, NULL, NULL),
+(5, '1980s', '1989', 'Him Sai', '', 5, 1, NULL, NULL),
+(6, '1990s', '1991', 'Himalaya Visava', '', 6, 1, NULL, NULL),
+(7, '1990s', '1991', 'Him Shikhar', '', 7, 1, NULL, NULL),
+(8, '1990s', '1991', 'Kishor Commercial Complex', '', 8, 1, NULL, NULL),
+(9, '1990s', '1992', 'Him Sagar', '', 9, 1, NULL, NULL),
+(10, '1990s', '1992', 'Him Varsha 1', '', 10, 1, NULL, NULL),
+(11, '1990s', '1993', 'Him Pushpa', '', 11, 1, NULL, NULL),
+(12, '1990s', '1993', 'Him Varsha 2', '', 12, 1, NULL, NULL),
+(13, '1990s', '1994', 'Himalaya Hills', '', 13, 1, NULL, NULL),
+(14, '1990s', '1994', 'Niyogi Bhawan', '', 14, 1, NULL, NULL),
+(15, '1990s', '1994', 'Him Ganga', '', 15, 1, NULL, NULL),
+(16, '1990s', '1995', 'Himalaya Accord', '', 16, 1, NULL, NULL),
+(17, '1990s', '1995', 'Himalaya Mansion', '', 17, 1, NULL, NULL),
+(18, '1990s', '1996', 'Himalaya Park 1', '', 18, 1, NULL, NULL),
+(19, '1990s', '1996', 'Himalaya Classic', '', 19, 1, NULL, NULL),
+(20, '1990s', '1997', 'Himalaya Park 2', '', 20, 1, NULL, NULL),
+(21, '1990s', '1998', 'Himalaya Enclave', '', 21, 1, NULL, NULL),
+(22, '1990s', '1999', 'Himalaya Meridian', '', 22, 1, NULL, NULL),
+(23, '1990s', '1999', 'Him Ganga', '', 23, 1, NULL, NULL),
+(24, '2000s', '2000', 'Himalaya Paradise', '', 24, 1, NULL, NULL),
+(25, '2000s', '2001', 'Himalaya Pride', '', 25, 1, NULL, NULL),
+(26, '2000s', '2004', 'Himalaya Valley', '', 26, 1, NULL, NULL),
+(27, '2000s', '2006', 'Himalaya Crown', '', 27, 1, NULL, NULL),
+(28, '2000s', '2008', 'Himalaya Prestige', '', 28, 1, NULL, NULL),
+(29, '2010s', '2010', 'Himalaya Galaxy 1', '', 29, 1, NULL, NULL),
+(30, '2010s', '2011', 'Himalaya Galaxy 2', '', 30, 1, NULL, NULL),
+(31, '2010s', '2011', 'Himalaya Annex', '', 31, 1, NULL, NULL),
+(32, '2010s', '2012', 'Himalaya Empire', '', 32, 1, NULL, NULL),
+(33, '2010s', '2017', 'Himalaya Sunshine', '', 33, 1, NULL, NULL),
+(34, '2020s', '2026', 'Himalaya Signature', '', 34, 1, NULL, NULL);
 
 CREATE TABLE `about_credentials` (
   `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1849,11 +1872,15 @@ CREATE TABLE `about_credentials` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `about_credentials` (`id`, `badge`, `text`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, '1986', 'B.E. Civil Engineering, University of Mysore', 1, 1, NULL, NULL),
-(2, '2007–2012', 'Longest-serving President, CREDAI Nagpur (2 terms)', 2, 1, NULL, NULL),
-(3, 'CII-IGBC', 'Founding Co-Chairman, Vidarbha Chapter', 3, 1, NULL, NULL),
-(4, '2013', 'Featured among 50 ‘Icons of Nagpur’', 4, 1, NULL, NULL),
-(5, 'Director', 'Kunal Duddalwar — B.Tech (VNIT Nagpur) • M.S. Civil (Columbia University, NYC)', 5, 1, NULL, NULL);
+(1, 'Sunil Duddalwar', 'Group Chairman & CEO', 1, 1, NULL, NULL),
+(2, '1986', 'B.E. Civil Engineering, University of Mysore', 2, 1, NULL, NULL),
+(3, '2007–2012', 'President, CREDAI Nagpur — Two Consecutive Terms', 3, 1, NULL, NULL),
+(4, 'CII-IGBC', 'Founding Co-Chairman, Vidarbha Chapter', 4, 1, NULL, NULL),
+(5, '2013', 'Recognised Among 50 Icons of Nagpur', 5, 1, NULL, NULL),
+(6, 'Kunal Duddalwar', 'Group Director', 6, 1, NULL, NULL),
+(7, 'Education', 'B.Tech. Civil Engineering, VNIT Nagpur', 7, 1, NULL, NULL),
+(8, 'Postgraduate Education', 'M.S. Civil Engineering, Columbia University, NYC', 8, 1, NULL, NULL),
+(9, 'Leadership', 'Oversees the Group\'s Design and Construction Activities', 9, 1, NULL, NULL);
 
 CREATE TABLE `about_qas` (
   `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1872,7 +1899,7 @@ INSERT INTO `about_qas` (`id`, `number`, `question`, `answer`, `sort_order`, `is
 (2, '02', 'What are the challenges you have had to face in meeting your goals?', 'At the time I started working in construction field, the challenges I faced during my journey were mainly shortage of qualified workers, generational differences, technology adoption, environmental sustainability and project complexity. As the concept was new, there was no system and no perfect guidelines. Many things, we had to invent and learn by ourselves.', 2, 1, NULL, NULL),
 (3, '03', 'What prospects do you see for yourself in the near future as an entrepreneur?', 'Construction Industry is one of the growing industries of today that has a great impact on the economy of our nation. The scope of Construction Industry is too broad in the future. My vision is to build beautiful and sustainable cities, thereby improving the quality of public life. At the end of the day, it is great satisfaction for me when I am medium to fulfill the dreams of people to build their homes.', 3, 1, NULL, NULL),
 (4, '04', 'What, according to you, has been your mantra for success?', '“Live in the present moment” is my mantra. This is always at the top of my list of essential entrepreneurial qualities. Passion and hard work are at the core of many entrepreneurs. We all need those things. But it is very necessary to keep cool during day-to-day events. Abrupt reactions and decisions don\'t do you or your company any good. To prevent them, I try to plan proactively, calmly and keep the big picture in mind.', 4, 1, NULL, NULL),
-(5, '05', 'What role do you see of your sector/industry in nation-building? How do you see yourself contributing to the cause?', 'Construction is an important sector that contributes greatly in the economic growth of a nation. The Construction Industry is an investment-led sector where government shows high interest. Government contracts with Construction Industry to develop infrastructure related to health, transport as well as education sector. For prosperity of any nation, Construction Industry is quintessential.\n\nHimalaya Infra Project is contributing to this cause by constructing and developing the beautiful, luxurious and comfortable residential projects, apartments, bungalows, row houses and offices.', 5, 1, NULL, NULL),
+(5, '05', 'What role do you see of your sector/industry in nation-building? How do you see yourself contributing to the cause?', 'Construction is an important sector that contributes greatly in the economic growth of a nation. The Construction Industry is an investment-led sector where government shows high interest. Government contracts with Construction Industry to develop infrastructure related to health, transport as well as education sector. For prosperity of any nation, Construction Industry is quintessential.\r\n\r\nHimalaya Infra Project is contributing to this cause by constructing and developing the beautiful, luxurious and comfortable residential projects, apartments, bungalows, row houses and offices.', 5, 1, NULL, NULL),
 (6, '06', 'What are your pursuits (apart from your work interests) that help you to unwind?', 'Spending time with family is the great way to unwind myself. I also spend time with nature, listen to silent music and do meditation.', 6, 1, NULL, NULL);
 
 CREATE TABLE `about_accreditations` (
