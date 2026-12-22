@@ -1609,6 +1609,290 @@ ALTER TABLE `job_applications`
 ALTER TABLE `permission_role`
   ADD CONSTRAINT `permission_role_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `permission_role_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
+
+-- --------------------------------------------------------
+
+CREATE TABLE `nri_corner_configs` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `guide_tag` varchar(255) DEFAULT NULL,
+  `guide_title` varchar(255) DEFAULT NULL,
+  `steps_tag` varchar(255) DEFAULT NULL,
+  `steps_title` varchar(255) DEFAULT NULL,
+  `steps_lead` text DEFAULT NULL,
+  `faqs_tag` varchar(255) DEFAULT NULL,
+  `faqs_title` varchar(255) DEFAULT NULL,
+  `faqs_lead` text DEFAULT NULL,
+  `cta_tag` varchar(255) DEFAULT NULL,
+  `cta_title` varchar(255) DEFAULT NULL,
+  `cta_wa_text` varchar(255) DEFAULT NULL,
+  `cta_wa_message` text DEFAULT NULL,
+  `cta_secondary_text` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `nri_corner_configs` (`id`, `guide_tag`, `guide_title`, `steps_tag`, `steps_title`, `steps_lead`, `faqs_tag`, `faqs_title`, `faqs_lead`, `cta_tag`, `cta_title`, `cta_wa_text`, `cta_wa_message`, `cta_secondary_text`, `created_at`, `updated_at`) VALUES
+(1, 'NRI INVESTMENT GUIDE', 'Everything You Need to Know', 'REMOTE PROCESS', 'How NRIs Book With Us', 'A transparent four-step journey designed so you can evaluate, reserve, and register your property without leaving your city.', 'NRI FAQS', 'Frequently Asked Questions', 'Quick answers on FEMA regulations, taxation, Power of Attorney, and remote property management.', 'NRI ADVISORY DESK', 'Ready for a Live Virtual Walkthrough?', 'WhatsApp NRI Desk', 'Hello Himalaya Infraprojects, I am an NRI investor and would like to schedule a virtual consultation.', 'Explore Projects', NULL, NULL);
+
+CREATE TABLE `nri_pillars` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `number` varchar(40) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `nri_pillars` (`id`, `number`, `title`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, '01', 'MahaRERA Verified', 'QR-coded disclosures & clear titles.', 1, 1, NULL, NULL),
+(2, '02', 'Nagpur Growth', 'Samruddhi, Metro & MIHAN momentum.', 2, 1, NULL, NULL),
+(3, '03', 'Virtual Walkthroughs', 'Live 1-on-1 video tours from abroad.', 3, 1, NULL, NULL),
+(4, '04', 'PoA & NRE Support', 'Seamless remote registration & banking.', 4, 1, NULL, NULL);
+
+CREATE TABLE `nri_guide_items` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tab_key` varchar(60) NOT NULL,
+  `tab_label` varchar(255) NOT NULL,
+  `topic_key` varchar(255) DEFAULT NULL,
+  `content` longtext DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `nri_guide_items` (`id`, `tab_key`, `tab_label`, `topic_key`, `content`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'fema', 'Eligibility & FEMA', 'Who Can Invest', 'Non-Resident Indians (NRIs), Overseas Citizens of India (OCIs), and Persons of Indian Origin (PIOs) enjoy general permission under FEMA without prior RBI approval.', 1, 1, NULL, NULL),
+(2, 'fema', 'Eligibility & FEMA', 'Permitted Assets', 'Residential apartments, villas, twin bungalows, and Grade-A commercial offices or retail spaces. (Agricultural land, plantation property, and farmhouses are excluded.)', 2, 1, NULL, NULL),
+(3, 'fema', 'Eligibility & FEMA', 'Funding Channels', 'All payments must be routed via normal banking channels through NRE, NRO, or FCNR(B) accounts, or inward remittance from abroad.', 3, 1, NULL, NULL),
+(4, 'fema', 'Eligibility & FEMA', 'Joint Ownership', 'Properties may be held individually or jointly with another NRI/OCI, or with a resident Indian relative on a “former or survivor” basis.', 4, 1, NULL, NULL),
+(5, 'docs', 'Documents & PoA', 'Identity Proof', 'Valid Indian Passport (for NRIs) or OCI / PIO Card along with foreign passport (for OCIs).', 5, 1, NULL, NULL),
+(6, 'docs', 'Documents & PoA', 'Tax & Address', 'Indian PAN Card (mandatory for property registration and TDS filings) and verified overseas residential address proof.', 6, 1, NULL, NULL),
+(7, 'docs', 'Documents & PoA', 'Banking Records', 'Cancelled cheque or recent statement from your NRE / NRO bank account used for booking and milestone payments.', 7, 1, NULL, NULL),
+(8, 'docs', 'Documents & PoA', 'Power of Attorney', 'If executing registration remotely, a specific PoA attested by the Indian Consulate/Embassy and adjudicated in Nagpur lets a trusted representative sign on your behalf.', 8, 1, NULL, NULL),
+(9, 'tax', 'Loans & Repatriation', 'Home Loans', 'Up to 80% financing available from RBI-approved Indian banks and housing finance institutions, repayable via NRE/NRO accounts or rental income.', 9, 1, NULL, NULL),
+(10, 'tax', 'Loans & Repatriation', 'Rental Income', 'Rental proceeds from Nagpur residential or commercial properties can be credited to your NRO account and repatriated after applicable taxes.', 10, 1, NULL, NULL),
+(11, 'tax', 'Loans & Repatriation', 'Sale Repatriation', 'Sale proceeds of up to two residential properties (purchased via NRE/FCNR funds) are freely repatriable up to the original foreign-exchange amount remitted; NRO balances allow up to USD 1 million per financial year.', 11, 1, NULL, NULL),
+(12, 'tax', 'Loans & Repatriation', 'TDS & Tax Relief', 'Standard Stamp Duty & Registration apply, and Double Taxation Avoidance Agreements (DTAA) help avoid double taxation in your country of residence.', 12, 1, NULL, NULL);
+
+CREATE TABLE `nri_steps` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `badge` varchar(60) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `nri_steps` (`id`, `badge`, `title`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'STEP 01', 'Live Video Consultation', 'Review floor plans, orientation, pricing sheets, and a live site walkthrough with our Nagpur advisory desk.', 1, 1, NULL, NULL),
+(2, 'STEP 02', 'Unit Reservation', 'Lock in your preferred unit via NRE/NRO transfer and receive digital MahaRERA allotment documentation.', 2, 1, NULL, NULL),
+(3, 'STEP 03', 'PoA & Bank Sanction', 'Coordinate Power of Attorney attestation at your local Indian Consulate and home loan sanction if required.', 3, 1, NULL, NULL),
+(4, 'STEP 04', 'Registration & Handover', 'Receive milestone photo/video updates through completion, followed by seamless registration and key handover.', 4, 1, NULL, NULL);
+
+CREATE TABLE `nri_faqs` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `question` text NOT NULL,
+  `answer` longtext NOT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `nri_faqs` (`id`, `question`, `answer`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Can NRIs and OCIs buy both residential and commercial properties in Nagpur?', 'Yes. Under FEMA general permission, NRIs and OCIs can freely purchase residential apartments, twin bungalows, villas, and commercial offices or retail spaces in India without prior RBI approval. Only agricultural land, plantation property, and farmhouses are restricted.', 1, 1, NULL, NULL),
+(2, 'How can I complete property registration without travelling to India?', 'You can execute a specific Power of Attorney (PoA) in favour of a trusted family member or representative in Nagpur. The PoA is notarized and attested at the Indian Embassy or Consulate in your country of residence, then adjudicated in Nagpur for sub-registrar execution.', 2, 1, NULL, NULL),
+(3, 'What is the home loan eligibility and tenure for NRI buyers?', 'Leading Indian banks and housing finance companies offer NRIs up to 75%–80% of the property value with tenures typically ranging up to 15–20 years, subject to overseas income proof, employment contract, and NRE/NRO account statements.', 3, 1, NULL, NULL),
+(4, 'Are rental income and sale proceeds repatriable abroad?', 'Yes. Rental income credited to your NRO account is repatriable after paying applicable Indian taxes. Sale proceeds of up to two residential properties funded via NRE/FCNR remittances are freely repatriable up to the original foreign exchange remitted, and NRO balances allow up to USD 1 million per financial year.', 4, 1, NULL, NULL),
+(5, 'What TDS rules apply when buying property in India?', 'When purchasing from a resident developer like Himalaya Infraprojects on properties valued at ₹50 lakhs or above, standard 1% TDS under Section 194-IA applies on each installment. We guide you through challan filing and Form 16B issuance.', 5, 1, NULL, NULL),
+(6, 'How does Himalaya Infra keep NRI buyers updated during construction?', 'Our dedicated Nagpur relationship desk shares periodic site photographs, MahaRERA-aligned stage updates, and live WhatsApp/Zoom video walkthroughs so you always have complete visibility into your investment.', 6, 1, NULL, NULL);
+
+CREATE TABLE `nri_contacts` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `role` varchar(255) DEFAULT NULL,
+  `name` varchar(255) NOT NULL,
+  `phone` varchar(60) DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `nri_contacts` (`id`, `role`, `name`, `phone`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'NRI Advisory Lead', 'Rajesh Deshmukh', '+91 98230 00001', 1, 1, NULL, NULL),
+(2, 'Senior Sales Advisor', 'Priya Kulkarni', '+91 98230 00002', 2, 1, NULL, NULL),
+(3, 'Legal & PoA Coordinator', 'Amit Joshi', '+91 98230 00003', 3, 1, NULL, NULL);
+
+CREATE TABLE `about_page_configs` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `overview_image` varchar(255) DEFAULT NULL,
+  `overview_badge_year` varchar(40) DEFAULT NULL,
+  `overview_badge_caption` varchar(255) DEFAULT NULL,
+  `overview_tag` varchar(255) DEFAULT NULL,
+  `overview_title` varchar(255) DEFAULT NULL,
+  `overview_body` longtext DEFAULT NULL,
+  `overview_quote` text DEFAULT NULL,
+  `vision_pill` varchar(255) DEFAULT NULL,
+  `vision_title` varchar(255) DEFAULT NULL,
+  `vision_lead` text DEFAULT NULL,
+  `vision_bg_image` varchar(255) DEFAULT NULL,
+  `milestones_tag` varchar(255) DEFAULT NULL,
+  `milestones_title` varchar(255) DEFAULT NULL,
+  `directors_tag` varchar(255) DEFAULT NULL,
+  `directors_title` varchar(255) DEFAULT NULL,
+  `directors_lead` text DEFAULT NULL,
+  `promoter_tag` varchar(255) DEFAULT NULL,
+  `promoter_title` varchar(255) DEFAULT NULL,
+  `promoter_lead` text DEFAULT NULL,
+  `promoter_body` longtext DEFAULT NULL,
+  `promoter_credentials_label` varchar(255) DEFAULT NULL,
+  `tete_pill` varchar(255) DEFAULT NULL,
+  `tete_title` varchar(255) DEFAULT NULL,
+  `tete_lead` text DEFAULT NULL,
+  `tete_image` varchar(255) DEFAULT NULL,
+  `tete_quote_tag` varchar(255) DEFAULT NULL,
+  `tete_quote` text DEFAULT NULL,
+  `tete_quote_author` varchar(255) DEFAULT NULL,
+  `showcase_tag` varchar(255) DEFAULT NULL,
+  `showcase_title` varchar(255) DEFAULT NULL,
+  `showcase_subtitle` varchar(255) DEFAULT NULL,
+  `showcase_description` longtext DEFAULT NULL,
+  `showcase_cta_text` varchar(255) DEFAULT NULL,
+  `showcase_image` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_page_configs` (`id`, `overview_image`, `overview_badge_year`, `overview_badge_caption`, `overview_tag`, `overview_title`, `overview_body`, `overview_quote`, `vision_pill`, `vision_title`, `vision_lead`, `vision_bg_image`, `milestones_tag`, `milestones_title`, `directors_tag`, `directors_title`, `directors_lead`, `promoter_tag`, `promoter_title`, `promoter_lead`, `promoter_body`, `promoter_credentials_label`, `tete_pill`, `tete_title`, `tete_lead`, `tete_image`, `tete_quote_tag`, `tete_quote`, `tete_quote_author`, `showcase_tag`, `showcase_title`, `showcase_subtitle`, `showcase_description`, `showcase_cta_text`, `showcase_image`, `created_at`, `updated_at`) VALUES
+(1, 'assets/project-empire.jpg', '1987', 'Year Founded · Nagpur, Maharashtra', 'COMPANY PROFILE', 'A Legacy Built on Quality, Integrity & Sustainability', 'Himalaya Infraprojects Pvt. Ltd. is one of the leading real estate developers in Central India. For nearly four decades, we persist with our responsibility to excellence by striving for quality in every project. The high quality and luxurious residential projects make us one of the most trusted brands of Nagpur. We preserve the foundation of quality, integrity and sustainability, which has made the business an ever-expanding success for our organization. Embracing a dedicated commitment to quality and customer service, we create valuable assets for our customers.\n\nOur people are essential to our success. Leveraging the creativity, entrepreneurship and innovation, we collaborate across disciplines to consistently create real estate landmarks of enduring value around our city. We pride ourselves on being accomplished and knowledgeable in all aspects of civil work and this has established us as major players in this industry.', 'Our vision is to build beautiful and sustainable cities, thereby improving the quality of public life.', 'PURPOSE & VALUES', 'Our Vision, Mission & Core Values', 'Guided by Prestige-grade corporate governance and Himalaya Infra\'s lifelong commitment to quality, integrity, and sustainability.', 'assets/bg-colony-elevation.png', 'JOURNEY OF EXCELLENCE', 'Milestones by Decade', 'BOARD OF DIRECTORS', 'Leadership & Stewardship', 'Civil engineering leadership combining decades of local trust with global structural expertise.', 'PROMOTER\'S PROFILE', 'Leadership Driving Central India\'s Growth', 'Civil engineering vision, CREDAI & CII-IGBC stewardship, and multi-generational excellence.', 'Driven by the enormous experience of group chairman and CEO Mr. Sunil Duddalwar, Himalaya Group has been leading its growth since past four decades and delivering successful projects across Nagpur. Under his invaluable guidance, the Company has initiated in becoming one of the greatest rising entities in the realty sector.\n\nMr. Sunil Duddalwar graduated as a Civil Engineer from University of Mysore, India in 1986. He had been the President of CREDAI Nagpur from 2007 to 2012 for 2 successive terms and 5 years of tenure as President is the longest for anyone serving as the President of the top local body of real estate developers in the city till this date. He is currently serving as the founding Co-Chairman of Confederation of Indian Industry: Indian Green Building Council (CII-IGBC), Vidarbha Chapter. He takes an active part in shaping the future growth of Nagpur. Out of Nagpur\'s population of 3 million, his name was featured in the coveted list of 50 people chosen as ‘Icons of Nagpur’ in 2013 in recognition of his outstanding contribution to the local economy as a leader of the construction industry and his various philanthropic initiatives.\n\nMr. Sunil at the rudder and his young son Kunal Duddalwar joining the Group as a Group Director, the company grew by leaps and bounds over the next few years. Kunal Duddalwar oversees the design and construction activities of the company. He has graduated from Visvesvaraya National Institute of Technology, Nagpur with Bachelors in Civil Engineering and earned a Masters in Civil Engineering from Columbia University, New York City.', 'KEY CREDENTIALS', 'TETE-A-TETE', 'In Conversation with Sunil Duddalwar', 'Reflections on beginning the journey, overcoming industry challenges, and building sustainable cities.', 'assets/about-tete-architecture.jpg', 'SUCCESS MANTRA', 'Live in the present moment.', 'Mr. Sunil Duddalwar — Group Chairman & CEO', 'SHOWCASE PROJECTS', 'Himalaya Infra Landmarks', 'Twin Bungalows, Row Houses, Apartments & Commercial Spaces', 'Surely it is a dream to have our own house and Himalaya Infraprojects promises you the life you have been dreaming for. You are going to spend entire life in your Home and thus while choosing it, make such a decision that pleases you for lifetime and lets you feel proud of yourself.', 'Explore Our Projects', 'assets/hero-architecture.jpg', NULL, NULL);
+
+CREATE TABLE `about_metrics` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `value` varchar(60) NOT NULL,
+  `label` varchar(255) NOT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_metrics` (`id`, `value`, `label`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, '37+', 'Years of Experience', 1, 1, NULL, NULL),
+(2, '30+', 'Delivered Landmarks', 2, 1, NULL, NULL),
+(3, '3,500+', 'Happy Families', 3, 1, NULL, NULL);
+
+CREATE TABLE `about_pillars` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `number` varchar(40) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_pillars` (`id`, `number`, `title`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, '01', 'Our Vision', 'To set the benchmark for sustainable residential and commercial real estate across Central India through timeless design and engineering excellence.', 1, 1, NULL, NULL),
+(2, '02', 'Our Mission', 'To craft thoughtfully ventilated homes and Grade-A workspaces delivered on schedule with complete RERA transparency and customer-first care.', 2, 1, NULL, NULL),
+(3, '03', 'Core Values', 'Quality in every structural detail, Integrity in every commitment, and Sustainability aligned with CII-IGBC green standards.', 3, 1, NULL, NULL);
+
+CREATE TABLE `about_milestones` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `decade` varchar(40) NOT NULL,
+  `year` varchar(40) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_milestones` (`id`, `decade`, `year`, `title`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, '1980s', '1987', 'Himalaya Infra Founded in Nagpur', 'Civil engineer Sunil Duddalwar establishes the group with a focus on structural integrity and customer trust.', 1, 1, NULL, NULL),
+(2, '1990s', '1992', 'Himalaya Apartments', 'Delivered one of Nagpur\'s foundational multi-unit residential communities on schedule.', 2, 1, NULL, NULL),
+(3, '1990s', '1998', 'Him Sai & Manoshanti', 'Completed twin heritage residential landmarks known for enduring construction quality.', 3, 1, NULL, NULL),
+(4, '2000s', '2004', 'Him Gauri', 'Completed classic urban residences in West Nagpur, strengthening multi-generational homeowner trust.', 4, 1, NULL, NULL),
+(5, '2000s', '2008', 'CREDAI & Quality Systems', 'Expanded engineering governance and regional industry leadership across Vidarbha.', 5, 1, NULL, NULL),
+(6, '2010s', '2010', 'Himalaya Himsagar', 'Delivered modern urban apartments in Central Nagpur with spacious ventilated layouts.', 6, 1, NULL, NULL),
+(7, '2010s', '2015', 'Himalaya Paradise', 'Completed a landmark residential enclave in South-West Nagpur with community amenities.', 7, 1, NULL, NULL),
+(8, '2020s', '2021', 'Himalaya Empire', 'Delivered luxury 2 & 3 BHK residences in Narendra Nagar, Nagpur.', 8, 1, NULL, NULL),
+(9, '2020s', '2023', 'Himalaya Capital', 'Launched a Grade-A commercial office and retail destination in Central Nagpur.', 9, 1, NULL, NULL),
+(10, '2020s', '2024', 'Himalaya Sunshine', 'Introduced an expansive integrated enclave of twin bungalows, row houses, and 2/3 BHK homes in Dabha.', 10, 1, NULL, NULL),
+(11, '2020s', '2025', 'Himalaya Signature', 'Unveiled flagship luxury residences featuring spacious Flat No. 101–601 layouts and CII-IGBC green design.', 11, 1, NULL, NULL);
+
+CREATE TABLE `about_credentials` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `badge` varchar(60) DEFAULT NULL,
+  `text` text NOT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_credentials` (`id`, `badge`, `text`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, '1986', 'B.E. Civil Engineering, University of Mysore', 1, 1, NULL, NULL),
+(2, '2007–2012', 'Longest-serving President, CREDAI Nagpur (2 terms)', 2, 1, NULL, NULL),
+(3, 'CII-IGBC', 'Founding Co-Chairman, Vidarbha Chapter', 3, 1, NULL, NULL),
+(4, '2013', 'Featured among 50 ‘Icons of Nagpur’', 4, 1, NULL, NULL),
+(5, 'Director', 'Kunal Duddalwar — B.Tech (VNIT Nagpur) • M.S. Civil (Columbia University, NYC)', 5, 1, NULL, NULL);
+
+CREATE TABLE `about_qas` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `number` varchar(40) DEFAULT NULL,
+  `question` text NOT NULL,
+  `answer` longtext NOT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_qas` (`id`, `number`, `question`, `answer`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, '01', 'You have carved out a niche for yourself in real estate world. How did the journey begin?', 'I graduated as a civil engineer from University of Mysore, India in 1986. During my extensive travelling with my parents, I came across skyscrapers and beautiful constructions all over the world. As a child, I had a dream to construct such beautiful and luxurious homes in Nagpur. With this great vision, founded Himalaya Infra project in 1988 and successfully completed our first project “Diamond Ring” in Ravi Nagar, Nagpur. We have been leading the growth of the company since past four decades.', 1, 1, NULL, NULL),
+(2, '02', 'What are the challenges you have had to face in meeting your goals?', 'At the time I started working in construction field, the challenges I faced during my journey were mainly shortage of qualified workers, generational differences, technology adoption, environmental sustainability and project complexity. As the concept was new, there was no system and no perfect guidelines. Many things, we had to invent and learn by ourselves.', 2, 1, NULL, NULL),
+(3, '03', 'What prospects do you see for yourself in the near future as an entrepreneur?', 'Construction Industry is one of the growing industries of today that has a great impact on the economy of our nation. The scope of Construction Industry is too broad in the future. My vision is to build beautiful and sustainable cities, thereby improving the quality of public life. At the end of the day, it is great satisfaction for me when I am medium to fulfill the dreams of people to build their homes.', 3, 1, NULL, NULL),
+(4, '04', 'What, according to you, has been your mantra for success?', '“Live in the present moment” is my mantra. This is always at the top of my list of essential entrepreneurial qualities. Passion and hard work are at the core of many entrepreneurs. We all need those things. But it is very necessary to keep cool during day-to-day events. Abrupt reactions and decisions don\'t do you or your company any good. To prevent them, I try to plan proactively, calmly and keep the big picture in mind.', 4, 1, NULL, NULL),
+(5, '05', 'What role do you see of your sector/industry in nation-building? How do you see yourself contributing to the cause?', 'Construction is an important sector that contributes greatly in the economic growth of a nation. The Construction Industry is an investment-led sector where government shows high interest. Government contracts with Construction Industry to develop infrastructure related to health, transport as well as education sector. For prosperity of any nation, Construction Industry is quintessential.\n\nHimalaya Infra Project is contributing to this cause by constructing and developing the beautiful, luxurious and comfortable residential projects, apartments, bungalows, row houses and offices.', 5, 1, NULL, NULL),
+(6, '06', 'What are your pursuits (apart from your work interests) that help you to unwind?', 'Spending time with family is the great way to unwind myself. I also spend time with nature, listen to silent music and do meditation.', 6, 1, NULL, NULL);
+
+CREATE TABLE `about_accreditations` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tag` varchar(80) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_accreditations` (`id`, `tag`, `title`, `description`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'INDUSTRY BODY', 'CREDAI Nagpur', 'Active leadership and adherence to ethical real-estate development practices across Vidarbha.', 1, 1, NULL, NULL),
+(2, 'SUSTAINABILITY', 'CII-IGBC Vidarbha', 'Championing green building architecture, solar readiness, and water conservation.', 2, 1, NULL, NULL),
+(3, 'REGULATORY', 'MahaRERA Compliant', 'Full statutory transparency, clear titles, and milestone-driven project accountability.', 3, 1, NULL, NULL),
+(4, 'ENGINEERING', 'Structural Rigor', 'Seismic-resilient RCC design and multi-stage quality audits on every site.', 4, 1, NULL, NULL);
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
