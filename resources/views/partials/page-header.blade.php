@@ -4,7 +4,7 @@
 @endphp
 <section class="about-hero {{ $sectionClass ?? '' }}">
   <div class="about-hero-media" aria-hidden="true">
-    <img src="{{ asset($phImage) }}" alt="{{ strip_tags($ph['title'] ?: ($ph['page_label'] ?? 'Himalaya Infra Projects')) }}" class="about-hero-img" />
+    <img src="{{ asset($phImage) }}" alt="{{ strip_tags($ph['title'] ?: ($ph['page_label'] ?? 'Himalaya Infraprojects')) }}" class="about-hero-img" />
     <div class="about-hero-scrim"></div>
   </div>
   <div class="container about-hero-inner">

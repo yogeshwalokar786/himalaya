@@ -284,7 +284,7 @@
         </div>
 
         <div class="nagpur-map-layout">
-          <div class="nagpur-map-canvas reveal" id="nagpurMapCanvas" aria-label="Dark Google Maps of Himalaya Infra Projects in Nagpur">
+          <div class="nagpur-map-canvas reveal" id="nagpurMapCanvas" aria-label="Dark Google Maps of Himalaya Infraprojects in Nagpur">
             <div id="nagpurGoogleMap" class="nagpur-google-map" data-projects='@json($mapProjectsJson)'></div>
             <button type="button" class="map-reset-btn" id="mapResetView" title="Reset Nagpur Map View">
               <span>&#x2922;</span> Fit All Pins

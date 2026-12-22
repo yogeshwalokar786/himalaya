@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $page->meta_title ?: ($page->title . ' — ' . ($siteSettings['site_name'] ?? 'Himalaya Infra Projects')))
+@section('title', $page->meta_title ?: ($page->title . ' — ' . ($siteSettings['site_name'] ?? 'Himalaya Infraprojects')))
 @section('meta_description', $page->meta_description ?: ($page->subtitle ?: $page->title))
 
 @push('head')

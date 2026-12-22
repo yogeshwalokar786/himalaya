@@ -11,7 +11,7 @@
       <div>
         <span class="dash-hero-badge">{{ $admin->role?->name ?? 'Administrator' }}</span>
         <h2 class="dash-hero-title">Welcome back, {{ $admin->name }}</h2>
-        <p class="dash-hero-sub">Manage Himalaya Infra Projects, blogs, media, leads, SEO, and analytics from one workspace.</p>
+        <p class="dash-hero-sub">Manage Himalaya Infraprojects, blogs, media, leads, SEO, and analytics from one workspace.</p>
       </div>
       <div class="dash-hero-actions">
         @if ($admin->hasPermission('projects.manage'))

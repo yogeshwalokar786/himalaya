@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', '404 Page Not Found — Himalaya Infra Projects')
-@section('meta_description', 'The requested page could not be found on Himalaya Infra Projects.')
+@section('title', '404 Page Not Found — Himalaya Infraprojects')
+@section('meta_description', 'The requested page could not be found on Himalaya Infraprojects.')
 
 @section('content')
   <section class="error-404-section">

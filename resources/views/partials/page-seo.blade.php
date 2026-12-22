@@ -1,7 +1,7 @@
 @php
   $seoCfg = $siteSettings ?? \App\Models\SiteSetting::allCached();
   $seoPagesMap = \App\Models\SiteSetting::seoPages();
-  $seoPageDefaults = $seoPagesMap[$seoKey] ?? ['default_title' => 'Himalaya Infra Projects', 'default_desc' => ''];
+  $seoPageDefaults = $seoPagesMap[$seoKey] ?? ['default_title' => 'Himalaya Infraprojects', 'default_desc' => ''];
   $seoPfx = "seo_{$seoKey}_";
 
   $resolvedTitle = ! empty($seoCfg[$seoPfx . 'meta_title'])

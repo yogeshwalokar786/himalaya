@@ -61,7 +61,7 @@
 
           <div class="admin-field admin-field-span-full">
             <label for="dirSubtitle">Full Title / Company Subtitle</label>
-            <input type="text" id="dirSubtitle" name="subtitle" value="{{ old('subtitle', $director->subtitle) }}" placeholder="e.g. Group Chairman & Chief Executive Officer, Himalaya Infra Projects (India) Pvt. Ltd." />
+            <input type="text" id="dirSubtitle" name="subtitle" value="{{ old('subtitle', $director->subtitle) }}" placeholder="e.g. Group Chairman & Chief Executive Officer, Himalaya Infraprojects (India) Pvt. Ltd." />
           </div>
 
           <div class="admin-field admin-field-span-full">

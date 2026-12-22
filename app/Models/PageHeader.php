@@ -24,7 +24,7 @@ class PageHeader extends Model
         return [
             'about' => [
                 'page_label' => 'About Us',
-                'pill' => 'ABOUT HIMALAYA INFRA PROJECTS',
+                'pill' => 'ABOUT HIMALAYA INFRAPROJECTS',
                 'title' => 'Shaping Nagpur\'s Skyline with <span class="text-gold">Engineering Trust</span> Since 1987.',
                 'subtitle' => 'Combining over four decades of civil engineering leadership in Vidarbha with contemporary architecture, transparent governance, and sustainable urban communities.',
                 'image_path' => 'assets/hero-architecture.jpg',
@@ -54,7 +54,7 @@ class PageHeader extends Model
                 'page_label' => 'Blogs & Insights',
                 'pill' => 'INSIGHTS & PERSPECTIVES · NAGPUR',
                 'title' => 'Architecture, Urbanism &amp; <span class="text-gold">Living</span>.',
-                'subtitle' => "Thought leadership from Himalaya Infra Projects on sustainable construction, Nagpur's emerging corridors, and informed homebuying.",
+                'subtitle' => "Thought leadership from Himalaya Infraprojects on sustainable construction, Nagpur's emerging corridors, and informed homebuying.",
                 'image_path' => 'assets/project-sunshine.jpg',
             ],
             'contact' => [
@@ -82,7 +82,7 @@ class PageHeader extends Model
                 'page_label' => 'FAQs',
                 'pill' => 'HELP CENTER · NAGPUR',
                 'title' => 'Frequently Asked <span class="text-gold">Questions</span>.',
-                'subtitle' => 'Clear answers on booking, MahaRERA compliance, financing, NRI purchases, and resale support at Himalaya Infra Projects.',
+                'subtitle' => 'Clear answers on booking, MahaRERA compliance, financing, NRI purchases, and resale support at Himalaya Infraprojects.',
                 'image_path' => 'assets/hero-architecture.jpg',
             ],
         ];

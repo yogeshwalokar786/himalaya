@@ -2,7 +2,7 @@
 
 @include('partials.page-seo', [
   'seoKey' => 'blogs',
-  'fallbackTitle' => $activeCategory?->meta_title ?: ($activeCategory ? $activeCategory->name . ' — Blogs — Himalaya Infra Projects' : null),
+  'fallbackTitle' => $activeCategory?->meta_title ?: ($activeCategory ? $activeCategory->name . ' — Blogs — Himalaya Infraprojects' : null),
   'fallbackDesc' => $activeCategory?->meta_description,
 ])
 

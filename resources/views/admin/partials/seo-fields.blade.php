@@ -10,7 +10,7 @@
   <div class="admin-serp-preview" aria-label="Search Engine Result Preview">
     <span class="admin-serp-label">GOOGLE SEARCH PREVIEW</span>
     <div class="admin-serp-url" id="serpPreviewUrl">{{ $urlPrefix }}{{ old('slug', $model->slug ?: 'your-slug') }}</div>
-    <div class="admin-serp-title" id="serpPreviewTitle">{{ old('meta_title', $model->meta_title ?: ($model->title ?? $model->name ?? 'Page Title — Himalaya Infra Projects')) }}</div>
+    <div class="admin-serp-title" id="serpPreviewTitle">{{ old('meta_title', $model->meta_title ?: ($model->title ?? $model->name ?? 'Page Title — Himalaya Infraprojects')) }}</div>
     <div class="admin-serp-desc" id="serpPreviewDesc">{{ old('meta_description', $model->meta_description ?: 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.') }}</div>
   </div>
 

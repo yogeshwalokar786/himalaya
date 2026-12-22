@@ -86,7 +86,7 @@
 
         <div class="admin-field admin-field-span-full">
           <label for="phPill">Pill / Eyebrow Text</label>
-          <input type="text" id="phPill" name="pill" value="{{ old('pill') }}" placeholder="e.g. ABOUT HIMALAYA INFRA PROJECTS" />
+          <input type="text" id="phPill" name="pill" value="{{ old('pill') }}" placeholder="e.g. ABOUT HIMALAYA INFRAPROJECTS" />
         </div>
 
         <div class="admin-field admin-field-span-full">

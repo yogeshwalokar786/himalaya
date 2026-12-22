@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $blog->meta_title ?: ($blog->title . ' — Himalaya Infra Projects'))
-@section('meta_description', $blog->meta_description ?: ($blog->excerpt ?: 'Read insights from Himalaya Infra Projects.'))
+@section('title', $blog->meta_title ?: ($blog->title . ' — Himalaya Infraprojects'))
+@section('meta_description', $blog->meta_description ?: ($blog->excerpt ?: 'Read insights from Himalaya Infraprojects.'))
 
 @push('head')
   @if ($blog->meta_keywords)
@@ -90,7 +90,7 @@
             </div>
 
             <div class="single-blog-cta-card">
-              <span class="single-blog-side-kicker">HIMALAYA INFRA PROJECTS</span>
+              <span class="single-blog-side-kicker">HIMALAYA INFRAPROJECTS</span>
               <h3>Explore Nagpur&rsquo;s Trusted Landmarks</h3>
               <p>Discover residential &amp; commercial developments built with four decades of engineering trust.</p>
               <div class="single-blog-cta-btns">

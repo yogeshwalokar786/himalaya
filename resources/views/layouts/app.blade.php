@@ -1,6 +1,6 @@
 @php
   $cfg = $siteSettings ?? \App\Models\SiteSetting::allCached();
-  $siteName = $cfg['site_name'] ?? 'Himalaya Infra Projects';
+  $siteName = $cfg['site_name'] ?? 'Himalaya Infraprojects';
   $siteLegal = $cfg['site_legal_name'] ?? '';
   $siteTagline = $cfg['site_tagline'] ?? '';
   $logoPath = $cfg['logo_path'] ?? '';

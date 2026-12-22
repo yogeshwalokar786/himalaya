@@ -148,7 +148,7 @@
                 $nriWa = preg_replace('/\D+/', '', (string) (($siteSettings['whatsapp_number'] ?? '') ?: '')) ?: '';
                 $waMsg = ! empty($nri['cta_wa_message'])
                   ? $nri['cta_wa_message']
-                  : 'Hello Himalaya Infra Projects, I am an NRI investor and would like to schedule a virtual consultation.';
+                  : 'Hello Himalaya Infraprojects, I am an NRI investor and would like to schedule a virtual consultation.';
               @endphp
               @if ($nriWa !== '' && ! empty($nri['cta_wa_text']))
                 <a

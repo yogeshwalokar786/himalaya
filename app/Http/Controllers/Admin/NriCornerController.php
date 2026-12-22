@@ -3,101 +3,91 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\SiteSetting;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class NriCornerController extends Controller
 {
-    private function ensureSettingsTable(): void
+    private function ensureTables(): void
     {
-        if (! Schema::hasTable('site_settings')) {
-            Schema::create('site_settings', function (Blueprint $table) {
+        if (! Schema::hasTable('nri_corner_configs')) {
+            Schema::create('nri_corner_configs', function (Blueprint $table) {
                 $table->id();
-                $table->string('key')->unique();
-                $table->longText('value')->nullable();
+                $table->string('guide_tag')->nullable();
+                $table->string('guide_title')->nullable();
+                $table->string('steps_tag')->nullable();
+                $table->string('steps_title')->nullable();
+                $table->text('steps_lead')->nullable();
+                $table->string('faqs_tag')->nullable();
+                $table->string('faqs_title')->nullable();
+                $table->text('faqs_lead')->nullable();
+                $table->string('cta_tag')->nullable();
+                $table->string('cta_title')->nullable();
+                $table->string('cta_wa_text')->nullable();
+                $table->text('cta_wa_message')->nullable();
+                $table->string('cta_secondary_text')->nullable();
                 $table->timestamps();
             });
         }
-    }
-
-    public static function defaults(): array
-    {
-        return [
-            'pillars' => [
-                ['number' => '01', 'title' => 'MahaRERA Verified', 'description' => 'QR-coded disclosures & clear titles.'],
-                ['number' => '02', 'title' => 'Nagpur Growth', 'description' => 'Samruddhi, Metro & MIHAN momentum.'],
-                ['number' => '03', 'title' => 'Virtual Walkthroughs', 'description' => 'Live 1-on-1 video tours from abroad.'],
-                ['number' => '04', 'title' => 'PoA & NRE Support', 'description' => 'Seamless remote registration & banking.'],
-            ],
-            'guide_tag' => 'NRI INVESTMENT GUIDE',
-            'guide_title' => 'Everything You Need to Know',
-            'guide_tabs' => [
-                [
-                    'key' => 'fema',
-                    'label' => 'Eligibility & FEMA',
-                    'rows' => [
-                        ['key' => 'Who Can Invest', 'text' => 'Non-Resident Indians (NRIs), Overseas Citizens of India (OCIs), and Persons of Indian Origin (PIOs) enjoy general permission under FEMA without prior RBI approval.'],
-                        ['key' => 'Permitted Assets', 'text' => 'Residential apartments, villas, twin bungalows, and Grade-A commercial offices or retail spaces. (Agricultural land, plantation property, and farmhouses are excluded.)'],
-                        ['key' => 'Funding Channels', 'text' => 'All payments must be routed via normal banking channels through NRE, NRO, or FCNR(B) accounts, or inward remittance from abroad.'],
-                        ['key' => 'Joint Ownership', 'text' => 'Properties may be held individually or jointly with another NRI/OCI, or with a resident Indian relative on a “former or survivor” basis.'],
-                    ],
-                ],
-                [
-                    'key' => 'docs',
-                    'label' => 'Documents & PoA',
-                    'rows' => [
-                        ['key' => 'Identity Proof', 'text' => 'Valid Indian Passport (for NRIs) or OCI / PIO Card along with foreign passport (for OCIs).'],
-                        ['key' => 'Tax & Address', 'text' => 'Indian PAN Card (mandatory for property registration and TDS filings) and verified overseas residential address proof.'],
-                        ['key' => 'Banking Records', 'text' => 'Cancelled cheque or recent statement from your NRE / NRO bank account used for booking and milestone payments.'],
-                        ['key' => 'Power of Attorney', 'text' => 'If executing registration remotely, a specific PoA attested by the Indian Consulate/Embassy and adjudicated in Nagpur lets a trusted representative sign on your behalf.'],
-                    ],
-                ],
-                [
-                    'key' => 'tax',
-                    'label' => 'Loans & Repatriation',
-                    'rows' => [
-                        ['key' => 'Home Loans', 'text' => 'Up to 80% financing available from RBI-approved Indian banks and housing finance institutions, repayable via NRE/NRO accounts or rental income.'],
-                        ['key' => 'Rental Income', 'text' => 'Rental proceeds from Nagpur residential or commercial properties can be credited to your NRO account and repatriated after applicable taxes.'],
-                        ['key' => 'Sale Repatriation', 'text' => 'Sale proceeds of up to two residential properties (purchased via NRE/FCNR funds) are freely repatriable up to the original foreign-exchange amount remitted; NRO balances allow up to USD 1 million per financial year.'],
-                        ['key' => 'TDS & Tax Relief', 'text' => 'Standard Stamp Duty & Registration apply, and Double Taxation Avoidance Agreements (DTAA) help avoid double taxation in your country of residence.'],
-                    ],
-                ],
-            ],
-            'steps_tag' => 'REMOTE PROCESS',
-            'steps_title' => 'How NRIs Book With Us',
-            'steps_lead' => 'A transparent four-step journey designed so you can evaluate, reserve, and register your property without leaving your city.',
-            'steps' => [
-                ['badge' => 'STEP 01', 'title' => 'Live Video Consultation', 'description' => 'Review floor plans, orientation, pricing sheets, and a live site walkthrough with our Nagpur advisory desk.'],
-                ['badge' => 'STEP 02', 'title' => 'Unit Reservation', 'description' => 'Lock in your preferred unit via NRE/NRO transfer and receive digital MahaRERA allotment documentation.'],
-                ['badge' => 'STEP 03', 'title' => 'PoA & Bank Sanction', 'description' => 'Coordinate Power of Attorney attestation at your local Indian Consulate and home loan sanction if required.'],
-                ['badge' => 'STEP 04', 'title' => 'Registration & Handover', 'description' => 'Receive milestone photo/video updates through completion, followed by seamless registration and key handover.'],
-            ],
-            'faqs_tag' => 'NRI FAQS',
-            'faqs_title' => 'Frequently Asked Questions',
-            'faqs_lead' => 'Quick answers on FEMA regulations, taxation, Power of Attorney, and remote property management.',
-            'faqs' => [
-                ['question' => 'Can NRIs and OCIs buy both residential and commercial properties in Nagpur?', 'answer' => 'Yes. Under FEMA general permission, NRIs and OCIs can freely purchase residential apartments, twin bungalows, villas, and commercial offices or retail spaces in India without prior RBI approval. Only agricultural land, plantation property, and farmhouses are restricted.'],
-                ['question' => 'How can I complete property registration without travelling to India?', 'answer' => 'You can execute a specific Power of Attorney (PoA) in favour of a trusted family member or representative in Nagpur. The PoA is notarized and attested at the Indian Embassy or Consulate in your country of residence, then adjudicated in Nagpur for sub-registrar execution.'],
-                ['question' => 'What is the home loan eligibility and tenure for NRI buyers?', 'answer' => 'Leading Indian banks and housing finance companies offer NRIs up to 75%–80% of the property value with tenures typically ranging up to 15–20 years, subject to overseas income proof, employment contract, and NRE/NRO account statements.'],
-                ['question' => 'Are rental income and sale proceeds repatriable abroad?', 'answer' => 'Yes. Rental income credited to your NRO account is repatriable after paying applicable Indian taxes. Sale proceeds of up to two residential properties funded via NRE/FCNR remittances are freely repatriable up to the original foreign exchange remitted, and NRO balances allow up to USD 1 million per financial year.'],
-                ['question' => 'What TDS rules apply when buying property in India?', 'answer' => 'When purchasing from a resident developer like Himalaya Infra Projects on properties valued at ₹50 lakhs or above, standard 1% TDS under Section 194-IA applies on each installment. We guide you through challan filing and Form 16B issuance.'],
-                ['question' => 'How does Himalaya Infra keep NRI buyers updated during construction?', 'answer' => 'Our dedicated Nagpur relationship desk shares periodic site photographs, MahaRERA-aligned stage updates, and live WhatsApp/Zoom video walkthroughs so you always have complete visibility into your investment.'],
-            ],
-            'cta_tag' => 'NRI ADVISORY DESK',
-            'cta_title' => 'Ready for a Live Virtual Walkthrough?',
-            'cta_wa_text' => 'WhatsApp NRI Desk',
-            'cta_wa_message' => 'Hello Himalaya Infra Projects, I am an NRI investor and would like to schedule a virtual consultation.',
-            'cta_secondary_text' => 'Explore Projects',
-            'contacts' => [
-                ['role' => 'NRI Advisory Lead', 'name' => 'Rajesh Deshmukh', 'phone' => '+91 98230 00001'],
-                ['role' => 'Senior Sales Advisor', 'name' => 'Priya Kulkarni', 'phone' => '+91 98230 00002'],
-                ['role' => 'Legal & PoA Coordinator', 'name' => 'Amit Joshi', 'phone' => '+91 98230 00003'],
-            ],
-        ];
+        if (! Schema::hasTable('nri_pillars')) {
+            Schema::create('nri_pillars', function (Blueprint $table) {
+                $table->id();
+                $table->string('number', 40)->nullable();
+                $table->string('title');
+                $table->text('description')->nullable();
+                $table->integer('sort_order')->default(0);
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
+        if (! Schema::hasTable('nri_guide_items')) {
+            Schema::create('nri_guide_items', function (Blueprint $table) {
+                $table->id();
+                $table->string('tab_key', 60);
+                $table->string('tab_label');
+                $table->string('topic_key')->nullable();
+                $table->longText('content')->nullable();
+                $table->integer('sort_order')->default(0);
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
+        if (! Schema::hasTable('nri_steps')) {
+            Schema::create('nri_steps', function (Blueprint $table) {
+                $table->id();
+                $table->string('badge', 60)->nullable();
+                $table->string('title');
+                $table->text('description')->nullable();
+                $table->integer('sort_order')->default(0);
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
+        if (! Schema::hasTable('nri_faqs')) {
+            Schema::create('nri_faqs', function (Blueprint $table) {
+                $table->id();
+                $table->text('question');
+                $table->longText('answer');
+                $table->integer('sort_order')->default(0);
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
+        if (! Schema::hasTable('nri_contacts')) {
+            Schema::create('nri_contacts', function (Blueprint $table) {
+                $table->id();
+                $table->string('role')->nullable();
+                $table->string('name');
+                $table->string('phone', 60)->nullable();
+                $table->integer('sort_order')->default(0);
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
     }
 
     public static function emptyStructure(): array
@@ -126,24 +116,61 @@ class NriCornerController extends Controller
 
     public static function content(): array
     {
-        $empty = self::emptyStructure();
-        $raw = SiteSetting::getValue('nri_corner_content', '');
-        if (! is_string($raw) || trim($raw) === '') {
-            return $empty;
+        $data = self::emptyStructure();
+
+        if (Schema::hasTable('nri_corner_configs')) {
+            $config = DB::table('nri_corner_configs')->first();
+            if ($config) {
+                foreach (['guide_tag', 'guide_title', 'steps_tag', 'steps_title', 'steps_lead', 'faqs_tag', 'faqs_title', 'faqs_lead', 'cta_tag', 'cta_title', 'cta_wa_text', 'cta_wa_message', 'cta_secondary_text'] as $field) {
+                    $data[$field] = (string) ($config->{$field} ?? '');
+                }
+            }
         }
 
-        $decoded = json_decode($raw, true);
-        if (! is_array($decoded)) {
-            return $empty;
+        if (Schema::hasTable('nri_pillars')) {
+            $data['pillars'] = DB::table('nri_pillars')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn ($i) => ['number' => (string) ($i->number ?? ''), 'title' => (string) $i->title, 'description' => (string) ($i->description ?? '')])
+                ->all();
         }
 
-        return array_replace($empty, $decoded);
+        if (Schema::hasTable('nri_guide_items')) {
+            $guideGroups = DB::table('nri_guide_items')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+                ->groupBy(fn ($i) => $i->tab_key ?: 'tab');
+            $tabs = [];
+            foreach ($guideGroups as $gKey => $rows) {
+                $tabs[] = [
+                    'key' => (string) $gKey,
+                    'label' => (string) ($rows->first()?->tab_label ?: $gKey),
+                    'rows' => $rows->map(fn ($r) => ['key' => (string) ($r->topic_key ?? ''), 'text' => (string) ($r->content ?? '')])->values()->all(),
+                ];
+            }
+            $data['guide_tabs'] = $tabs;
+        }
+
+        if (Schema::hasTable('nri_steps')) {
+            $data['steps'] = DB::table('nri_steps')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn ($i) => ['badge' => (string) ($i->badge ?? ''), 'title' => (string) $i->title, 'description' => (string) ($i->description ?? '')])
+                ->all();
+        }
+
+        if (Schema::hasTable('nri_faqs')) {
+            $data['faqs'] = DB::table('nri_faqs')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn ($i) => ['question' => (string) $i->question, 'answer' => (string) $i->answer])
+                ->all();
+        }
+
+        if (Schema::hasTable('nri_contacts')) {
+            $data['contacts'] = DB::table('nri_contacts')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+                ->map(fn ($i) => ['role' => (string) ($i->role ?? ''), 'name' => (string) $i->name, 'phone' => (string) ($i->phone ?? '')])
+                ->all();
+        }
+
+        return $data;
     }
 
     public function index(): View
     {
-        $this->ensureSettingsTable();
-        SiteSetting::clearCache();
+        $this->ensureTables();
         $data = self::content();
 
         return view('admin.nri-corner', compact('data'));
@@ -151,93 +178,120 @@ class NriCornerController extends Controller
 
     public function update(Request $request): RedirectResponse
     {
-        $this->ensureSettingsTable();
+        $this->ensureTables();
 
-        $pillars = collect($request->input('pillars', []))
-            ->map(fn ($row) => [
-                'number' => trim((string) ($row['number'] ?? '')),
-                'title' => trim((string) ($row['title'] ?? '')),
-                'description' => trim((string) ($row['description'] ?? '')),
-            ])
-            ->filter(fn ($row) => $row['title'] !== '')
-            ->values()
-            ->all();
+        DB::transaction(function () use ($request) {
+            $cfgAttrs = [
+                'guide_tag' => trim((string) $request->input('guide_tag', '')),
+                'guide_title' => trim((string) $request->input('guide_title', '')),
+                'steps_tag' => trim((string) $request->input('steps_tag', '')),
+                'steps_title' => trim((string) $request->input('steps_title', '')),
+                'steps_lead' => trim((string) $request->input('steps_lead', '')),
+                'faqs_tag' => trim((string) $request->input('faqs_tag', '')),
+                'faqs_title' => trim((string) $request->input('faqs_title', '')),
+                'faqs_lead' => trim((string) $request->input('faqs_lead', '')),
+                'cta_tag' => trim((string) $request->input('cta_tag', '')),
+                'cta_title' => trim((string) $request->input('cta_title', '')),
+                'cta_wa_text' => trim((string) $request->input('cta_wa_text', '')),
+                'cta_wa_message' => trim((string) $request->input('cta_wa_message', '')),
+                'cta_secondary_text' => trim((string) $request->input('cta_secondary_text', '')),
+                'updated_at' => now(),
+            ];
+            $existing = DB::table('nri_corner_configs')->first();
+            if ($existing) {
+                DB::table('nri_corner_configs')->where('id', $existing->id)->update($cfgAttrs);
+            } else {
+                DB::table('nri_corner_configs')->insert([...$cfgAttrs, 'created_at' => now()]);
+            }
 
-        $guideTabs = collect($request->input('guide_tabs', []))
-            ->map(function ($tab, $idx) {
-                $rows = collect($tab['rows'] ?? [])
-                    ->map(fn ($r) => [
-                        'key' => trim((string) ($r['key'] ?? '')),
-                        'text' => trim((string) ($r['text'] ?? '')),
-                    ])
-                    ->filter(fn ($r) => $r['key'] !== '' || $r['text'] !== '')
-                    ->values()
-                    ->all();
+            DB::table('nri_pillars')->delete();
+            $ord = 1;
+            foreach ((array) $request->input('pillars', []) as $row) {
+                $title = trim((string) ($row['title'] ?? ''));
+                if ($title === '') continue;
+                DB::table('nri_pillars')->insert([
+                    'number' => trim((string) ($row['number'] ?? '')),
+                    'title' => $title,
+                    'description' => trim((string) ($row['description'] ?? '')),
+                    'sort_order' => $ord++,
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
 
-                return [
-                    'key' => trim((string) ($tab['key'] ?? 'tab-' . ($idx + 1))) ?: 'tab-' . ($idx + 1),
-                    'label' => trim((string) ($tab['label'] ?? '')),
-                    'rows' => $rows,
-                ];
-            })
-            ->filter(fn ($tab) => $tab['label'] !== '')
-            ->values()
-            ->all();
+            DB::table('nri_guide_items')->delete();
+            $ord = 1;
+            foreach ((array) $request->input('guide_tabs', []) as $tIdx => $tab) {
+                $tabLabel = trim((string) ($tab['label'] ?? ''));
+                if ($tabLabel === '') continue;
+                $tabKey = trim((string) ($tab['key'] ?? 'tab-' . ($tIdx + 1))) ?: 'tab-' . ($tIdx + 1);
+                foreach ((array) ($tab['rows'] ?? []) as $r) {
+                    $k = trim((string) ($r['key'] ?? ''));
+                    $txt = trim((string) ($r['text'] ?? ''));
+                    if ($k === '' && $txt === '') continue;
+                    DB::table('nri_guide_items')->insert([
+                        'tab_key' => $tabKey,
+                        'tab_label' => $tabLabel,
+                        'topic_key' => $k,
+                        'content' => $txt,
+                        'sort_order' => $ord++,
+                        'is_active' => true,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+            }
 
-        $steps = collect($request->input('steps', []))
-            ->map(fn ($row) => [
-                'badge' => trim((string) ($row['badge'] ?? '')),
-                'title' => trim((string) ($row['title'] ?? '')),
-                'description' => trim((string) ($row['description'] ?? '')),
-            ])
-            ->filter(fn ($row) => $row['title'] !== '')
-            ->values()
-            ->all();
+            DB::table('nri_steps')->delete();
+            $ord = 1;
+            foreach ((array) $request->input('steps', []) as $row) {
+                $title = trim((string) ($row['title'] ?? ''));
+                if ($title === '') continue;
+                DB::table('nri_steps')->insert([
+                    'badge' => trim((string) ($row['badge'] ?? '')),
+                    'title' => $title,
+                    'description' => trim((string) ($row['description'] ?? '')),
+                    'sort_order' => $ord++,
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
 
-        $faqs = collect($request->input('faqs', []))
-            ->map(fn ($row) => [
-                'question' => trim((string) ($row['question'] ?? '')),
-                'answer' => trim((string) ($row['answer'] ?? '')),
-            ])
-            ->filter(fn ($row) => $row['question'] !== '' && $row['answer'] !== '')
-            ->values()
-            ->all();
+            DB::table('nri_faqs')->delete();
+            $ord = 1;
+            foreach ((array) $request->input('faqs', []) as $row) {
+                $q = trim((string) ($row['question'] ?? ''));
+                $a = trim((string) ($row['answer'] ?? ''));
+                if ($q === '' || $a === '') continue;
+                DB::table('nri_faqs')->insert([
+                    'question' => $q,
+                    'answer' => $a,
+                    'sort_order' => $ord++,
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
 
-        $contacts = collect($request->input('contacts', []))
-            ->map(fn ($row) => [
-                'role' => trim((string) ($row['role'] ?? '')),
-                'name' => trim((string) ($row['name'] ?? '')),
-                'phone' => trim((string) ($row['phone'] ?? '')),
-            ])
-            ->filter(fn ($row) => $row['name'] !== '')
-            ->values()
-            ->all();
+            DB::table('nri_contacts')->delete();
+            $ord = 1;
+            foreach ((array) $request->input('contacts', []) as $row) {
+                $name = trim((string) ($row['name'] ?? ''));
+                if ($name === '') continue;
+                DB::table('nri_contacts')->insert([
+                    'role' => trim((string) ($row['role'] ?? '')),
+                    'name' => $name,
+                    'phone' => trim((string) ($row['phone'] ?? '')),
+                    'sort_order' => $ord++,
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        });
 
-        $payload = [
-            'pillars' => $pillars,
-            'guide_tag' => trim((string) $request->input('guide_tag', 'NRI INVESTMENT GUIDE')),
-            'guide_title' => trim((string) $request->input('guide_title', 'Everything You Need to Know')),
-            'guide_tabs' => $guideTabs,
-            'steps_tag' => trim((string) $request->input('steps_tag', 'REMOTE PROCESS')),
-            'steps_title' => trim((string) $request->input('steps_title', 'How NRIs Book With Us')),
-            'steps_lead' => trim((string) $request->input('steps_lead', '')),
-            'steps' => $steps,
-            'faqs_tag' => trim((string) $request->input('faqs_tag', 'NRI FAQS')),
-            'faqs_title' => trim((string) $request->input('faqs_title', 'Frequently Asked Questions')),
-            'faqs_lead' => trim((string) $request->input('faqs_lead', '')),
-            'faqs' => $faqs,
-            'cta_tag' => trim((string) $request->input('cta_tag', 'NRI ADVISORY DESK')),
-            'cta_title' => trim((string) $request->input('cta_title', 'Ready for a Live Virtual Walkthrough?')),
-            'cta_wa_text' => trim((string) $request->input('cta_wa_text', 'WhatsApp NRI Desk')),
-            'cta_wa_message' => trim((string) $request->input('cta_wa_message', '')),
-            'cta_secondary_text' => trim((string) $request->input('cta_secondary_text', 'Explore Projects')),
-            'contacts' => $contacts,
-        ];
-
-        SiteSetting::setValues([
-            'nri_corner_content' => json_encode($payload, JSON_UNESCAPED_UNICODE),
-        ]);
-
-        return back()->with('success', 'NRI Corner page content updated.');
+        return back()->with('success', 'NRI Corner saved to separate database tables.');
     }
 }

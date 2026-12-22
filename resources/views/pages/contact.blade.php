@@ -5,7 +5,7 @@
 @section('content')
 @php
   $cfg = $siteSettings ?? \App\Models\SiteSetting::allCached();
-  $siteName = $cfg['site_name'] ?? 'Himalaya Infra Projects';
+  $siteName = $cfg['site_name'] ?? 'Himalaya Infraprojects';
   $phoneDisplay = $cfg['phone'] ?? '';
   $phoneHref = $phoneDisplay !== '' ? 'tel:' . preg_replace('/[^0-9+]/', '', $phoneDisplay) : '';
   $waDigits = preg_replace('/\D+/', '', (string) ($cfg['whatsapp_number'] ?? ''));

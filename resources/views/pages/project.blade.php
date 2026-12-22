@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @php
-  $projSeoTitle = $project->meta_title ?: ($project->name . ' — Himalaya Infra Projects | ' . ($project->location ?: 'Nagpur'));
+  $projSeoTitle = $project->meta_title ?: ($project->name . ' — Himalaya Infraprojects | ' . ($project->location ?: 'Nagpur'));
   $projSeoDesc = $project->meta_description ?: ($project->subtitle ?: $project->short_description);
-  $projSeoKeywords = $project->meta_keywords ?: ($project->name . ', ' . ($project->location ?: 'Nagpur') . ', Himalaya Infra Projects, Nagpur real estate, ' . ($project->config ?: 'residential project'));
+  $projSeoKeywords = $project->meta_keywords ?: ($project->name . ', ' . ($project->location ?: 'Nagpur') . ', Himalaya Infraprojects, Nagpur real estate, ' . ($project->config ?: 'residential project'));
   $projRobots = $project->robots ?: 'index, follow';
   $projCanonical = $project->canonical_url ?: route('project.show', ['slug' => $project->slug]);
   $projOgTitle = $project->og_title ?: $projSeoTitle;

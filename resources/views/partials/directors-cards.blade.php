@@ -4,7 +4,7 @@
       <div class="director-portrait">
         <img
           src="{{ asset($director->image ?: 'assets/no-image.svg') }}"
-          alt="{{ $director->name }} — {{ $director->role }}, Himalaya Infra Projects"
+          alt="{{ $director->name }} — {{ $director->role }}, Himalaya Infraprojects"
           loading="lazy"
         />
         @if ($director->badge)

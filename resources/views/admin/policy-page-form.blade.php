@@ -128,7 +128,7 @@
             if (serpUrl) serpUrl.textContent = 'himalayainfra.com/policy/' + (slugInput.value || 'your-slug');
           }
           if (serpTitle && (!metaTitleInput || !metaTitleInput.value.trim())) {
-            serpTitle.textContent = titleInput.value.trim() || 'Page Title — Himalaya Infra Projects';
+            serpTitle.textContent = titleInput.value.trim() || 'Page Title — Himalaya Infraprojects';
           }
         });
       }
@@ -148,7 +148,7 @@
         el.addEventListener('input', () => {
           updateCounter(el);
           if (el === metaTitleInput && serpTitle) {
-            serpTitle.textContent = el.value.trim() || titleInput?.value.trim() || 'Page Title — Himalaya Infra Projects';
+            serpTitle.textContent = el.value.trim() || titleInput?.value.trim() || 'Page Title — Himalaya Infraprojects';
           }
           if (el === metaDescInput && serpDesc) {
             serpDesc.textContent = el.value.trim() || 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.';

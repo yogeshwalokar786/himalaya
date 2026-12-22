@@ -41,7 +41,7 @@
               <div class="director-detail-grid">
                 <div class="director-detail-left">
                   <figure class="director-detail-portrait">
-                    <img src="{{ asset($dir->image ?: 'assets/no-image.svg') }}" alt="{{ $dir->name }} — {{ $dir->role }}, Himalaya Infra Projects" />
+                    <img src="{{ asset($dir->image ?: 'assets/no-image.svg') }}" alt="{{ $dir->name }} — {{ $dir->role }}, Himalaya Infraprojects" />
                   </figure>
 
                   @if (count($facts) > 0)

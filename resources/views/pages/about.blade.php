@@ -21,7 +21,7 @@
           <div class="overview-visual reveal">
             @if (! empty($about['overview_image']))
               <div class="overview-frame">
-                <img src="{{ asset($about['overview_image']) }}" alt="{{ $about['overview_title'] ?: 'Himalaya Infra Projects' }}" />
+                <img src="{{ asset($about['overview_image']) }}" alt="{{ $about['overview_title'] ?: 'Himalaya Infraprojects' }}" />
               </div>
             @endif
             @if (! empty($about['overview_badge_year']) || ! empty($about['overview_badge_caption']))
@@ -251,7 +251,7 @@
             <aside class="about-tete-aside reveal">
               <div class="about-tete-portrait-card">
                 @if (! empty($about['tete_image']))
-                  <img src="{{ asset($about['tete_image']) }}" alt="{{ $about['tete_quote_author'] ?: 'Himalaya Infra Projects' }}" loading="lazy" />
+                  <img src="{{ asset($about['tete_image']) }}" alt="{{ $about['tete_quote_author'] ?: 'Himalaya Infraprojects' }}" loading="lazy" />
                 @endif
                 @if (! empty($about['tete_quote']))
                   <div class="about-tete-quote-block">
@@ -318,7 +318,7 @@
           </div>
           @if (! empty($about['showcase_image']))
             <div class="about-showcase-media">
-              <img src="{{ asset($about['showcase_image']) }}" alt="{{ $about['showcase_title'] ?: 'Himalaya Infra Projects' }}" loading="lazy" />
+              <img src="{{ asset($about['showcase_image']) }}" alt="{{ $about['showcase_title'] ?: 'Himalaya Infraprojects' }}" loading="lazy" />
             </div>
           @endif
         </div>
